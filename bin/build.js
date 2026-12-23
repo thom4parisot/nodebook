@@ -1,7 +1,7 @@
 'use strict'
 
 const pkg = require('../package.json');
-const {join} = require('path');
+const {join, posix: {dirname, relative}} = require('path');
 const ora = require('ora');
 const asciidoctor = require('@asciidoctor/core')();
 const runnerExtension = require('asciidoctor-extension-interactive-runner');
@@ -24,7 +24,8 @@ var DEFAULT_ATTRIBUTES = [
   'revdate!',
   'nofooter',
   'stylesheet=book.css',
-  `stylesdir=${join(__dirname, '..', 'src')}`,
+  'linkcss',
+  'copycss!',
   'linkattrs',
   'lang=fr',
   'env=ci',
@@ -33,7 +34,6 @@ var DEFAULT_ATTRIBUTES = [
   'idprefix',
   'source-highlighter=prism',
   'prism-languages=apacheconf,bash,docker,http,ini,json,jsx,less,markdown,nginx,properties,sass,scss,typescript,tsx,yaml',
-  'prism-theme',
   `book-module=${pkg.name}`,
   `book-module-version=${pkg.version}`,
   'toc-title=Table des matières',
@@ -70,6 +70,8 @@ const builder = (backend, ext, attributes=DEFAULT_ATTRIBUTES) => {
   return (SOURCE_FILE) => {
     const destinationFile = SOURCE_FILE.replace('.adoc', ext);
     const source = `${SOURCE_FILE} (${destinationFile})`;
+    // book.css est partagée entre les pages, à toute profondeur
+    const stylesdir = relative(dirname(SOURCE_FILE), 'src');
     spinner.start(source);
 
     asciidoctor.convertFile(join(__dirname, '..', SOURCE_FILE), {
@@ -78,7 +80,7 @@ const builder = (backend, ext, attributes=DEFAULT_ATTRIBUTES) => {
       safe: 'unsafe',
       doctype: 'book',
       backend,
-      attributes,
+      attributes: [...attributes, `stylesdir=${stylesdir}`],
     });
 
     spinner.succeed();
