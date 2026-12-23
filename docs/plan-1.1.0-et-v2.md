@@ -58,7 +58,7 @@ La nouvelle version doit se charger sous Node 10 et avec Asciidoctor.js 2.2.9, q
 - **Préparer la cohabitation avec la v2** : l'avis de mise à jour propose `nodebook@1`, et se tait quand la dernière version publiée est une 2.x.
 - **Retirer le script `postinstall`**, qui affiche un avertissement de sécurité avec npm 11 et 12.
 - **Construire les pages avant chaque publication** : un oubli livrerait un livre vide.
-- **Rafraîchir les dépendances du projet**, à la racine seulement : 57 failles connues en moins sur 90.
+- **Rafraîchir les dépendances du projet**, à la racine seulement : 61 failles connues en moins sur 90.
 
 Les dépendances des chapitres ne changent pas.
 
