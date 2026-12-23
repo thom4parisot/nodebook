@@ -58,6 +58,17 @@ test('RGAA 13.6 : émoji des encadrés', async t => {
     .includes('<div class="title" aria-hidden="true">💬'));
 });
 
+test('RGAA 1.7 : légende des images', async t => {
+  const html = toHTML('.Une _légende_\nimage::a.png["Un, deux",link="/b",width="50%"]');
+
+  t.ok(/<figure class="imageblock">\n<div class="content">[^]*<\/figcaption>\n<\/figure>/.test(html));
+  t.ok(/<figcaption class="title">.*Une <em>légende<\/em><\/figcaption>/.test(html));
+  t.ok(html.includes('alt="Un, deux"'));
+  t.equal(count(html, /<div/g), count(html, /<\/div>/g));
+
+  t.notOk(toHTML('image::a.png[]').includes('<figure'), 'pas de figure sans légende');
+});
+
 test('RGAA 2.1 et 10.1 : vidéos', async t => {
   const youtube = toHTML('.Une _démo_ "directe"\nvideo::abc[youtube]');
 

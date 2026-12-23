@@ -48,6 +48,13 @@ const FILTERS = {
   /** seules les listes horizontales produisent un tableau */
   dlist: presentation,
 
+  /** 1.7 : une image et sa légende forment un tout */
+  image: (html, node) => node.hasTitle()
+    ? html
+      .replace(/^<div/, '<figure')
+      .replace(/<div (class="title">.*)<\/div>\n<\/div>$/, '<figcaption $1</figcaption>\n</figure>')
+    : html,
+
   table: html => {
     // sans en-tête, c'est une mise en colonnes : 5.7, et 5.8 pour la légende
     if (!html.includes('<thead>')) {
