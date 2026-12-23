@@ -4,9 +4,13 @@
  * - Eyrolles (couverture) : encre, ardoise, bleu, vert d'eau, rouille, gris
  * - détour.studio : papier, blé, terre, lavande, olive
  *
- * Repères d'accessibilité : textes à 4.5:1 au moins, éléments graphiques et
- * focus à 3:1, pas de défilement horizontal à 320 px, tailles en rem/em,
- * cibles de 24 px hors texte courant.
+ * Accessibilité : RGAA 5 (version bêta), https://rgaa5.accessibilite.numerique.gouv.fr/rgaa/web/
+ * - 3.2, 3.3 : textes à 4.5:1, contours et focus à 3:1, en clair et en sombre
+ * - 10.4, 10.11 : tailles en rem/em, pas de défilement horizontal à 320 px
+ * - 10.5, 10.6 : focus visible et jamais masqué
+ * - 10.7 : une couleur de texte avec chaque couleur de fond
+ * - 10.13 : cibles de 24 px hors texte courant
+ * - 13.18 : modes clair, sombre, contraste élevé et couleurs forcées
  */
 
 @font-face {
@@ -75,9 +79,10 @@
   --largeur-sommaire: 20rem;
   --gouttiere: 1.25rem;
   --rayon: .75rem;
+  --bord: transparent;          /* visible en contraste élevé et en couleurs forcées */
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --papier: #141d20;
     --papier-sommaire: #1a262a;
@@ -105,6 +110,70 @@
     --code-ponctuation: #bfcbc2;
 
     --terminal: #0b1214;
+  }
+}
+
+/* contraste élevé demandé par la personne : textes à 7:1, blocs cernés */
+@media (prefers-contrast: more) {
+  :root {
+    --papier: #ffffff;
+    --papier-sommaire: #ffffff;
+    --encre: #000000;
+    --encre-douce: #1a262a;
+    --titre: #6f2f14;
+    --titre-principal: #6f2f14;
+    --cadre: #31494f;
+    --filet: #6f2f14;
+    --lien: #123f52;
+    --lien-visite: #43316f;
+    --bord: var(--cadre);
+
+    --fond-code: #ffffff;
+    --fond-code-ligne: #f3efe6;
+    --fond-note: #eef4f5;
+    --fond-astuce: #fdf5dc;
+    --fond-alerte: #fcefe6;
+    --fond-documentation: #f4effb;
+
+    --code-mot-cle: #43316f;
+    --code-chaine: #3b3d00;
+    --code-valeur: #6f2f14;
+    --code-fonction: #123f52;
+    --code-commentaire: #4a4330;
+    --code-ponctuation: #1a262a;
+
+    --terminal: #000000;
+    --terminal-encre: #ffffff;
+  }
+}
+
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --papier: #000000;
+    --papier-sommaire: #000000;
+    --papier-titre: #000000;
+    --encre: #ffffff;
+    --encre-douce: #ece7dc;
+    --titre: #f2c3a5;
+    --titre-principal: #f2c3a5;
+    --cadre: #bfcbc2;
+    --filet: #f2c3a5;
+    --lien: #b5e3e7;
+    --lien-visite: #ddd4f8;
+
+    --fond-code: #000000;
+    --fond-code-ligne: #1f2c30;
+    --fond-note: #14252b;
+    --fond-astuce: #292412;
+    --fond-alerte: #301a10;
+    --fond-documentation: #1f1a30;
+
+    --code-mot-cle: #ddd4f8;
+    --code-chaine: #f0d592;
+    --code-valeur: #f2c3a5;
+    --code-fonction: #b5e3e7;
+    --code-commentaire: #d3dad3;
+    --code-ponctuation: #ece7dc;
   }
 }
 
@@ -168,8 +237,12 @@ iframe {
   max-width: 100%;
 }
 
+/* schémas à fond transparent : sans fond blanc, leurs traits noirs se perdent
+   en mode sombre et avec les couleurs forcées */
 img {
-  background: #fff; /* schémas à fond transparent, lisibles aussi en mode sombre */
+  background: #fff;
+  color: #1a262a; /* texte de remplacement si l'image ne se charge pas */
+  forced-color-adjust: none;
   height: auto;
 }
 
@@ -270,6 +343,7 @@ h6 {
 /* Table des matières */
 #toc.toc2 {
   background: var(--papier-sommaire);
+  border: 1px solid var(--bord);
   font-size: 1rem;
   line-height: 1.4;
   margin-top: 1.5rem;
@@ -286,8 +360,9 @@ h6 {
   padding-left: .75rem;
 }
 
+/* chaîne vide plutôt que none, qui retire le rôle de liste dans Safari */
 #toc.toc2 ul {
-  list-style: none;
+  list-style-type: "";
   margin: 0;
   padding: 0;
 }
@@ -369,7 +444,7 @@ kbd {
 
 /* les lignes trop longues passent à la ligne : pas de défilement horizontal */
 pre {
-  border: 1px solid transparent; /* visible avec les contrastes forcés */
+  border: 1px solid var(--bord);
   border-radius: var(--rayon);
   font-size: .9375rem;
   line-height: 1.6;
@@ -520,7 +595,7 @@ mark {
 .admonitionblock > table,
 .exampleblock > .content {
   background: var(--fond-note);
-  border: 1px solid transparent;
+  border: 1px solid var(--bord);
   border-collapse: separate;
   border-radius: var(--rayon);
   border-spacing: 0;
@@ -725,7 +800,7 @@ kbd {
 
 .next ul {
   border-top: .25rem solid var(--filet);
-  list-style: none;
+  list-style-type: "";
   margin: 0;
   padding: 1.25rem 0 0;
 }
@@ -742,7 +817,7 @@ kbd {
 
 @media print {
   body {
-    background: none;
+    background: #fff;
     padding: 0;
   }
 
