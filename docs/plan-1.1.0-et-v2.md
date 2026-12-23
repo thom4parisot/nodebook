@@ -40,16 +40,16 @@ Un lot correspond à un commit relu séparément.
 
 *Contrôle* : une requête vers un fichier hors du dossier `files` est refusée.
 
-### Lot 3. L'exécution dans le navigateur · taille M
+### Lot 3. L'exécution dans le navigateur · taille XS · en attente du paquet npm
 
-- **Corriger le module npm `asciidoctor-extension-interactive-runner`** : un petit exécuteur local y remplace RunKit. Pas de dépendance, pas de service tiers, pas d'envoi de données.
-- **Mettre à jour ce module dans le livre**, une fois publié. Les exemples et leurs options ne changent pas.
-- **132 exemples sur 175 redeviennent exécutables et modifiables.** Les 43 autres ont besoin de Node : la page affiche la commande à lancer.
+Le remplacement de RunKit se fait à part, dans le module `asciidoctor-extension-interactive-runner`. Ici, il reste à :
+
+- **Mettre à jour ce paquet** dans le livre, une fois la nouvelle version publiée. Les exemples et leurs options ne changent pas.
 - **Ajouter une note aux chapitres 2 et 6**, qui envoient encore vers RunKit.
 
-Le prototype a été écrit dans le livre ; il reste à le porter dans le module. Il compte environ 470 lignes et ajoute 5 à 7 Ko compressés par page.
+La nouvelle version doit se charger sous Node 10 et avec Asciidoctor.js 2.2.9, qui construisent le livre.
 
-*Contrôle* : mêmes sorties dans Safari. Chromium et Firefox ont été essayés, et les 132 exemples y tournent.
+*Contrôle* : la construction passe sous Node 10, les blocs interactifs s'exécutent dans la page, et plus rien n'est chargé depuis runkit.com.
 
 ### Lot 4. Le module npm `nodebook` · taille S
 
@@ -126,14 +126,13 @@ assert.deepEqual(notes.toSorted(croissant), [1, 2, 10]); // <2>
 | Relire chaque lot | au fil de l'eau |
 | Ajouter les deux clés S3 de Guichet dans les secrets GitHub | avant le lot 6 |
 | Révoquer l'ancienne clé de déploiement chez alwaysdata | dès que possible |
-| Essayer l'exécuteur dans Safari, si possible avec un lecteur d'écran | pendant le lot 3 |
-| Publier `asciidoctor-extension-interactive-runner` sur npm | fin du lot 3 |
+| Publier `asciidoctor-extension-interactive-runner` sur npm | avant le lot 3 |
 | Publier `nodebook` sur npm | lot 6 |
 | Demander à Eyrolles où en est la fiche de la 2ᵉ édition | avant l'étape 1 de la v2 |
 
 ## Où en sont les preuves
 
-- **Testé** : la chaîne de tests, Asciidoctor, l'exécuteur, les assertions, les installations et le déploiement (sur un serveur Garage local, pas chez Deuxfleurs).
+- **Testé** : la chaîne de tests, Asciidoctor, les assertions, les installations et le déploiement (sur un serveur Garage local, pas chez Deuxfleurs).
 - **Contre-vérifié** : une seconde passe, chargée de réfuter ces résultats, confirme les choix techniques. Ses corrections sont intégrées ici.
 - **Trié** : les 360 constats sont [répartis entre v1 et v2](inventaire-node-26/tri.md).
 - **Exécuté sur GitHub Actions** : les tests et la construction du lot 1, sous Node 10.
