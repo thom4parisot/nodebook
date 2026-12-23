@@ -564,9 +564,11 @@ include::{sourceDir}/static/send.js[]
 ----
 <1> En utilisant la syntaxe{nbsp}``*``, le routeur accepte une arborescence de chemins – `doc.pdf` tout comme `un/long/chemin.pdf`.
 <2> L'arborescence se récupère avec un paramètre du même{nbsp}nom –{nbsp}``*``.
-<3> Le module _send_ prend en charge la suite de la transmission.
+<3> Le module _send_ prend en charge la suite de la transmission – l'option `root` refuse les chemins qui sortent de ce répertoire.
 
-Nous n'avons pas apporté de grands bouleversements, si ce n'est que les
+L'option `root` corrige la faille décrite dans l'encadré précédent :
+[URL]#{serverUrl}/files/..%2F..%2Fhello.js# répond désormais avec une erreur{nbsp}403.
+Pour le reste, nous n'avons pas apporté de grands bouleversements, si ce n'est que les
 fichiers inexistants ne font plus planter l'application
 et que les en-têtes de réponses sont plus fournis qu'avant :
 
@@ -1479,8 +1481,8 @@ $ node framework/middleware-multi.js
 ----
 include::{sourceDir}/framework/middleware-multi.js[]
 ----
-<1> Nous branchons le middleware utilisé dans la section <<static,répondre avec des fichiers statiques>> sur l'URL `{serveUrl}/files`.
-<2> Nous branchons les middlewares de <<security,sécurité>> à notre application.
+<1> Nous branchons les middlewares de <<security,sécurité>> à notre application – en premier, car un middleware ne s'applique qu'à ce qui est déclaré après{nbsp}lui.
+<2> Nous branchons le middleware utilisé dans la section <<static,répondre avec des fichiers statiques>> sur l'URL `{serverUrl}/files`.
 <3> La racine de l'application affiche une image contenue dans un autre répertoire.
 
 Le mécanisme de middlewares est minimaliste, et pourtant, il nous permet de
@@ -1792,7 +1794,7 @@ $ node framework/session.js
 ----
 include::{sourceDir}/framework/session.js[]
 ----
-<1> Configuration du middleware avec un secret qui rend moins prévisible le nom du <<cookies,cookie>>.
+<1> Configuration du middleware avec un secret qui signe le <<cookies,cookie>> pour détecter sa falsification – en production, utilisez une longue valeur aléatoire, lue depuis une variable d'environnement.
 <2> Création d'une donnée de session nommée `pokemon`, de valeur aléatoire.
 <3> Affiche un message similaire à `Mon Pokémon en session : Pikachu`.
 
@@ -2659,11 +2661,11 @@ des données ailleurs sur l'ordinateur.
 include::{sourceDir}/path-traversal.js[]
 ----
 <1> Affiche `/etc/passwd` – notre chemin de base a été complètement remplacé.
-<2> Affiche `+/.../chapter-07/examples+` – notre chemin de base a été complètement remplacé.
+<2> Affiche `+/etc/passwd doit commencer par /.../chapter-07/examples/+` – le séparateur `sep` évite d'accepter un répertoire voisin comme `+/.../chapter-07/examples-prives+`.
 
 Un moyen solide de vérifier que nous n'avons pas été dérouté·e en dehors
 d'un répertoire racine – ici, `base_dir` – est de vérifier que le chemin final
-débute bien par le chemin du répertoire racine.
+débute bien par le chemin du répertoire racine, suivi d'un{nbsp}séparateur.
 indexterm:[sécurité, en-tête HTTP]
 indexterm:[HTTP, sécurité]
 

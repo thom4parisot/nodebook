@@ -1,7 +1,7 @@
 # Plan : la révision 2 (1.1.0), puis la v2
 
 Établi le 23 décembre 2026, à partir de [l'inventaire](inventaire-node-26/README.md) et de prototypes exécutés hors du dépôt.
-Seul le lot 1 est réalisé, sur la branche de travail. La branche `v1` n'a pas bougé.
+Les lots 1 et 2 sont réalisés sur la branche de travail. La branche `v1` n'a pas bougé.
 
 ## Les règles
 
@@ -30,12 +30,12 @@ Un lot correspond à un commit relu séparément.
 
 *Contrôle* : `npm test` et les trois constructions sortent en succès sous Node 10.
 
-### Lot 2. La sécurité · taille S
+### Lot 2. La sécurité · taille S · fait sur la branche de travail, sauf la clé
 
 - **Retirer polyfill.io** du chapitre 9 et expliquer pourquoi. Le site, lui, ne le charge pas.
 - **Corriger trois exemples du chapitre 7** : `static/send.js`, qui livre n'importe quel fichier du disque, la vérification de chemin contournable, et `helmet`, placé trop tard.
 - **Corriger trois passages du texte** : la phrase qui promet que l'audit npm garantit un projet « non compromis », le rôle du secret de session au chapitre 7, et la commande Homebrew, qui passe par une adresse abandonnée.
-- **Héberger `menuspy` avec le livre.** Chaque page charge ce script depuis unpkg.com : c'est le même risque que polyfill.io.
+- **Remplacer `menuspy` par du code natif** (`IntersectionObserver`). Chaque page chargeait ce script depuis unpkg.com : c'était le même risque que polyfill.io.
 - **Supprimer l'ancienne clé de déploiement** du dépôt, après sa révocation chez alwaysdata. Seule la révocation protège : la clé, chiffrée, se trouve aussi dans cinq paquets npm publiés (1.0.6, 1.0.9, 1.0.10, 2.0.0-alpha.1 et alpha.2).
 
 *Contrôle* : une requête vers un fichier hors du dossier `files` est refusée.

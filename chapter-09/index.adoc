@@ -303,8 +303,6 @@ Un _polyfill_ harmonise la présence d'une fonctionnalité au sein d'une variét
 navigateurs et d'environnements ECMAScript.
 Cela se fera au prix de quelques kilo-octets de code à charger en plus
 dans nos applications.
-L'appel à un service de _polyfill_ externe entraîne un léger ralentissement du
-chargement de notre{nbsp}page.
 
 Prenons le bloc de code suivant :
 
@@ -338,32 +336,20 @@ notre application, peu importe l'ordre d'exécution de nos scripts.
 Parlons maintenant des méthodes d'inclusion des _polyfills_ pour mieux
 comprendre comment procéder.
 
-Le service _polyfill.io_ est de loin la méthode la plus simple à utiliser.
-Il suffit d'inclure un script dans toutes vos pages web et cet outil
-détermine les _polyfills_ à charger en fonction de la
-compatibilité du navigateur :
-
-[source,html]
-.polyfill.io.html
-----
-include::{sourceDir}/polyfill.io.html[]
-----
-
-[TIP]
-.[RemarquePreTitre]#Documentation# polyfill.io
+[CAUTION]
+.[RemarquePreTitre]#Sécurité# N'utilisez plus polyfill.io
 ====
-polyfill.io possède une documentation très complète qui aide à configurer
-finement le service en fonction de nos besoins :
+Ce livre recommandait auparavant de charger un script depuis le service
+_polyfill.io_.
+Son nom de domaine a changé de propriétaire en 2024 et a servi à diffuser du
+code malveillant sur les sites qui l'utilisaient.
+Si une de vos pages charge un script depuis `polyfill.io`, retirez-le.
 
-- [URL]#https://qa.polyfill.io/v2/docs/#
+Un script hébergé par un service externe s'exécute avec les mêmes droits que
+le nôtre : il peut lire et modifier toute la{nbsp}page.
 ====
 
-Nous pouvons déduire deux règles de cet exemple :
-
-- Inclure les _polyfills_ en tout premier.
-- Les inclure en dehors de notre code.
-
-La deuxième méthode est d'embarquer les _polyfills_ dans notre base de code.
+La première méthode est d'embarquer les _polyfills_ dans notre base de code.
 L'avantage est de maîtriser notre base de code et de ne pas dépendre d'un service externe.
 L'inconvénient est que nous chargeons du code qui sera inutile dans les
 navigateurs et environnements disposant déjà de ces fonctionnalités.

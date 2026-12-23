@@ -8,16 +8,25 @@ module.exports = function hashScrollExtension () {
         return '';
       }
 
-      return `<script>
-(function(d){
-  d.addEventListener('DOMContentLoaded', function(){
-    const script = d.createElement('script');
-    script.src = 'https://unpkg.com/menuspy@1.3.0/dist/menuspy.js';
-    script.async = true;
-    script.onload = () => new MenuSpy(document.querySelector('#toc'), {enableLocationHash: false});
-    d.body.appendChild(script);
+      return `<script type="module">
+const links = [...document.querySelectorAll('#toc li > a[href^="#"]')];
+const end = document.querySelector('section.next li:last-child');
+const passed = new Set();
+
+const onChange = entries => {
+  entries.forEach(({isIntersecting, target}) => {
+    isIntersecting ? passed.add(target) : passed.delete(target);
   });
-})(document);</script>
+
+  // on lit la section du dernier titre passé en haut de l'écran, ou la toute dernière en bas de page
+  const current = (passed.has(end) ? links.length : passed.size) - 1;
+  links.forEach((link, i) => link.parentElement.classList.toggle('active', i === current));
+};
+
+const titles = new IntersectionObserver(onChange, {rootMargin: '999999px 0px -99% 0px'});
+links.forEach(({hash}) => titles.observe(document.getElementById(decodeURIComponent(hash.slice(1)))));
+end && new IntersectionObserver(onChange).observe(end);
+</script>
 <style type="text/css">
 #toc li.active > a[href^="#"] {
   font-weight: bold;
