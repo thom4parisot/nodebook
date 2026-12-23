@@ -1,7 +1,7 @@
 # Plan : la révision 2 (1.1.0), puis la v2
 
 Établi le 23 décembre 2026, à partir de [l'inventaire](inventaire-node-26/README.md) et de prototypes exécutés hors du dépôt.
-Les lots 1 et 2 sont réalisés sur la branche de travail. La branche `v1` n'a pas bougé.
+Les lots 1, 2 et 4 sont réalisés sur la branche de travail. La branche `v1` n'a pas bougé.
 
 ## Les règles
 
@@ -51,11 +51,14 @@ La nouvelle version doit se charger sous Node 10 et avec Asciidoctor.js 2.2.9, q
 
 *Contrôle* : la construction passe sous Node 10, les blocs interactifs s'exécutent dans la page, et plus rien n'est chargé depuis runkit.com.
 
-### Lot 4. Le module npm `nodebook` · taille S
+### Lot 4. Le module npm `nodebook` · taille S · fait sur la branche de travail
 
 - **Accepter Node 10 et suivants** dans le `package.json` du livre. Avec un Node récent, `npm install --global nodebook` installe aujourd'hui une version de 2014, sans commande.
 - **Réparer `nodebook read` et `nodebook install`**, dont les échecs passent inaperçus.
-- **Préparer la cohabitation avec la v2** : l'avis de mise à jour proposera `nodebook@1`, pour ne pas faire basculer un lecteur vers la v2.
+- **Préparer la cohabitation avec la v2** : l'avis de mise à jour propose `nodebook@1`, et se tait quand la dernière version publiée est une 2.x.
+- **Retirer le script `postinstall`**, qui affiche un avertissement de sécurité avec npm 11 et 12.
+- **Construire les pages avant chaque publication** : un oubli livrerait un livre vide.
+- **Rafraîchir les dépendances du projet**, à la racine seulement : 57 failles connues en moins sur 90.
 
 Les dépendances des chapitres ne changent pas.
 

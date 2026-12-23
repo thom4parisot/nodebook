@@ -8,7 +8,7 @@ const pkg = require('./package.json');
 const http = require('http');
 const finalhandler = require('finalhandler');
 const getPort = require('get-port');
-const {dirname, sep, extname, basename} = require('path');
+const {dirname, join, sep, extname, basename} = require('path');
 
 const {PORT:port=3000, HOST:host='127.0.0.1'} = process.env;
 
@@ -16,8 +16,8 @@ const {PORT:port=3000, HOST:host='127.0.0.1'} = process.env;
  Static files handling
  */
 const serveStatic = require('serve-static');
-const staticDist = serveStatic('./dist');
-const staticRoot = serveStatic('./');
+const staticDist = serveStatic(join(__dirname, 'dist'));
+const staticRoot = serveStatic(__dirname);
 
 /*
  Server definition

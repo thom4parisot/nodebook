@@ -15,13 +15,12 @@
     "prestart": "npm run build:html",
     "start": "node server.js",
     "test": "tape 'tests/*.js'",
-    "test:docker": "docker run -ti --rm -v $(pwd):/tests -e CI=1 -e DEBUG=tape-spawn -w /tests node:${npm_package_engines_node}-slim npm cit",
+    "test:docker": "docker run -ti --rm -v $(pwd):/tests -e CI=1 -e DEBUG=tape-spawn -w /tests node:10-slim npm cit",
     "posttest": "npm run lint",
-    "postinstall": "node bin/cli.js --help"
+    "prepublishOnly": "make build-html"
   },
   "engines": {
-    "node": "10",
-    "npm": "6"
+    "node": ">=10"
   },
   "repository": {
     "type": "git",
@@ -54,7 +53,7 @@
     "finalhandler": "^1.1.2",
     "get-port": "^5.1.1",
     "glob": "^7.2.0",
-    "serve-static": "^1.14.2",
+    "serve-static": "^1.16.3",
     "update-check": "^1.5.4",
     "yargs": "^14.2.3"
   },
