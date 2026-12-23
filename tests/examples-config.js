@@ -63,6 +63,10 @@ module.exports = {
   'chapter-03/examples/number/parse-int.js': {
     stdout: '16\n10\n2560\n',
   },
+  'chapter-03/examples/promise/async-await.js': {
+    // trois attentes aléatoires de 2 secondes au plus
+    timeout: 8000
+  },
   'chapter-04/examples/errors/callback.js': {
     stderr: 'ENOENT'
   },
