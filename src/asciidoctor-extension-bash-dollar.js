@@ -1,6 +1,7 @@
 'use strict';
 
-const isBash = (b) => b.getAttribute('language', 'bash');
+// un bloc coloré est échappé après nous, et Asciidoctor y pose déjà les numéros de légende
+const isPlain = (b) => !b.hasSubstitution('highlight');
 const index = (blocks, block) => blocks.findIndex(el => el === block);
 
 module.exports = function bash$Extension () {
@@ -10,7 +11,7 @@ module.exports = function bash$Extension () {
         return doc;
       }
 
-      doc.findBy({ context: 'listing' }, isBash).forEach(block => {
+      doc.findBy({ context: 'listing' }, isPlain).forEach(block => {
         const {parent} = block;
         const dollar_regexp = /^(\$+) (.+)$/;
 

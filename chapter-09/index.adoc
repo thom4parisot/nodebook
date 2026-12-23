@@ -624,6 +624,7 @@ indexterm:[Babel]
 indexterm:[Babel, conversion]
 
 ----
+$ cd $(nodebook dir chapter-09 --root)
 $ ./node_modules/.bin/browserify \
   -t babelify \
   -e examples/import/script-import-jquery.js \
@@ -1335,7 +1336,7 @@ La synchronisation peut être activée avec tous les exemples du chapitre en
 suffixant la commande `npm start` :
 
 ----
-$ cd $(nodebook dir chapter-09)
+$ cd $(nodebook dir chapter-09 --root)
 $ npm start -- --with-sync
 ----
 
@@ -1398,7 +1399,7 @@ La commande `npm run watch` de ce chapitre démarre un serveur web et reconstrui
 en continu le fichier `{sourceDir}/livereload/react-app-hmr.js` :
 
 ----
-$ cd $(nodebook dir chapter-09)
+$ cd $(nodebook dir chapter-09 --root)
 $ npm run watch
 ----
 
@@ -1656,16 +1657,17 @@ _sharp_ nous aidera entre autres à redimensionner, découper, retourner, recent
 assembler et appliquer des effets graphiques de manière prédictible.
 
 ----
+$ mkdir -p images/thumbs images/square
 $ ./node_modules/.bin/sharp resize 500 \
-  --min \
+  --fit inside \
   -i images/*.png \
-  --output ./images/thumbs
+  --output './images/thumbs/{base}'
 ----
 
 La commande précédente illustre une opération de redimensionnement d'images :
 
 - d'une dimension de 500 pixels de largeur ;
-- minimum, pour respecter les proportions initiales – sans cet attribut les images seraient des carrés
+- `--fit inside`, pour respecter les proportions initiales – sans cet attribut les images seraient des carrés
 de 500 pixels de large et de haut ;
 - ciblant toutes les images PNG du répertoire `images` ;
 - puis exportées dans le répertoire `images/thumbs`.
@@ -1673,7 +1675,7 @@ de 500 pixels de large et de haut ;
 ----
 $ ./node_modules/.bin/sharp grayscale \
   -i images/*.png \
-  --output ./images/square
+  --output './images/square/{base}'
 ----
 
 À l'inverse, cette commande illustre la conversion en noir et blanc
