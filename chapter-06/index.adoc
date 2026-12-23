@@ -1647,7 +1647,7 @@ C'est le gestionnaire de services des distributions Linux Ubuntu, Debian, Fedora
 include::{sourceDir}/systemd/nodebook.d/app.conf[]
 ----
 <1> L'application démarrera dès que l'interface réseau sera opérationnelle.
-<2> L'application sera relancée en cas de plantage – maximum 5 fois dans un délai de 120 secondes.
+<2> L'application sera relancée en cas de plantage.
 <3> Le processus sera démarré au nom de l'utilisateur système `nobody`.
 <4> C'est comme si nous nous placions dans `/usr/local/node-app` avant de lancer l'application – c'est la valeur qu'on retrouve avec `process.cwd()`.
 <5> Commande à exécuter pour démarrer l'application.
@@ -1664,8 +1664,9 @@ $ sudo systemctl start ##nodebook##.service
 Les commandes `systemctl stop` et `systemctl restart`
 arrêtent et relancent un service.
 
-Dans tous les cas, le service sera lancé automatiquement au prochain
-démarrage du système d'exploitation.
+Pour que le service soit lancé automatiquement au prochain démarrage
+du système d'exploitation, ajoutez au fichier une section `[Install]` avec
+`WantedBy=multi-user.target`, puis exécutez `systemctl enable nodebook.service`.
 
 [TIP]
 .[RemarquePreTitre]#Alternative# Et{nbsp}pour Windows ?

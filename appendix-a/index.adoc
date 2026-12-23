@@ -239,6 +239,9 @@ lors d'un `push`, avant un `commit` ou après avoir rapatrié des changements.
 }
 ----
 
+Cette écriture vaut jusqu'à la version{nbsp}4.0 de _husky_ ; les suivantes, à partir de
+janvier{nbsp}2020, l'ignorent sans rien afficher.
+
 La liste complète des _hooks_ Git se trouve dans la documentation
 officielle : [URL]#https://git-scm.com/docs/githooks#.
 
@@ -903,6 +906,9 @@ clés/valeurs distribuées et performantes.
 ----
 include::{sourceDir}/redis.js[]
 ----
+
+Pour que cet exemple fonctionne, remplacez `promisify(client.hset)`
+par `promisify(client.hset).bind(client)`.
 
 [CAUTION]
 .[RemarquePreTitre]#Déconseillé# hiredis

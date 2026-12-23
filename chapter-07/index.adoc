@@ -1108,7 +1108,7 @@ $ node cookies/parse.js
 ----
 include::{sourceDir}/cookies/parse.js[]
 ----
-<1> Nous passons l'intégralité de l'en-tête de requête `Cookie` à la fonction `cookie.parse`.
+<1> Nous passons l'intégralité de l'en-tête de requête `Cookie` à la fonction `cookie.parse` – elle lève une erreur, qui arrête le serveur, si le client n'a encore aucun cookie.
 <2> Affiche `{"compteur":"1"}`.
 indexterm:[HTTP, en-tête, Cookie]
 indexterm:[application web, cookie]
@@ -1127,7 +1127,7 @@ $ node cookies/set-multiple.js
 include::{sourceDir}/cookies/set-multiple.js[]
 ----
 <1> Nous créons plusieurs cookies en passant un tableau de valeurs à la méthode `response.setHeader()`.
-<2> Crée un cookie dont la durée est limitée à 9{nbsp}millions de secondes (~104{nbsp}jours).
+<2> Crée un cookie dont la durée est limitée à 9{nbsp}millions de secondes (~104{nbsp}jours) – à condition d'écrire `Max-Age=9000000`, avec un signe égal.
 <3> Crée un cookie visible pour le chemin d'accès `/path` (et les sous-chemins) – la deuxième directive empêche les scripts clients d'en lire ou modifier la valeur.
 <4> L'utilisation de `cookie.serialize()` est une autre manière de créer des cookies en construisant un objet ECMAScript au lieu d'une chaîne de caractères.
 <5> La ligne précédente équivaut à l'écriture de cette ligne.

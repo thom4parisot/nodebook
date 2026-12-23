@@ -231,6 +231,8 @@ include::{sourceDir}/bin/time-sh.js[lines=1..5]
 Le programme `/usr/bin/env` crée un nouvel environnement d'exécution
 et le reste du script est passé au programme référencé en argument – ici,{nbsp}``node``.
 Ce nouvel environnement dure le temps de l'exécution du script.
+Sous Linux, supprimez d'abord le repère `+# <1>+` de la première ligne du fichier
+installé : il empêche le script de démarrer.
 
 ----
 $ ./bin/time-sh.js
@@ -453,7 +455,7 @@ Le paramétrage est similaire à celui des _alias_.
 ----
 include::{sourceDir}/options/defaults.js[]
 ----
-<1> L'option `--country` aura{nbsp}``FR`` comme valeur par défaut.
+<1> L'option `--country` aura{nbsp}``FR`` comme valeur par défaut – à condition d'écrire `default` au lieu de `defaults`.
 
 Un autre concept utile est celui des *types*.
 Nous définissons explicitement nos attentes sur ce que telle ou telle option
@@ -1950,6 +1952,9 @@ en mémoire.
 En travaillant directement sur les flux avec le module _through2_,
 les transformations sont faites en temps réel, au fur et à mesure où les données
 sont lues, bloc par{nbsp}bloc.
+Dans votre code, appelez aussi la fonction de rappel reçue en troisième argument
+par la fonction de transformation : sans elle, ces exemples s'arrêtent après
+64{nbsp}kilo-octets.
 
 Nous sommes désormais en mesure de travailler avec des fichiers au même
 titre qu'avec l'entrée et la sortie standards.
