@@ -64,7 +64,7 @@ Les dépendances des chapitres ne changent pas.
 
 *Contrôle* : une installation neuve donne la commande `nodebook`, sous Node 10 et sous Node 26.
 
-### Lot 5. Les errata et les notes · taille M · première partie faite sur la branche de travail
+### Lot 5. Les errata et les notes · taille M · presque fini sur la branche de travail
 
 **Les réparations, faites :**
 
@@ -73,12 +73,20 @@ Les dépendances des chapitres ne changent pas.
 - **L'affichage** : plus de morceaux de commandes cachés, ni de liste affichée en un seul paragraphe, ni de balise visible dans le code.
 - **Les commandes à recopier** partent du bon dossier et passent sous Node 10.
 
+**Les errata et les marqueurs, faits**, après lecture de chaque texte par l'auteur :
+
+- **88 corrections** de ce qui était faux, au mot près, sans toucher au propos.
+- **34 marqueurs** « Service fermé », « Nouveau nom » ou « Déconseillé », sur le modèle de celui de polyfill.io.
+- **12 phrases** sous des exemples faux. Leur code ne change pas : il se corrige en v2.
+
+**À revoir avec l'auteur :**
+
+- Les marqueurs de RunKit (ch. 2 et 6), de `node-sass` (ch. 7, 9 et annexe A) et de `pkg` (ch. 8).
+- La mention « Node 10 n'est plus maintenu » dans l'encadré des versions.
+- Les accents graves visibles autour de quatre mots du chapitre 3.
+
 **À faire :**
 
-- **Corriger les affirmations fausses**, même sous Node 10 : `async/await`, portée, dates.
-- **Signaler les exemples faux** par une note, sans changer leur code.
-- **Décider du sort de `chapter-08/examples/bin/time-sh.js`.** Le numéro de légende sur sa première ligne l'empêche de démarrer : une note n'y suffit pas.
-- **Poser des notes datées** sur les services fermés et les tarifs de 2018.
 - **Ajouter un bandeau** : « Écrit pour Node 10. 1ʳᵉ édition, révision 2. »
 - **Publier une page d'errata.** Elle servira aussi à qui possède le livre papier.
 

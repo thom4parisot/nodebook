@@ -31,7 +31,18 @@ Texte de la note.
 
 `TIP` pour un conseil, `NOTE` pour un complément, `CAUTION` et `WARNING` pour un risque. Réutiliser une étiquette du livre : Documentation, Pratique, Alternative, Lien, Histoire, Raccourci, Question, Avancé, Attention, Sécurité, Performance, Glossaire, Compatibilité.
 
-Une note sur un service fermé ou un tarif dit ce qui a changé et depuis quand, avec une date vérifiée. Elle ne réécrit pas la section.
+**Service ou outil qui a changé** : poser un marqueur juste avant le premier passage concerné du chapitre, et laisser le texte d'origine tel quel.
+
+```asciidoc
+[CAUTION]
+.[RemarquePreTitre]#Service fermé# Glitch
+====
+Glitch a cessé d'héberger des applications le 8{nbsp}juillet{nbsp}2025.
+Les manipulations proposées avec ce service dans ce chapitre ne fonctionnent plus.
+====
+```
+
+Trois étiquettes : « Service fermé » et « Déconseillé » avec `CAUTION`, « Nouveau nom » avec `NOTE`. Une ou deux phrases, avec une date vérifiée. Pas de recommandation d'un autre outil. Le marqueur se place hors d'une liste : au milieu, il la coupe en deux.
 
 ## Les blocs à recopier
 
