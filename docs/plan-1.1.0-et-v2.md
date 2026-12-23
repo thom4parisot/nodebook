@@ -24,8 +24,8 @@ Un lot correspond à un commit relu séparément.
 ### Lot 1. La chaîne de tests et Asciidoctor · taille S · fait sur la branche de travail
 
 - **Corriger `tests/examples.js` au minimum** : 2 lignes changées, plus un nettoyage de sa configuration. Les outils de test restent les mêmes. Sous Node 10, il n'y a qu'un échec réel, et c'est l'attente du test qui est fausse.
-- **Passer Asciidoctor.js de 2.2.6 à 2.2.9**, dernière version utilisable sous Node 10. Elle répare au passage cinq passages mal affichés.
-- **Afficher les avertissements de construction**, masqués par une condition inversée, et récupérer la ligne perdue d'un tableau du chapitre 8.
+- **Passer Asciidoctor.js de 2.2.6 à 2.2.9**, dernière version utilisable sous Node 10. Elle répare au passage quatre passages mal affichés.
+- **Afficher les avertissements de construction**, masqués par une condition inversée, et récupérer l'explication perdue d'un tableau du chapitre 8.
 - **Ajouter un workflow GitHub Actions de test**, sous Node 10.
 
 *Contrôle* : `npm test` et les trois constructions sortent en succès sous Node 10.
@@ -34,8 +34,9 @@ Un lot correspond à un commit relu séparément.
 
 - **Retirer polyfill.io** du chapitre 9 et expliquer pourquoi. Le site, lui, ne le charge pas.
 - **Corriger trois exemples du chapitre 7** : `static/send.js`, qui livre n'importe quel fichier du disque, la vérification de chemin contournable, et `helmet`, placé trop tard.
-- **Corriger deux passages du texte** : la phrase qui promet que l'audit npm garantit un projet « non compromis », et la commande Homebrew, qui passe par une adresse abandonnée.
-- **Supprimer l'ancienne clé de déploiement** du dépôt, après sa révocation chez alwaysdata.
+- **Corriger trois passages du texte** : la phrase qui promet que l'audit npm garantit un projet « non compromis », le rôle du secret de session au chapitre 7, et la commande Homebrew, qui passe par une adresse abandonnée.
+- **Héberger `menuspy` avec le livre.** Chaque page charge ce script depuis unpkg.com : c'est le même risque que polyfill.io.
+- **Supprimer l'ancienne clé de déploiement** du dépôt, après sa révocation chez alwaysdata. Seule la révocation protège : la clé, chiffrée, se trouve aussi dans cinq paquets npm publiés (1.0.6, 1.0.9, 1.0.10, 2.0.0-alpha.1 et alpha.2).
 
 *Contrôle* : une requête vers un fichier hors du dossier `files` est refusée.
 
@@ -48,7 +49,7 @@ Un lot correspond à un commit relu séparément.
 
 Le prototype a été écrit dans le livre ; il reste à le porter dans le module. Il compte environ 470 lignes et ajoute 5 à 7 Ko compressés par page.
 
-*Contrôle* : mêmes sorties dans Firefox et Safari. Seul Chromium a été essayé.
+*Contrôle* : mêmes sorties dans Safari. Chromium et Firefox ont été essayés, et les 132 exemples y tournent.
 
 ### Lot 4. Le module npm `nodebook` · taille S
 
@@ -65,7 +66,9 @@ Les dépendances des chapitres ne changent pas.
 - **Reprendre les PR 423, 463, 464, 465 et 520.** Elles ne touchent qu'au texte.
 - **Corriger les affirmations fausses**, même sous Node 10 : `async/await`, portée, dates.
 - **Signaler les exemples faux** par une note, sans changer leur code.
-- **Réparer** les liens MDN, les renvois internes et la commande `cd` du chapitre 5.
+- **Réparer les liens** : 36 renvois cassés à l'intérieur des chapitres, 22 entre chapitres, et les liens MDN.
+- **Réparer l'affichage.** Le site cache aujourd'hui des morceaux de commandes, comme `<key> <value>` au chapitre 5, et cinq listes s'affichent en un seul paragraphe.
+- **Réparer les commandes à recopier**, dont `cd` et la mise à jour de npm au chapitre 5. Sous Node 10, `npm install --global npm` installe npm 12, et plus aucune commande npm ne fonctionne.
 - **Poser des notes datées** sur les services fermés et les tarifs de 2018.
 - **Ajouter un bandeau** : « Écrit pour Node 10. 1ʳᵉ édition, révision 2. »
 - **Publier une page d'errata.** Elle servira aussi à qui possède le livre papier.
@@ -122,8 +125,8 @@ assert.deepEqual(notes.toSorted(croissant), [1, 2, 10]); // <2>
 |---|---|
 | Relire chaque lot | au fil de l'eau |
 | Ajouter les deux clés S3 de Guichet dans les secrets GitHub | avant le lot 6 |
-| Révoquer l'ancienne clé de déploiement chez alwaysdata | avant le lot 2 |
-| Essayer l'exécuteur dans Firefox et Safari, si possible avec un lecteur d'écran | pendant le lot 3 |
+| Révoquer l'ancienne clé de déploiement chez alwaysdata | dès que possible |
+| Essayer l'exécuteur dans Safari, si possible avec un lecteur d'écran | pendant le lot 3 |
 | Publier `asciidoctor-extension-interactive-runner` sur npm | fin du lot 3 |
 | Publier `nodebook` sur npm | lot 6 |
 | Demander à Eyrolles où en est la fiche de la 2ᵉ édition | avant l'étape 1 de la v2 |
@@ -131,5 +134,7 @@ assert.deepEqual(notes.toSorted(croissant), [1, 2, 10]); // <2>
 ## Où en sont les preuves
 
 - **Testé** : la chaîne de tests, Asciidoctor, l'exécuteur, les assertions, les installations et le déploiement (sur un serveur Garage local, pas chez Deuxfleurs).
-- **En cours** : une seconde vérification, chargée de réfuter ces résultats, et le tri fin des 360 constats entre v1 et v2. La liste exacte du lot 5 peut encore bouger.
-- **Non testé** : Firefox, Safari, Windows, macOS, l'exécution réelle sur GitHub Actions.
+- **Contre-vérifié** : une seconde passe, chargée de réfuter ces résultats, confirme les choix techniques. Ses corrections sont intégrées ici.
+- **Trié** : les 360 constats sont [répartis entre v1 et v2](inventaire-node-26/tri.md).
+- **Exécuté sur GitHub Actions** : les tests et la construction du lot 1, sous Node 10.
+- **Non testé** : Safari, Windows, macOS, le déploiement réel chez Deuxfleurs.
