@@ -1,7 +1,7 @@
 # Plan : la révision 2 (1.1.0), puis la v2
 
 Établi le 23 décembre 2026, à partir de [l'inventaire](inventaire-node-26/README.md) et de prototypes exécutés hors du dépôt.
-Le livre n'est pas encore modifié.
+Seul le lot 1 est réalisé, sur la branche de travail. La branche `v1` n'a pas bougé.
 
 ## Les règles
 
@@ -21,9 +21,9 @@ Trois exemples sont faux même sous Node 10 : les flux du chapitre 8 perdent 90 
 
 Un lot correspond à un commit relu séparément.
 
-### Lot 1. La chaîne de tests et Asciidoctor · taille S
+### Lot 1. La chaîne de tests et Asciidoctor · taille S · fait sur la branche de travail
 
-- **Corriger `tests/examples.js` au minimum** : 7 lignes changées, plus un nettoyage de sa configuration. Les outils de test restent les mêmes. Sous Node 10, il n'y a qu'un échec réel, et c'est l'attente du test qui est fausse.
+- **Corriger `tests/examples.js` au minimum** : 2 lignes changées, plus un nettoyage de sa configuration. Les outils de test restent les mêmes. Sous Node 10, il n'y a qu'un échec réel, et c'est l'attente du test qui est fausse.
 - **Passer Asciidoctor.js de 2.2.6 à 2.2.9**, dernière version utilisable sous Node 10. Elle répare au passage cinq passages mal affichés.
 - **Afficher les avertissements de construction**, masqués par une condition inversée, et récupérer la ligne perdue d'un tableau du chapitre 8.
 - **Ajouter un workflow GitHub Actions de test**, sous Node 10.

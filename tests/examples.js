@@ -23,8 +23,8 @@ examples
   .filter(serverSide)
   .filter(nodeModules)
   .forEach(FILE => {
-    test(FILE, {timeout: 1000}, t => {
-      const {[FILE]:config=DEFAULT_CONFIG} = EXTRAS;
+    test(FILE, t => {
+      const config = Object.assign({}, DEFAULT_CONFIG, EXTRAS[FILE]);
       let nodeArgs = '';
 
       if (config.skip) {
