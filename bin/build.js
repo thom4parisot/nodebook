@@ -11,6 +11,7 @@ const externalLinksAttributes = require('../src/asciidoctor-external-links-attri
 const prismExtension = require('asciidoctor-prism-extension');
 const MDNExtension = require('../src/asciidoctor-extension-mdn.js');
 const hashScroll = require('../src/asciidoctor-toc-hash-scroll.js');
+const accessibleConverter = require('../src/asciidoctor-html5-accessible.js');
 const styles = require('../src/asciidoctor-opendocument-styles.js');
 const memoryLogger = asciidoctor.MemoryLogger.create();
 
@@ -57,6 +58,7 @@ const BUILD_DIR = join(__dirname, '..', 'dist');
 
 asciidoctor.LoggerManager.setLogger(memoryLogger);
 asciidoctor.SyntaxHighlighter.register('prism', prismExtension);
+accessibleConverter.register(asciidoctor);
 asciidoctor.Extensions.register(microtypoExtension);
 asciidoctor.Extensions.register(runnerExtension);
 asciidoctor.Extensions.register(bash$Extension);
@@ -70,8 +72,8 @@ const builder = (backend, ext, attributes=DEFAULT_ATTRIBUTES) => {
   return (SOURCE_FILE) => {
     const destinationFile = SOURCE_FILE.replace('.adoc', ext);
     const source = `${SOURCE_FILE} (${destinationFile})`;
-    // book.css est partagée entre les pages, à toute profondeur
-    const stylesdir = relative(dirname(SOURCE_FILE), 'src');
+    // la feuille et le sommaire sont partagés entre les pages, à toute profondeur
+    const rootdir = relative(dirname(SOURCE_FILE), '.') || '.';
     spinner.start(source);
 
     asciidoctor.convertFile(join(__dirname, '..', SOURCE_FILE), {
@@ -80,7 +82,7 @@ const builder = (backend, ext, attributes=DEFAULT_ATTRIBUTES) => {
       safe: 'unsafe',
       doctype: 'book',
       backend,
-      attributes: [...attributes, `stylesdir=${stylesdir}`],
+      attributes: [...attributes, `rootdir=${rootdir}`, `stylesdir=${rootdir}/src`],
     });
 
     spinner.succeed();

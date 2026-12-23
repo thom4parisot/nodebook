@@ -267,12 +267,31 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* 12.5 : lien d'évitement, visible à la prise de focus */
+.evitement {
+  background: var(--papier-titre);
+  left: 0;
+  padding: .75rem 1.25rem;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+}
+
+.evitement:not(:focus) {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
+  width: 1px;
+}
+
 /* cible d'une ancre du sommaire */
 [id] {
   scroll-margin-top: 1rem;
 }
 
-[id]:target {
+[id]:target:not(#content) {
   background: var(--fond-astuce);
 }
 
@@ -712,6 +731,11 @@ table.tableblock :is(th, td) {
 
 table.tableblock thead th {
   border-bottom: .25rem solid var(--filet);
+}
+
+/* en-têtes de ligne : souvent des adresses ou des noms de code longs */
+table.tableblock tbody th {
+  overflow-wrap: anywhere;
 }
 
 .hdlist {
