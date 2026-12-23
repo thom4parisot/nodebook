@@ -64,19 +64,25 @@ Les dépendances des chapitres ne changent pas.
 
 *Contrôle* : une installation neuve donne la commande `nodebook`, sous Node 10 et sous Node 26.
 
-### Lot 5. Les errata et les notes · taille M
+### Lot 5. Les errata et les notes · taille M · première partie faite sur la branche de travail
 
-- **Reprendre les PR 423, 463, 464, 465 et 520.** Elles ne touchent qu'au texte.
+**Les réparations, faites :**
+
+- **Les PR 423, 463, 464, 465 et 520** sont fusionnées dans la branche. GitHub les fermera quand elle arrivera dans `v1`, sauf si elle est fusionnée en _squash_.
+- **Les liens** : 58 renvois cassés réparés, encadrés MDN remis sur les bonnes adresses. Restent les 12 liens « Retour au sommaire », traités au lot 6.
+- **L'affichage** : plus de morceaux de commandes cachés, ni de liste affichée en un seul paragraphe, ni de balise visible dans le code.
+- **Les commandes à recopier** partent du bon dossier et passent sous Node 10.
+
+**À faire :**
+
 - **Corriger les affirmations fausses**, même sous Node 10 : `async/await`, portée, dates.
 - **Signaler les exemples faux** par une note, sans changer leur code.
-- **Réparer les liens** : 36 renvois cassés à l'intérieur des chapitres, 22 entre chapitres, et les liens MDN.
-- **Réparer l'affichage.** Le site cache aujourd'hui des morceaux de commandes, comme `<key> <value>` au chapitre 5, et cinq listes s'affichent en un seul paragraphe.
-- **Réparer les commandes à recopier**, dont `cd` et la mise à jour de npm au chapitre 5. Sous Node 10, `npm install --global npm` installe npm 12, et plus aucune commande npm ne fonctionne.
+- **Décider du sort de `chapter-08/examples/bin/time-sh.js`.** Le numéro de légende sur sa première ligne l'empêche de démarrer : une note n'y suffit pas.
 - **Poser des notes datées** sur les services fermés et les tarifs de 2018.
 - **Ajouter un bandeau** : « Écrit pour Node 10. 1ʳᵉ édition, révision 2. »
 - **Publier une page d'errata.** Elle servira aussi à qui possède le livre papier.
 
-*Contrôle* : la construction n'affiche plus aucun renvoi cassé.
+*Contrôle* : `node .claude/skills/node-10/scripts/renvois.js`, après la construction, n'affiche plus aucun renvoi cassé.
 
 ### Lot 6. Le site et la publication · taille S
 

@@ -1,0 +1,54 @@
+# Écrire dans les chapitres
+
+## Le ton
+
+Le livre vouvoie (« vous »), avance avec le lecteur (« nous », « on ») et emploie l'écriture inclusive au point médian (« prévenu·e »). Les phrases sont courtes, au présent. Un exemple est annoncé par une phrase, puis expliqué par ses légendes.
+
+Corriger le mot faux, pas la phrase autour. Garder les retours à la ligne existants : le diff doit montrer la correction et rien d'autre.
+
+Espaces insécables : `{nbsp}` avant une unité ou pour lier un nom à son numéro (`chapitre{nbsp}4`). Celles de la ponctuation française sont ajoutées à la construction dans les paragraphes et les listes, pas dans les titres ni les tableaux.
+
+## Les légendes de code
+
+Une légende par numéro, dans l'ordre du code. La plus fréquente commence par « Affiche », avec la valeur exacte :
+
+```asciidoc
+<1> Affiche `false` – toutes les valeurs ne sont pas égales à `undefined`.
+<2> Affiche{nbsp}``6``.
+```
+
+Exécuter l'exemple sous Node 10 pour écrire cette valeur.
+
+## Les encadrés
+
+```asciidoc
+[NOTE]
+.[RemarquePreTitre]#Compatibilité# Titre court
+====
+Texte de la note.
+====
+```
+
+`TIP` pour un conseil, `NOTE` pour un complément, `CAUTION` et `WARNING` pour un risque. Réutiliser une étiquette du livre : Documentation, Pratique, Alternative, Lien, Histoire, Raccourci, Question, Avancé, Attention, Sécurité, Performance, Glossaire, Compatibilité.
+
+Une note sur un service fermé ou un tarif dit ce qui a changé et depuis quand, avec une date vérifiée. Elle ne réécrit pas la section.
+
+## Les blocs à recopier
+
+- **Commandes** : une invite `$ ` par commande. Le chemin des exemples passe par `{sourceDir}`, avec `[subs="+attributes"]`.
+- **Attributs dans un bloc coloré** : écrire `subs="attributes+"`. Avec `+attributes`, le YAML est coloré avant le remplacement et `{nodeCurrentVersion}` reste affiché tel quel.
+- **Exergue** `##mot##` : ajouter `subs="+quotes"`, sinon les dièses s'affichent.
+- **JSON** : pas de numéro de légende dans le bloc, l'expliquer dans le paragraphe suivant. Pour une ellipse, suivre le chapitre : `...` seul sur sa ligne au chapitre 5, `"...": "..."` ailleurs.
+- **npm** : préciser `npm@6` pour toute mise à jour de npm. La dernière version ne démarre pas sous Node 10.
+
+## Les pièges d'AsciiDoc
+
+- `indexterm:[…]` placé juste avant une liste la transforme en paragraphe. Laisser une ligne vide entre les deux.
+- Un renvoi vise un identifiant existant : `<<fs,le module fs>>` dans la page, `<<../chapter-05/index.adoc#modules,modules{nbsp}``npm``>>` vers un autre chapitre. La construction ne signale que ceux de la page (`possible invalid reference`), et sans échouer : lancer aussi [`renvois.js`](../scripts/renvois.js).
+- Une nouvelle ancre `[[nom]]` se pose devant un paragraphe si le titre n'en a pas : l'identifiant du titre, déjà utilisé par des liens, reste en place. Vérifier que le nom n'existe pas dans un autre chapitre, car le livre complet les réunit.
+- Deux accents graves (``` ``code`` ```) et deux tirets bas (`__mot__`) quand le mot touche un `{nbsp}`.
+- Une adresse s'écrit `[URL]#https://exemple.fr#`.
+
+## Les adresses
+
+Remplacer une adresse seulement si la nouvelle est confirmée. Un site injoignable depuis une machine n'est pas un site mort.
