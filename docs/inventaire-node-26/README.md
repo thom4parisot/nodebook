@@ -31,6 +31,8 @@ Chaque fiche donne les lignes exactes, l'action, la preuve et ce qu'il ne faut *
 
 ## Cinq décisions à prendre avant de commencer
 
+> **Décidé depuis** : la v1 reçoit une révision 2, publiée en `1.1.0` et limitée aux corrections mineures pour Node 10 ; le reste va en v2. Le site est hébergé chez Deuxfleurs. Voir [le plan](../plan-1.1.0-et-v2.md), qui l'emporte sur cet inventaire en cas de différence.
+
 1. **La 2ᵉ édition chez Eyrolles.** Une fiche existe (ISBN 978-2-212-67916-8), avec des dates contradictoires allant de 2021 à 2099. Est-elle réelle, dans quel format, et que permet le contrat en ligne ? La réponse décide du sort de l'export ODT, qui perd aujourd'hui les images et l'index.
 2. **L'hébergement réel du site.** Le workflow envoie les fichiers chez alwaysdata, mais le site répond comme un stockage objet, avec des pages datées du 27 septembre 2024. Tant que ce point n'est pas tranché, une correction poussée risque de n'atteindre personne.
 3. **Le sort de la v1.** Conseil : la réparer, la dater, puis la garder à son adresse comme archive. La suite se publie sous `/v2/`.
