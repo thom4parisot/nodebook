@@ -12,31 +12,29 @@ module.exports = function bash$Extension () {
 
       doc.findBy({ context: 'listing' }, isBash).forEach(block => {
         const {parent} = block;
-        const dollar_regexp = /^(\$+|#) (.+)$/;
+        const dollar_regexp = /^(\$+) (.+)$/;
 
         let isModified = false;
 
-        const lines = block.lines.map(line => {
-          if (line.match(dollar_regexp)) {
-            line = line.replace(dollar_regexp, (match, dollar, command) => {
-              const d = command; //block.$sub_specialchars(command);
+        // une fois « specialcharacters » retiré, plus rien n'échappe le texte à notre place
+        const lines = block.lines.map(raw => {
+          const line = block.hasSubstitution('specialcharacters')
+            ? block.$sub_specialchars(raw)
+            : raw;
+
+          return line
+            .replace(dollar_regexp, (match, dollar, command) => {
               isModified = true;
-
-              return `<span data-bash-subs="${dollar}"></span>${d}`;
+              return `<span data-bash-subs="${dollar}"></span>${command}`;
+            })
+            .replace(/^(&gt;|>) /, () => {
+              isModified = true;
+              return '<span data-bash-subs=">"></span>';
+            })
+            .replace(/# (?:&lt;|<)(\d+)(?:&gt;|>)$/, (match, id) => {
+              isModified = true;
+              return ` <span data-bash-conum="${id}"></span>`;
             });
-          }
-
-          if (line[0] === '>' && line[1] === ' ') {
-            isModified = true;
-            line = '<span data-bash-subs=">"></span>' + block.$sub_specialchars(line.slice(2));
-          }
-
-          line = line.replace(/# (&lt;|<)(\d+)(&gt;|>)$/, (match, pre, id) => {
-            isModified = true;
-            return ` <span data-bash-conum="${id}"></span>`;
-          });
-
-          return isModified ? line : block.$sub_specialchars(line);
         });
 
         if (isModified) {
