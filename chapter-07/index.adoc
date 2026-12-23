@@ -1373,6 +1373,13 @@ indexterm:[module npm, restify]
 indexterm:[module npm, koa]
 indexterm:[module npm, hapi]
 
+[NOTE]
+.[RemarquePreTitre]#Nouveau nom# hapi
+====
+Le module{nbsp}``npm`` _hapi_ s'appelle _@hapi/hapi_ depuis avril{nbsp}2019.
+npm déconseille d'installer l'ancien, qui contient des failles de sécurité.
+====
+
 J'ai une préférence pour les outils qui ne font pas trop de choix à notre place,
 bien documentés et, si possible, qui travaillent autour du
 <<../chapter-04/index.adoc#http,module{nbsp}``http``>> – cela conserve une certaine
@@ -2551,6 +2558,13 @@ indexterm:[base de données, stockage sur disque]
 indexterm:[base de données, stockage en ligne]
 indexterm:[déploiement, service en ligne]
 
+[CAUTION]
+.[RemarquePreTitre]#Service fermé# Parse
+====
+Le service en ligne Parse, cité dans la liste qui suit, a fermé le 30{nbsp}janvier{nbsp}2017.
+Il en reste un logiciel libre, Parse Server, à installer sur son propre serveur.
+====
+
 Stockage fichier::
   Nous pourrions tout à fait décider d'utiliser un fichier{nbsp}JSON ou CSV pour
   lire et écrire des données.
@@ -2668,6 +2682,13 @@ d'un répertoire racine – ici, `base_dir` – est de vérifier que le chemin 
 débute bien par le chemin du répertoire racine, suivi d'un{nbsp}séparateur.
 indexterm:[sécurité, en-tête HTTP]
 indexterm:[HTTP, sécurité]
+
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# X-XSS-Protection
+====
+L'en-tête `X-XSS-Protection` est déconseillé : les navigateurs actuels l'ignorent
+et il peut créer des failles dans les plus anciens.
+====
 
 [options="header", cols="2, 4a"]
 .En-têtes de réponse qui ont un impact sur la sécurité de navigation

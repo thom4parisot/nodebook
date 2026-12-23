@@ -124,6 +124,13 @@ C'est la valeur de retour passée à la réponse, comme on l'aurait fait
 avec le <<../chapter-04/index.adoc#http,module{nbsp}``http``>> ou dans une
 <<../chapter-07/index.adoc#,application web>> (<<../chapter-07/index.adoc#,chapitre{nbsp}7>>).
 
+[CAUTION]
+.[RemarquePreTitre]#Service fermé# Glitch
+====
+Glitch a cessé d'héberger des applications le 8{nbsp}juillet{nbsp}2025.
+Les manipulations proposées avec ce service dans ce chapitre ne fonctionnent plus.
+====
+
 Le service en ligne _Glitch_ ([URL]#https://glitch.com#) va plus loin
 en développant, hébergeant et partageant des applications complètes.
 indexterm:[Glitch]
@@ -253,6 +260,13 @@ indexterm:[déploiement, outil en ligne de commande]
 
 L'outil en ligne de commande d'un hébergeur permet de gérer les déploiements
 et d'autres aspects de l'hébergement en même temps.
+
+[NOTE]
+.[RemarquePreTitre]#Nouveau nom# Zeit et now
+====
+L'entreprise Zeit et son service _now_ s'appellent _Vercel_ depuis avril{nbsp}2020 ; la commande `vercel` remplace `now`.
+L'option `--docker`, présentée plus loin dans ce chapitre, n'existe plus.
+====
 
 La <<hosting.paas,plate-forme de services>> _now_ ([URL]#https://zeit.co/now#)
 est un exemple de simplicité à ce niveau.
@@ -489,6 +503,13 @@ Ma préférence va vers Ansible car le logiciel s'installe facilement
 sur macOS et Linux, se configure avec une syntaxe que je connais déjà (YAML)
 et je trouve ses messages d'erreurs informatifs.
 
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# Slackin
+====
+Slack a retiré en février{nbsp}2021 une partie de l'API dont dépend _Slackin_.
+La recette suivante reste valable, mais l'application déployée ne fonctionne plus.
+====
+
 L'exemple suivant illustre le déploiement de l'application Node _Slackin_
 ([URL]#https://github.com/rauchg/slackin#) sur
 l'<<hosting.shared,hébergement mutualisé>> alwaysdata :
@@ -628,6 +649,13 @@ $ now ##--docker## --public
 > Success! Deployment ready
 ----
 
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# Construction automatique de Docker{nbsp}Hub
+====
+Docker a annoncé en mai{nbsp}2026 l'abandon de cette fonctionnalité, qui s'arrêtera le 1^er^{nbsp}avril{nbsp}2027.
+Elle est déjà réservée aux comptes payants depuis juin{nbsp}2021.
+====
+
 Une autre solution consiste à publier notre image sur _Docker{nbsp}Hub_
 ([URL]#https://hub.docker.com#), la plate-forme officielle de partage
 d'images Docker, qui dispose d'une fonctionnalité de construction automatique
@@ -673,6 +701,12 @@ Ils s'intègrent avec d'autres services pour prévisualiser les branches,
 compiler la documentation mais aussi pour déployer des artefacts sur d'autres
 plates-formes : <<../chapter-05/index.adoc#publish,registre{nbsp}``npm``>>,
 GitHub Pages, Heroku ou même <<hosting.lambda,Amazon Lambda>>.
+
+[CAUTION]
+.[RemarquePreTitre]#Service fermé# CodeShip
+====
+CodeShip a fermé le 31{nbsp}janvier{nbsp}2026 et ne peut donc plus être utilisé.
+====
 
 Le logiciel Jenkins ([URL]#https://jenkins.io#) s'installe sur notre propre
 infrastructure tandis que des services en ligne comme
@@ -758,6 +792,7 @@ Côté tarifs, il en existe des gratuites sous certaines conditions,
 d'autres se paient à l'heure et d'autres à l'année.
 Certaines offres sont figées, d'autres permettent d'ajouter des machines,
 voire de changer la puissance en cours de route.
+Les tarifs et les offres gratuites indiqués dans ce chapitre datent de{nbsp}2018.
 
 
 [[hosting.paas]]
@@ -973,6 +1008,13 @@ singulièrement fluctuants – par exemple lorsqu'il y a besoin de doubler la CP
 pendant deux heures, à heure fixe ou en fonction de la charge, mais aussi quand il
 s'agit d'ajouter dix serveurs d'un coup pour traiter un calcul gourmand.
 
+[NOTE]
+.[RemarquePreTitre]#Nouveau nom# Linode
+====
+Linode a été racheté par Akamai en mars{nbsp}2022 et en a pris le nom en février{nbsp}2023.
+Le service s'appelle désormais _Akamai Cloud_.
+====
+
 [format="csv", options="header", separator=";"]
 .Sélection de fournisseurs de serveur cloud
 |===
@@ -1033,6 +1075,13 @@ include::{sourceDir}/webtask.js[]
 
 Ce code est très similaire à ce que nous pourrions écrire lors de l'événement
 `server.on('request')` du <<../chapter-04/index.adoc#http,module{nbsp}``http``>>.
+
+[CAUTION]
+.[RemarquePreTitre]#Service fermé# Webtask
+====
+Le site de Webtask et son éditeur en ligne ont fermé le 15{nbsp}avril{nbsp}2020.
+L'exemple précédent se lit toujours, mais ne peut plus y être exécuté.
+====
 
 Voyons cela en contexte dans l'interface web du service Webtask
 ([URL]#https://webtask.io/make#) :
@@ -1407,6 +1456,13 @@ utilisé par la plupart des concurrents afin de pouvoir passer d'un fournisseur
 à un autre sans avoir à changer grand-chose à ses applications.
 ====
 
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# MinIO
+====
+Le projet libre MinIO n'est plus maintenu depuis février{nbsp}2026 et son dépôt est archivé.
+Il ne reçoit donc plus de correctifs de sécurité.
+====
+
 [format="csv", options="header", separator=";"]
 .Services de stockage d'objets compatibles avec l'API Amazon{nbsp}S3
 |===
@@ -1548,6 +1604,13 @@ automatique de nos applications :
 ----
 $ pm2 unstartup
 ----
+
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# Module pm2-windows-service
+====
+Le module _pm2-windows-service_ n'est plus maintenu : sa dernière version date de septembre{nbsp}2017.
+Sa page `npm` demande de ne plus l'utiliser.
+====
 
 [NOTE]
 .[RemarquePreTitre]#Windows# Configurer{nbsp}pm2
@@ -1738,6 +1801,13 @@ de sévérité, pour que nous puissions réagir plus ou moins rapidement.
 
 .Écran d'affichage d'une erreur analysée par{nbsp}Sentry.
 image::images/sentry-error.png[width="85%"]
+
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# Module raven
+====
+Sentry a abandonné le module _raven_, dont la dernière version date de septembre{nbsp}2018.
+Son module `@sentry/node` le remplace et se configure autrement.
+====
 
 L'inclusion d'une sonde basique revient à insérer deux lignes dans notre code :
 indexterm:[module npm, raven]
