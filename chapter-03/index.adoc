@@ -37,7 +37,7 @@ depuis les années 2010.
 Il se révèle parfaitement opérationnel dès lors que l'on s'intéresse
 à ses fonctionnalités, sans faire de hors-piste.
 
-Les types de données et les méthodes de manipulations qu'elles nous offrent
+Les types de données et les méthodes de manipulation qu'ils nous offrent
 permettent d'écrire un code plus simple, à lire et à produire.
 Certaines structures de données nous aident à mieux organiser nos données
 ainsi qu'à mieux les traiter.
@@ -154,9 +154,9 @@ du langage, standardisé sous le doux sobriquet de _standard ECMA-262_,
 à charge ensuite aux différents implémenteurs de suivre les changements
 et de les incorporer dans leurs machines virtuelles.
 indexterm:[TC39 (comité de travail)]
-indexterm:[ECMASCript, comité de travail TC39]
+indexterm:[ECMAScript, comité de travail TC39]
 
-Node se base sur la machine virtuelle{nbsp}<<../chapter-01/index.adoc#v8,V8 de Google>>
+Node se base sur la machine virtuelle{nbsp}<<../chapter-01/index.adoc#v8-engine,V8 de Google>>
 pour interpréter les expressions ECMAScript.
 De fait, Node comprend les mêmes expressions ECMAScript que{nbsp}V8.
 indexterm:[V8 (machine virtuelle)]
@@ -174,6 +174,7 @@ La révision{nbsp}5.1 de juin{nbsp}2011 est une correction mineure de la spécif
 Il s'agit d'une évolution majeure dans l'histoire du langage.
 La précédente version – ECMAScript{nbsp}3 – était âgée de dix{nbsp}ans.
 
+[[strict]]
 ECMAScript{nbsp}5 limite drastiquement certains effets indésirables du langage
 grâce au _mode strict_.
 De nouvelles méthodes de manipulation de tableaux et d'objets voient le jour,
@@ -185,7 +186,7 @@ de programmation.
 
 [horizontal]
 Table de compatibilité::
-  [URL]#https://kangax.github.io/compat-table/es5/#
+  [URL]#https://compat-table.github.io/compat-table/es5/#
 Spécification::
   [URL]#https://www.ecma-international.org/ecma-262/5.1/#
 indexterm:[ECMAScript, table de compatibilité]
@@ -204,7 +205,7 @@ Cette version a successivement été appelée ECMAScript Harmony, ECMAScript{nbs
 puis ECMAScript{nbsp}2015.
 
 De nombreuses idées ont été piochées dans le langage
-CoffeeScript ([URL]#http://coffeescript.org#).
+CoffeeScript ([URL]#https://coffeescript.org#).
 Et surtout, un nouveau type d'outillage s'est formé pour commencer
 à utiliser ce JavaScript du futur avec le compilateur
 _traceur_ de Google dès{nbsp}2011 ([URL]#https://github.com/google/traceur-compiler#),
@@ -226,7 +227,7 @@ de l'outillage associé.
 
 [horizontal]
 Table de compatibilité (navigateurs{nbsp}web)::
-  [URL]#https://kangax.github.io/compat-table/es6/#
+  [URL]#https://compat-table.github.io/compat-table/es6/#
 Table de compatibilité (Node.js)::
   [URL]#https://node.green/#
 Spécification::
@@ -447,7 +448,7 @@ include::{sourceDir}/variables/const.js[lines=3..-1]
 [NOTE]
 .[RemarquePreTitre]#Question# Une variable ((constante)) ?
 ====
-`const` est un type de variable qui ne peut être ni redéclaré ni être réaffecté :
+`const` est un type de variable qui ne peut être ni redéclaré ni réaffecté :
 c'est en ça qu'il est _constant_.
 
 Une variable `const` n'empêche pas la modification de son contenu, dans le cas
@@ -755,7 +756,7 @@ indexterm:[chaîne de caractère, syntaxe]
 Ensemble de caractères (entre{nbsp}``[``{nbsp}et{nbsp}``]``)::
   Liste l'ensemble des caractères recherchés.
   Le caractère{nbsp}``-`` indique une plage de caractères.
-  (ex. `[a-d]` correspond à `[abcd]`, donc _a_ ou{nbsp}_b_ ou{nbsp}_c_{nbsp}ou{nbsp}_d_).
+  (ex. `[a-d]` correspond à `[abcd]`, donc _a_ ou{nbsp}__b__ ou{nbsp}__c__{nbsp}ou{nbsp}__d__).
 Nombre de caractères (entre{nbsp}``{``{nbsp}et{nbsp}``}``)::
   Répète un caractère ou une sous-chaîne ;
   _exactement_ (`{2}` – exactement deux fois),
@@ -1102,9 +1103,9 @@ include::{sourceDir}/number/is-not-a-nan.js[]
 ====
 
 === Convertir en nombre
-indexterm[nombre, conversion]
+indexterm:[nombre, conversion]
 
-Les lignes qui précédent l'évoquent un peu : on peut passer d'autres types
+Les lignes qui précèdent l'évoquent un peu : on peut passer d'autres types
 de données à des nombres.
 Idéalement, on voudra transformer explicitement quelque chose en un nombre.
 
@@ -1321,7 +1322,7 @@ qui n'existe pas.
 indexterm:[tableau, length]
 
 === Créer des tableaux à partir d'autres valeurs
-indexterm[tableau, Array.from()]
+indexterm:[tableau, Array.from()]
 
 La fonction `Array.from()` est une manière de créer
 un tableau à partir de quelque chose qui _ressemble à un tableau_.
@@ -1361,14 +1362,14 @@ include::{sourceDir}/array/concat.js[]
 ----
 <1> Affiche `["Athos", "Porthos", "Aramis", "d'Artagnan", "Albert"]`.
 
-Cette méthode _crée un nouveau tableau_ à partir de deux passés en paramètres.
+Cette méthode _crée un nouveau tableau_ à partir de deux autres passés en paramètres.
 
 [NOTE]
 .[RemarquePreTitre]#Alternative# Opérateur{nbsp}``...``{nbsp}(_spread_)
 ====
 indexterm:[opérateur, spread]
 Une autre manière de faire est d'utiliser l'opérateur `...`
-(aussi appelé <<spread,spread>>) pour éclater plusieurs tableaux et
+(aussi appelé <<array-destructuring,spread>>) pour éclater plusieurs tableaux et
 les rassembler dans un autre :
 
 [source%interactive,javascript]
@@ -1412,7 +1413,7 @@ On y découvre plusieurs manières d'écrire des boucles sur un tableau :
 
 `for...of`::
   On affecte une variable avec chaque élément (opérateur `of`) du tableau.
-  Les expressions situées entre accolade sont exécutées pour
+  Les expressions situées entre accolades sont exécutées pour
   chaque élément du tableau.
 `forEach(element => expression)`::
   La méthode `forEach` applique une <<anonymous-function,fonction anonyme>>
@@ -1442,7 +1443,7 @@ l'élément en cours de l'itération, l'index de l'élément et le tableau d'ori
 
 Pourquoi passer le tableau d'origine alors qu'on itère dessus ?
 Pour donner du contexte au cas où on opère
-avec une <<function,fonction nommée>>.
+avec une <<functions,fonction nommée>>.
 Nous verrons un usage concret de ce troisième argument
 dans la section "`<<array.map,Transformer les valeurs>>`".
 indexterm:[fonction, nommée]
@@ -1518,7 +1519,7 @@ include::{sourceDir}/array/reverse.js[]
 
 [[array.map]]
 === Transformer les valeurs
-indexterm:[tableay, map()]
+indexterm:[tableau, map()]
 
 La méthode `map()` fonctionne quasiment comme `forEach()`, à ceci près qu'elle
 retourne un nouveau tableau, constitué des valeurs retournées par la fonction
@@ -1547,6 +1548,7 @@ est contenue dans la _suite du tableau_.
 situés _après_ l'élément courant (`index+1`).
 indexterm:[tableau, slice()]
 
+[[array.reduce]]
 La méthode de transformation `reduce()` est différente, car elle passe le résultat
 de la précédente itération à la suivante.
 C'est comme si elle _accumulait_ les résultats.
@@ -1597,11 +1599,11 @@ est fructueuse (`true`) ou non (`false`).
 ----
 include::{sourceDir}/array/index-of-includes.js[]
 ----
-<1> Affiche{nbsp}``0`` – le premier `"un"` est l'élément{nbsp}``0` du tableau.
-<2> Affiche{nbsp}``1`` – le premier `"deux"` est l'élément{nbsp}``1` du tableau.
+<1> Affiche{nbsp}``0`` – le premier `"un"` est l'élément{nbsp}``0`` du tableau.
+<2> Affiche{nbsp}``1`` – le premier `"deux"` est l'élément{nbsp}``1`` du tableau.
 <3> Affiche{nbsp}``-1`` – cet élément est absent du tableau.
-<4> Affiche{nbsp}``3`` – le dernier `"deux"` est l'élément{nbsp}``3` du tableau.
-<5> Affiche{nbsp}``true`` – l'élément `"un"` existe dans le tableau.
+<4> Affiche{nbsp}``3`` – le dernier `"deux"` est l'élément{nbsp}``3`` du tableau.
+<5> Affiche{nbsp}``true`` – l'élément `"deux"` existe dans le tableau.
 <6> Affiche{nbsp}``false`` – l'élément `"trois"` n'existe pas dans le tableau.
 
 Il existe ensuite d'autres méthodes comme `find()`, `some()` et `every()`.
@@ -1898,7 +1900,7 @@ include::{sourceDir}/object/key-undefined.js[]
 indexterm:[JSON]
 indexterm:[objet, JSON]
 
-JSON ([URL]#http://json.org#) est un format de données textuel standardisé.
+JSON ([URL]#https://json.org#) est un format de données textuel standardisé.
 Son but est de représenter des données informatiques de manière
 interopérable entre différents langages.
 
@@ -1915,14 +1917,14 @@ Ainsi, toutes les clés sont entourées de _guillemets doubles_.
 
 Les types de données autorisés sont les nombres, les chaînes de caractères,
 les booléens, les tableaux, les objets et la valeur `null`.
-On ne peut donc pas représenter de <<function,fonction>>,
+On ne peut donc pas représenter de <<functions,fonction>>,
 d'<<class,instance d'objet>> ni même la valeur `undefined`.
 
 ECMAScript embarque le nécessaire pour _parser_ depuis et _convertir_ en JSON.
 Cela se fait respectivement avec les fonctions `JSON.parse()` et `JSON.stringify()`.
 
 La fonction `JSON.parse()` consomme du texte.
-Elle retourne une représentation ECMAScript ou lance une <<error,erreur>>
+Elle retourne une représentation ECMAScript ou lance une <<../chapter-04/index.adoc#errors,erreur>>
 en cas de problème.
 indexterm:[JSON, JSON.parse()]
 
@@ -1948,7 +1950,7 @@ include::{sourceDir}/json/stringify.js[]
 
 La fonction `JSON.stringify()` parcourt tous les éléments
 pour les sérialiser en forme textuelle.
-Quand elle rencontre la la clé spéciale `toJSON()`,
+Quand elle rencontre la clé spéciale `toJSON()`,
 elle l'utilise pour effectuer la conversion :
 indexterm:[JSON, toJSON()]
 indexterm:[objet, toJSON()]
@@ -2031,7 +2033,7 @@ mdn::global[Date]
 
 [[intl.datetimeformat]]
 === Formatage internationalisé (Intl.DateTimeFormat)
-indexterm:[date, formattage]
+indexterm:[date, formatage]
 indexterm:[date, internationalisation]
 indexterm:[Intl, DateTimeFormat]
 indexterm:[variable globale, Intl]
@@ -2085,7 +2087,7 @@ include::{sourceDir}/date/intl.js[]
 <1> Affiche `4 déc. 2013`.
 <2> Affiche `mercredi 4 décembre 2013`.
 
-mdn::global[DateTimeFormat]
+mdn::global[Intl/DateTimeFormat, title="DateTimeFormat"]
 
 
 [[class]]
@@ -2330,7 +2332,7 @@ le statut de son exécution :
 ----
 include::{sourceDir}/promise/then-catch.js[]
 ----
-<1> La fonction `oddTime()` accepte un argument de type <<date,Date>. Elle résout la promesse _positivement_ (`resolve()`) si le nombre de secondes est impair et _négativement_ (`reject`) sinon.
+<1> La fonction `oddTime()` accepte un argument de type <<date,Date>>. Elle résout la promesse _positivement_ (`resolve()`) si le nombre de secondes est impair et _négativement_ (`reject`) sinon.
 <2> Utilisation de la forme compacte de `then()` avec deux _callbacks_ : un de succès (associé à `resolve()`) et un d'échec (associé à `reject()`).
 <3> On crée une nouvelle promesse, avec une date calée une seconde plus tard.
 <4> Affiche `"le nombre de secondes est impair :-)"` puisque la résolution est positive.
@@ -2365,7 +2367,7 @@ on attend la résolution.
 Nous verrons d'autres utilisations des promesses
 dans le reste de l'ouvrage, plus particulièrement
 avec <<../chapter-09/index.adoc#io-fetch,fetch()>> au chapitre{nbsp}9
-ainsi qu'avec <<../chapter-04/index.adoc#util.promisify,promisify>> au chapitre{nbsp}4.
+ainsi qu'avec <<../chapter-04/index.adoc#util,promisify>> au chapitre{nbsp}4.
 
 mdn::global[Promise, text="les promesses"]
 
@@ -2384,7 +2386,7 @@ d'y contribuer.
 indexterm:[promesse, Promise.all()]
 indexterm:[tableau]
 
-`Promise.all()` est une <<class.static,méthode statique>> de la class _Promise_.
+`Promise.all()` est une <<class.static,méthode statique>> de la classe _Promise_.
 Elle accepte un <<array,tableau>> de promesses et en retourne elle-même une promesse.
 Cette dernière est résolue positivement si toutes les promesses réussissent
 et négativement dès que l'_une d'entre elles_ échoue.
@@ -2401,7 +2403,7 @@ include::{sourceDir}/promise/all.js[]
 L'exemple précédent illustre la *parallélisation des actions*.
 Si la promesse la plus longue est résolue en une seconde,
 alors le temps d'attente pour la résolution de _toutes les promesses_
-est de une seconde. +
+est d'une seconde. +
 Si on avait été dans un enchaînement séquentiel, le temps d'attente
 final aurait été l'accumulation des temps d'attente de la résolution
 de chacune des promesses.
@@ -2412,7 +2414,7 @@ Les promesses sont un des meilleurs moyens à notre disposition pour
 [[async-await]]
 === async/await
 indexterm:[promesse, async et await]
-indexterm:[opérateur, await]
+indexterm:[opérateur, async]
 indexterm:[opérateur, await]
 
 Les opérateurs `async` et `await` aident à mettre en pause

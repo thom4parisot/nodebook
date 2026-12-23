@@ -51,7 +51,7 @@ Grâce à eux, nous serons en mesure d'automatiser les tâches répétitives à 
 rythme.
 
 Enfin, nous découvrirons des commandes moins connues de{nbsp}``npm``.
-Elles pourrons nous faciliter la vie ou nous débloquer quand ça ne va pas.
+Elles pourront nous faciliter la vie ou nous débloquer quand ça ne va pas.
 --
 
 include::../docs/tip-versions.adoc[]
@@ -171,7 +171,7 @@ indexterm:[package.json, dépendance]
 L'exécutable `npm` tient les comptes des modules installés à notre demande.
 Cela nous sera utile pour <<install,installer les modules sur un autre ordinateur>>.
 Nous reviendrons plus tard sur la notation des versions
-– on en reparlera sous le nom de _versions sémantiques_ (_Semantic Versionning_).
+– on en reparlera sous le nom de _versions sémantiques_ (_Semantic Versioning_).
 indexterm:[version sémantique]
 
 [source%interactive,javascript]
@@ -246,7 +246,7 @@ indexterm:[base de données]
 
 Le registre `npm` ([URL]#https://npmjs.com#) fourmille de modules
 – de simples fonctions, des bibliothèques ou des frameworks complets.
-Ils couvrent un spectre d'usages très larges : accès aux bases de données,
+Ils couvrent un spectre d'usages très large : accès aux bases de données,
 frameworks web, outils _front-end_, utilitaires de test,
 compression de données, paiement bancaire, des frameworks mobiles, etc.
 
@@ -370,7 +370,7 @@ found 0 vulnerabilities
 ----
 
 Le module _cowsay_ n'est plus installé.
-Que se passe-t-il si nous exécutons à nouveau un l'exemple `cow.js` ?
+Que se passe-t-il si nous exécutons à nouveau l'exemple `cow.js` ?
 
 ----
 $ node cow.js
@@ -403,7 +403,7 @@ utilisés en exemple de ce chapitre :
 
 [subs="+attributes"]
 ----
-$ cd $(nodebook dir {chapter-id} --root)
+$ cd $(nodebook dir {chapterId} --root)
 $ rm -rf node_modules
 $ npm install
 added 164 packages from 583 contributors in 4.781s
@@ -556,7 +556,7 @@ dans le fichier `package.json`.
 ====
 indexterm:[npm, view]
 La <<view,commande `npm view`>> va à nouveau nous aider.
-Elle affiche toutes les versions publiées avec l'argument `dist-tags` :
+Elle affiche toutes les étiquettes publiées avec l'argument `dist-tags` :
 
 [subs="+attributes,+quotes"]
 ----
@@ -768,8 +768,7 @@ une option payante sur le registre principal.
 indexterm:[package.json, dépendance de développement]
 
 Les dépendances de développement sont des modules `npm` utilisés
-pour *exécuter les tests unitaires* ou pour *de l'outillage* sont aussi des
-dépendances de développement.
+pour *exécuter les tests unitaires* ou pour *de l'outillage*.
 Ce sont des modules que nous n'appelons pas directement avec les
 fonctions `require()` et `import`.
 
@@ -815,7 +814,7 @@ $ npm install --production
 
 Le *poids d'installation est ainsi réduit*.
 C'est l'idéal dans le cas du déploiement de
-<<../chapter-06/index.adoc#lambda,fonctions événementielles>>
+<<../chapter-06/index.adoc#hosting.lambda,fonctions événementielles>>
 (<<../chapter-06/index.adoc#,chapitre{nbsp}6>>).
 ====
 
@@ -978,7 +977,7 @@ indexterm:[npm, test]
 indexterm:[test]
 
 Le script `npm test` concerne tous les projets pour lesquels nous avons écrit
-des tests qu'ils soient unitaires ou fonctionnels.
+des tests, qu'ils soient unitaires ou fonctionnels.
 
 L'intention de la commande lancée par le script{nbsp}``npm`` est de terminer
 en erreur si un des tests n'aboutit pas au résultat escompté.
@@ -1035,7 +1034,7 @@ indexterm:[npm, test]
 D'autres scripts que `test` et `start` sont définis par l'exécutable{nbsp}``npm``.
 Ils sont tous documentés sur :
 
-- [URL]#https://docs.npmjs.com/misc/scripts#
+- [URL]#https://docs.npmjs.com/cli/v6/using-npm/scripts#
 ====
 indexterm:[documentation, script npm]
 indexterm:[documentation, package.json]
@@ -1096,6 +1095,7 @@ indexterm:[module, process, process.argv]
 Une option spéciale nous aide à transmettre des arguments à un script.
 Les arguments doivent être placés à droite de l'option `--` :
 
+[subs="+quotes"]
 ----
 $ npm run print-args un --test=true
 ['un']
@@ -1146,7 +1146,7 @@ les uns par rapport aux autres.
 indexterm:[npm, run, variable d'environnement]
 Toutes les sections du fichier `package.json` sont accessibles depuis
 les scripts{nbsp}``npm`` sous forme de
-<<../chapter-04/index.adoc#process.argv,variables d'environnement>>.
+<<../chapter-04/index.adoc#process.env,variables d'environnement>>.
 Leur nom est préfixé par `npm_package` suivi de leur nom "`mis à plat`".
 Ainsi, le champ `version` est accessible en tant que `$npm_package_version`
 et le champ `config.port` en tant que `$npm_package_config_port` :
@@ -1158,9 +1158,9 @@ et le champ `config.port` en tant que `$npm_package_config_port` :
   ...
   "##config##": {
     "##port##": "4000"
-  };
+  },
   "scripts": {
-    "start": "node server --port $npm_package_##config##_##port##",
+    "start": "node server --port $npm_package_##config##_##port##"
   }
 }
 ----
@@ -1218,7 +1218,7 @@ En voici une sélection.
 | Script            | Quand ?                             | Pourquoi ?
 | `pretest`         | Avant les tests                     | Préparer l'espace de travail
 | `posttest`        | Après les tests                     | Vérifier les règles de syntaxe de notre code
-| `postinstall`     | Après installation les dépendances  | Préparation significative du projet (téléchargements supplémentaires, etc.)
+| `postinstall`     | Après installation des dépendances  | Préparation significative du projet (téléchargements supplémentaires, etc.)
 | `prestart`        | Avant de démarrer l'application     | Préparatifs légers
 | `prepublishOnly`  | Avant de publier le module          | Préparation du projet avant de le distribuer (compilation de fichiers, etc.)
 |===
@@ -1239,17 +1239,18 @@ module qui parallélise leur exécution et simplifie l'appel d'un groupe de scri
 ----
 {
   "scripts": {
-    "build": "npm-run-all --parallel 'build:*'", // <1>
+    "build": "npm-run-all --parallel 'build:*'",
     "build:front-end": "browserify ...",
     "build:backend": "browserify ...",
     "build:css": "sass ..."
-  }
+  },
   "devDependencies": {
     "npm-run-all": "*"
   }
 }
 ----
-<1> Les trois scripts préfixés par `build:` seront appelés en parallèle en exécutant `npm run build`.
+
+Les trois scripts préfixés par `build:` seront appelés en parallèle en exécutant `npm run build`.
 
 Il est aussi possible de déclencher des actions parallèles après une première
 action séquentielle.
@@ -1259,16 +1260,17 @@ action séquentielle.
 {
   "scripts": {
     "clean": "rm -rf ./dist",
-    "build": "npm-run-all clean --parallel 'build:*'", // <1>
+    "build": "npm-run-all clean --parallel 'build:*'",
     "build:front-end": "browserify ...",
     "build:backend": "browserify ..."
-  }
+  },
   "devDependencies": {
     "npm-run-all": "*"
   }
 }
 ----
-<1> `npm-run-all` exécute le script `clean` avant les autres scripts préfixés par `build:`.
+
+`npm-run-all` exécute le script `clean` avant les autres scripts préfixés par `build:`.
 
 Il vous appartient d'orchestrer les scripts en les groupant avec un motif de noms
 ainsi qu'en combinant les options `--parallel` (alias{nbsp}``-p``)
@@ -1347,7 +1349,7 @@ Section;Obligatoire{nbsp}?;Type;Modifiable;Description
 ====
 indexterm:[documentation, package.json]
 indexterm:[package.json, documentation]
-La page [URL]#https://docs.npmjs.com/files/package.json# documente
+La page [URL]#https://docs.npmjs.com/cli/v6/configuring-npm/package-json# documente
 de manière exhaustive les sections du fichier `package.json`.
 
 En la lisant, vous apprendrez l'existence d'autres sections qui pourraient
@@ -1408,13 +1410,13 @@ published 23 hours ago by oncletom
 [horizontal]
 .Sélection de champs que je trouve intéressants
 `bin`::
-  Indique la présence d'un moins un <<install.global,exécutable>>.
+  Indique la présence d'au moins un <<install.global,exécutable>>.
 `dist`::
   Donne des informations à propos du fichier téléchargé avec `npm install <module>`.
 `dependencies`::
   Liste les modules additionnels téléchargés lors de l'installation.
 `dist-tags`::
-  Précise les étiquettes définies par personnes en charge du module,
+  Précise les étiquettes définies par les personnes en charge du module,
   utiles quand nous souhaitons <<install.version,jongler entre ses différentes versions>>.
 
 Nous pouvons aussi zoomer sur une métadonnée.
@@ -1432,7 +1434,7 @@ $ npm view nodebook dependencies
 ----
 
 Il est même possible de zoomer sur un niveau plus fin de métadonnée,
-avec une annotation similaire à celle d'un objet ECMAScript :
+avec une notation similaire à celle d'un objet ECMAScript :
 
 [subs="-specialchars,+quotes"]
 ----
@@ -1480,7 +1482,7 @@ C'est en quelque sorte l'équivalent des trois commandes suivantes :
 ----
 $ npm install --global cowsay
 $ cowsay Magique !
-$ npm uninstall cowsay
+$ npm uninstall --global cowsay
 ----
 
 [[home]]
@@ -1490,7 +1492,7 @@ indexterm:[npm, home]
 Vous vous demandez où trouver davantage de documentation à propos d'un
 module{nbsp}``npm`` ?
 `npm home` ouvre un nouvel onglet de navigateur et dirige ce dernier
-vers sur le site web du module de votre choix.
+vers le site web du module de votre choix.
 
 ----
 $ npm home lodash
@@ -1580,7 +1582,7 @@ modules tels que listés dans le <<package-lock,fichier `package-lock.json`>>.
 C'est ce dernier point qui rend cette commande si rapide – moins de vérifications,
 moins d'allers-retours, moins de complexité.
 
-[source,yaml,subs="+attributes"]
+[source,yaml,subs="attributes+"]
 .{blank}.travis.yml
 ----
 language: node_js
@@ -1729,7 +1731,7 @@ indexterm:[documentation, npm, configuration]
 [NOTE]
 .[RemarquePreTitre]#Documentation# Tout sur npm{nbsp}config
 ====
-La page [URL]#https://docs.npmjs.com/misc/config#config-settings# documente
+La page [URL]#https://docs.npmjs.com/cli/v6/using-npm/config#config-settings# documente
 de manière exhaustive toutes les clés de configuration et leur effet sur
 l'exécutable{nbsp}``npm``.
 ====
@@ -1740,7 +1742,7 @@ indexterm:[npm, publish]
 indexterm:[module, publier un module]
 
 Nous savons comment <<install,installer des modules>> depuis le registre,
-mais nous n'avons pas encore vu comment contribuer nous-même à cet écosystème.
+mais nous n'avons pas encore vu comment contribuer nous-mêmes à cet écosystème.
 
 L'option `--dry-run` est peut-être la première à utiliser avec cette commande,
 puisqu'elle fait comme si nous voulions publier le module, mais
@@ -1916,11 +1918,19 @@ détecte qu'une version plus récente est disponible.
 ╰─────────────────────────────────────╯
 ----
 
+N'exécutez pas cette commande telle quelle : elle installe la dernière version
+majeure de{nbsp}``npm``, qui ne démarre plus avec Node{nbsp}{nodeCurrentVersion}.
+Précisez la version majeure à conserver :
+
+----
+$ npm install --global npm@6
+----
+
 Le module qui contient l'exécutable `npm` suit le principe des
 <<semver,versions sémantiques>>.
 Ainsi, la mise à jour sera sans effort si le numéro majeur reste le même.
 
-J'ai tendance à regarder du côté de [URL]#https://github.com/npm/npm/releases#
+J'ai tendance à regarder du côté de [URL]#https://github.com/npm/cli/releases#
 pour lire tous les _Breaking Changes_ et comprendre en quoi la mise à jour
 majeure m'affecte.
 
@@ -1976,7 +1986,7 @@ qui sert à vérifier si le fichier téléchargé est le bon (intégrité).
 
 La représentation complète de l'arbre de dépendances dans le fichier `package-lock.json`
 traduit deux intentions :
-rendre l'installation des dépendances possibles en se basant uniquement sur
+rendre l'installation des dépendances possible en se basant uniquement sur
 ce fichier et accélérer le processus d'installation.
 
 [NOTE]
@@ -2102,10 +2112,10 @@ Par exemple, le seul ajout de _webpack{nbsp}4_ ([URL]#https://npmjs.com/webpack#
 augmente le coût de téléchargement de 14{nbsp}Mo lors de `npm install`.
 Ce n'est pas rien et ce n'est certainement pas la faute de l'exécutable{nbsp}``npm``.
 
-Le service en ligne _Package Phobia_ ([URL]#https://packagephobia.now.sh#)
+Le service en ligne _Package Phobia_ ([URL]#https://packagephobia.com#)
 garde un historique du poids des modules `npm`.
 Celui de _webpack_ se trouve sur
-[URL]#https://packagephobia.now.sh/result?p=webpack#.
+[URL]#https://packagephobia.com/result?p=webpack#.
 
 .Coût d'installation du module{nbsp}npm{nbsp}webpack (en foncé) et de ses dépendances (en clair)
 image::images/module-content.png[]

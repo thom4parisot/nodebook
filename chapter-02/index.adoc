@@ -7,7 +7,7 @@
 :nodeV: 10.9.0
 :vNext: 11
 :v: 10
-:nvmVersion: v0.33.11
+:nvmVersion: v0.42.0
 :sectnums:
 :revdate: {docdate}
 :imagesdir: {indir}
@@ -74,7 +74,7 @@ et selon le besoin de jongler rapidement entre différentes versions de Node.
 
 - Si vous vous êtes déjà servi d'un terminal : je recommande d'utiliser <<nvm,nvm>>.
 - Si vous ne vous êtes jamais servi d'un terminal : il est plus simple d'utiliser un _installeur_ depuis le site officiel de Node.
-- Si vous souhaitez maîtriser les options d'installation : il serait logique de <<build,compiler depuis les _sources_>> et/ou <<docker,d'utiliser Docker>>.
+- Si vous souhaitez maîtriser les options d'installation : il serait logique de <<build,compiler depuis les _sources_>> et/ou <<install-docker,d'utiliser Docker>>.
 - Si rien de tout ça ne vous parle : des services en ligne rendent <<online,Node accessible depuis un simple navigateur{nbsp}web>>.
 
 [NOTE]
@@ -98,7 +98,7 @@ Des services en ligne combinent un <<ide,éditeur de texte>>
 et un environnement d'exécution Node à distance.
 
 Nous brosserons le portrait de trois services qui diffèrent par leurs
-fonctionnalités et leur rapidité de prise en main :_RunKit, Codenvy et Cloud9.
+fonctionnalités et leur rapidité de prise en main : RunKit, Codenvy et Cloud9.
 
 RunKit ([URL]#https://runkit.com#) est de loin le service le plus simple.
 Il s'articule autour d'un concept de _bac à sable_ ;
@@ -161,9 +161,9 @@ les mêmes fonctionnalités (voir encadré).
 
 Si vous venez d'un autre univers de programmation,
 `nvm` est l'équivalent de `rvm` ou `rbenv` dans le monde Ruby, de `phpenv` dans
-le monde PHP ou encore de `virtualenv` pour Python.
+le monde PHP ou encore de `pyenv` pour Python.
 
-Le programme s'obtient à l'adresse suivante : [URL]#https://github.com/creationix/nvm#.
+Le programme s'obtient à l'adresse suivante : [URL]#https://github.com/nvm-sh/nvm#.
 
 [TIP, id="nvm-windows"]
 .[RemarquePreTitre]#Alternatives# `nvm` pour{nbsp}Windows
@@ -171,7 +171,7 @@ Le programme s'obtient à l'adresse suivante : [URL]#https://github.com/creation
 `nvm` ne fonctionne pas sur les ordinateurs équipés de Windows.
 Il existe trois alternatives :
 
-- `nvm-windows` ([URL]#https://github.com/coreybutler/nvm-windows#) offre
+- `nvm-windows` ([URL]#https://github.com/nvm-windows/nvm#) offre
 les mêmes fonctionnalités que son équivalent pour Linux et macOS.
 Il est facile à installer et ne demande pas de privilège système particulier
 pour fonctionner.
@@ -183,7 +183,7 @@ pour fonctionner.
 [subs="+attributes"]
 .Commande d'installation du logiciel nvm{nbsp}{nvmVersion}
 ----
-$ curl -L https://github.com/creationix/nvm/raw/{nvmVersion}/install.sh | bash
+$ curl -L https://github.com/nvm-sh/nvm/raw/{nvmVersion}/install.sh | bash
 ----
 
 [TIP]
@@ -298,9 +298,11 @@ Des paquets officiels pour d'autres distributions que Debian, Ubuntu et Mint
 sont maintenus et accessibles par le biais des gestionnaires de paquets habituels :
 
 - Gentoo : `emerge nodejs`
-- Fedora (≥ 18) : `sudo yum install nodejs npm`
-- Arch Linux : `pacman -S nodejs`
-- FreeBSD, OpenBSD : `pkg install node`
+- Fedora (≥ 22) : `sudo dnf install nodejs npm`
+- Arch Linux : `pacman -S nodejs npm`
+
+Des paquets existent aussi pour les systèmes BSD, qui ne sont pas des
+distributions Linux : `pkg install node` sous FreeBSD et `pkg_add node` sous OpenBSD.
 
 La liste à jour est maintenue sur le site officiel de Node :
 [URL]#https://nodejs.org/fr/download/package-manager#.
@@ -354,7 +356,7 @@ indexterm:[installation, Windows]
 Un installeur officiel pour Windows est fourni sur le site de Node à l'adresse
 [URL]#https://nodejs.org/fr/download/#.
 
-<<nvm,`nvm-windows`>> est la voie alternative recommandée pour gérer plusieurs
+<<nvm-windows,`nvm-windows`>> est la voie alternative recommandée pour gérer plusieurs
 versions de Node en parallèle.
 
 .Un des écrans d'installation de Node sous{nbsp}Windows{nbsp}10
@@ -374,7 +376,7 @@ Node va interpréter ;
 - menu:Node.js[Node.js command prompt] : un terminal pour exécuter nos programmes écrits
 en JavaScript.
 
-Si vous utilisez déjà un gestionnaire de paquets comme Scoop ([URL]#http://scoop.sh#)
+Si vous utilisez déjà un gestionnaire de paquets comme Scoop ([URL]#https://scoop.sh#)
 ou Chocolatey ([URL]#https://chocolatey.org#),
 le chemin d'installation vers Node s'en trouvera réduit à une simple commande :
 
@@ -439,10 +441,10 @@ IBM{nbsp}System/390 ou bien à des systèmes Android, OpenBSD ou{nbsp}AIX.
 
 La compilation manuelle est également intéressante pour régler plus finement
 certains aspects de Node : rendre le binaire indépendant des
-bibliothèques système (statique), le module `http/2`,
+bibliothèques système (statique), le module `http2`,
 langues et fuseaux horaires fonctionnels avec l'API ECMA{nbsp}402{nbsp}Intl,
 options de sécurité liées à OpenSSL, mais aussi l'intégration avec des
-profileurs et débogueurs externes (type XCode, GNU{nbsp}Debugger, Intel{nbsp}VTune).
+profileurs et débogueurs externes (type Xcode, GNU{nbsp}Debugger, Intel{nbsp}VTune).
 
 [subs="+attributes"]
 .Étapes de compilation de Node{nbsp}v{nodeV}
@@ -473,7 +475,7 @@ Une image Docker fonctionne ainsi de la même manière, qu'elle soit exécutée
 sous Linux, macOS ou encore Windows.
 
 Les installeurs et instructions d'installation de Docker se trouvent
-à l'adresse [URL]#https://docker.com/community-edition#.
+à l'adresse [URL]#https://docs.docker.com/get-docker/#.
 
 Une fois Docker installé, on peut exécuter une image officielle pour
 Node{nbsp}{nodeCurrentVersion}.
@@ -502,9 +504,9 @@ Plusieurs variantes d'images Node se trouvent à notre disposition :
 [Menu]#standard# (`node:{v}`)::
   Base Linux Debian pour tout type d'applications Node.
 [Menu]#Debian# (`node:{v}-wheezy`)::
-  Comme [Menu]#standard# mais sur des bases Debian différentes, comme Wheezy, Stretch, etc..
+  Comme [Menu]#standard# mais sur des bases Debian différentes, comme Wheezy, Stretch, etc.
 [Menu]#Alpine# (`node:{v}-alpine`)::
-  Distribution spécialement créée pour Docker ([URL]#http://alpinelinux.org#), qui pèse à peine quelques{nbsp}Mo.
+  Distribution spécialement créée pour Docker ([URL]#https://alpinelinux.org#), qui pèse à peine quelques{nbsp}Mo.
 [Menu]#Allégée# (`node:{v}-slim`)::
   Base Linux Debian sans outillage parfois nécessaire à des modules Node – utile si vous souhaitez économiser de l'espace disque.
 
@@ -574,7 +576,7 @@ indexterm:[terminal, pour Windows]
 
 macOS::
 * Terminal.app : fourni par défaut (dans menu:Applications[Utilitaires]) ;
-* iTerm2 : une version améliorée disponible sur [URL]#https://iterm2.com# (ou `brew cask install iterm2`) ;
+* iTerm2 : une version améliorée disponible sur [URL]#https://iterm2.com# (ou `brew install --cask iterm2`) ;
 Linux::
 * GNOME Terminal : fourni par défaut sous Debian, Ubuntu et les distributions utilisant le bureau GNOME ([URL]#https://wiki.gnome.org/Apps/Terminal#) ;
 * Terminator : un autre terminal populaire ([URL]#https://gnometerminator.blogspot.com#) ;
@@ -622,7 +624,7 @@ image::images/atom.png[width="85%"]
 
 Atom ([URL]#https://atom.io#) est un éditeur de code open-source,
 multilingue et multi plate-forme, dont le développement a été lancé
-par la société commerciale GitHub ([URL]#http://github.com#).
+par la société commerciale GitHub ([URL]#https://github.com#).
 Le logiciel est basé sur Electron, un environnement d'exécution
 d'applications de bureau reposant sur les technologies web et sur{nbsp}Node !
 
@@ -802,6 +804,7 @@ version en ayant recours à la commande `docker pull node:<version>`.
 indexterm:[mise à jour de Node.js, sécurité]
 indexterm:[version sémantique, patch]
 
+[[security-updates]]
 Node n'est pas exempt de bogues. Une catégorie en particulier nécessite d'être
 réactif : les failles de sécurité.
 Ces failles offrent une surface d'attaque à des personnes
@@ -854,7 +857,7 @@ ou le module `npm`.
 
 Le <<../chapter-06/index.adoc#,chapitre{nbsp}6>> décrit
 comment se maintenir à jour sur les
-<<../chapter-06/index.adoc#security,alertes de sécurité>> de nos
+<<../chapter-06/index.adoc#security.npm,alertes de sécurité>> de nos
 applications Node.
 Celles-ci risquent notamment d'être vulnérables à cause des modules `npm`
 dont elles dépendent – en plus des vulnérabilités de{nbsp}Node.
@@ -918,7 +921,7 @@ Les autres versions sont à voir comme des coups d'essai, dans l'anticipation d'
 vers une version suivante, maintenue à long terme.
 
 .Calendrier de publication des versions de Node
-image::images/schedule.png[width="85%",link="https://github.com/nodejs/Release/blob/master/schedule.png"]
+image::images/schedule.png[width="85%",link="https://github.com/nodejs/Release/blob/main/schedule.svg"]
 
 [NOTE]
 .[RemarquePreTitre]#Lien# Calendrier de sorties

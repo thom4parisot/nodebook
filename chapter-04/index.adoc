@@ -44,7 +44,7 @@ découvrirons comment les partager et les distribuer dans le chapitre 5.
 
 Enfin, nous passerons en revue des erreurs typiques pour apprendre à les lire
 et à mieux réagir avant de terminer sur des manières alternatives d'exécuter
-des scripts Node, par exemple pour débogueur ou charger d'autres modules.
+des scripts Node, par exemple pour déboguer ou charger d'autres modules.
 --
 
 include::../docs/tip-versions.adoc[]
@@ -358,7 +358,7 @@ Node communique un indice de stabilité pour les modules de base.
 Cette échelle se décompose en trois niveaux :
 
 - *Déprécié* : le module sera supprimé dans une prochaine version majeure.
-  À l'avenir, il vaut mieux ne pas se compter dessus.
+  À l'avenir, il vaut mieux ne pas compter dessus.
 - *Expérimental* : le module est en cours de développement.
   Une fonctionnalité expérimentale peut changer radicalement entre deux
   versions de Node.
@@ -623,7 +623,7 @@ include::{sourceDir}/url/intro.js[]
 [TIP]
 .[RemarquePreTitre]#Web# Compatibilité avec les navigateurs
 ====
-indexterm:[ECMAScript, comptabilité]
+indexterm:[ECMAScript, compatibilité]
 La classe `URL` que nous utilisons dans Node est la même que dans les
 navigateurs web modernes.
 Son fonctionnement suit le standard [URL]#https://url.spec.whatwg.org#.
@@ -717,7 +717,7 @@ include::{sourceDir}/url/search-params.js[]
 `searchParams.delete()`::
   Supprime un paramètre{nbsp}d'URL.
 `searchParams.get()`::
-  Retoure la valeur d'un paramètre donné.
+  Retourne la valeur d'un paramètre donné.
 `searchParams.getAll()`::
   Renvoie toutes les valeurs d'un paramètre donné.
 `searchParams.has()`::
@@ -752,7 +752,7 @@ et des répertoires.
 ----
 include::{sourceDir}/fs/intro.js[]
 ----
-<1> Lorsque la lecture du fichier aboutit, la <<callbacks,fonction de rappel>> est appelée avec deux paramètres : un objet d'erreur et le contenu.
+<1> Lorsque la lecture du fichier aboutit, la <<../chapter-03/index.adoc#callback,fonction de rappel>> est appelée avec deux paramètres : un objet d'erreur et le contenu.
 <2> Affiche le contenu d'un fichier `package.json`.
 indexterm:[fonction, de rappel (callback)]
 
@@ -887,7 +887,7 @@ pour afficher la valeur des variables `error` à l'aide des
 Certaines erreurs apparaissent quand nous invoquons le script une seconde fois.
 indexterm:[module, console, console.error()]
 
-L'imbrication des <<callbacks,fonctions de rappel>> fait qu'il est
+L'imbrication des <<../chapter-03/index.adoc#callback,fonctions de rappel>> fait qu'il est
 *difficile d'en interrompre la suite*.
 Une bonne piste serait d'appliquer l'<<util,utilitaire `promisify`>>
 sur les fonctions du module{nbsp}``fs`` afin de créer une
@@ -1143,7 +1143,7 @@ il suffit de séparer leurs noms par des virgules
 (ex: `NODE_DEBUG=nodebook,test,fromage`).
 
 Une de mes fonctions préférées est `util.promisify()`.
-Elle convertit une fonction acceptant un <<callback,callback>> en une fonction
+Elle convertit une fonction acceptant un <<../chapter-03/index.adoc#callback,callback>> en une fonction
 retournant une <<../chapter-03/index.adoc#promise,promesse>>.
 C'est particulièrement pratique quand on n'a pas la maîtrise du
 code source original.
@@ -1158,7 +1158,7 @@ indexterm:[module, fs]
 include::{sourceDir}/util/fs-readdir-promisified.js[]
 ----
 <1> Affecte une version transformée de `fs.readdir()` grâce à `util.promisify()`.
-<2> On ne passe pas de <<callbacks,fonction de rappel>> contrairement à `fs.readdir()`.
+<2> On ne passe pas de <<../chapter-03/index.adoc#callback,fonction de rappel>> contrairement à `fs.readdir()`.
 <3> Le résultat de l'opération est passé à la résolution de promesse.
 
 Cela ne paraît pas important mais cela ouvre un potentiel de simplification
@@ -1188,7 +1188,7 @@ include::{sourceDir}/util/fs-readdir-promise.js[]
   Retourne une chaîne de caractères formatée, comme <<console,`console.log`>>
   mais sans l'envoyer dans un <<process.std,flux de sortie>>.
 `util.promisify()`::
-  Transforme une <<callbacks,fonction de rappel>> en
+  Transforme une <<../chapter-03/index.adoc#callback,fonction de rappel>> en
   <<../chapter-03/index.adoc#promise,promesse>>.
 
 [NOTE]
@@ -1230,7 +1230,7 @@ indexterm:[module, http, IncomingMessage]
 Ce premier exemple met en lumière *la nature asynchrone et non-bloquante par défaut de Node*.
 La création d'une requête et l'obtention de la réponse sont séparées d'un délai
 variable, pendant lequel Node ne bloque pas le reste du code.
-Les <<callbacks,fonctions de rappel>> sont appelées lorsque l'action est terminée.
+Les <<../chapter-03/index.adoc#callback,fonctions de rappel>> sont appelées lorsque l'action est terminée.
 indexterm:[fonction, de rappel (callback)]
 
 En regardant le code de l'exemple précédent, on en apprend un peu plus sur
@@ -1390,7 +1390,7 @@ indexterm:[module, npm]
   <<stream,module `stream`>>.
 `message.destroy()`::
   Termine la transmission des données sans que le serveur distant
-  nous aie tout transmis.
+  nous ait tout transmis.
 Attribut `message.headers`::
   Objet contenant les en-têtes de la réponse – le serveur distant décide
   de leur contenu.
@@ -1458,7 +1458,7 @@ On peut l'utiliser pour lire les réponses de notre serveur :
 
 ----
 $ curl -i http://localhost:4000/test
-$ curl -i -XHEAD http://localhost:4000/test
+$ curl -i --head http://localhost:4000/test
 ----
 
 L'option{nbsp}``-i`` affiche les en-têtes de réponse.
@@ -1514,11 +1514,11 @@ indexterm:[encodage de caractères, UTF-8]
 .[RemarquePreTitre]#Histoire# American Standard Code for Information Interchange{nbsp}(ASCII)
 ====
 Au début de l'informatique contemporaine, les systèmes étaient conçus
-pour comprendre l'alphabet anglais, les signes de ponctuations et
+pour comprendre l'alphabet anglais, les signes de ponctuation et
 des caractères spéciaux.
 On parle alors de standard d'encodage{nbsp}ASCII.
 
-L'émergence d'Internet et du World{nbsp}Wide{nbsp}Web ont popularisé l'encodage UTF-8
+L'émergence d'Internet et du World{nbsp}Wide{nbsp}Web a popularisé l'encodage UTF-8
 afin d'exprimer de manière commune les caractères spéciaux de toutes les
 langues du monde entier.
 ====
@@ -1674,7 +1674,7 @@ indexterm:[configuration, .npmrc]
 include::{sourceDir}/os/npmrc.js[]
 ----
 <1> Construit un chemin sans connaissance préalable du système d'exploitation sur lequel tournera le script : par exemple `C:\Users\anonymous\.npmrc` pour Windows, `/Users/anonymous/.npmrc` pour macOS et `/home/anonymous/.npmrc` pour Linux.
-<2> `ENOENT` est un <<fs.errors,code d'erreur>> indiquant que le fichier n'existe pas ; on se permet de l'ignorer et de considérer que le fichier est vide.
+<2> `ENOENT` est un <<errors.system,code d'erreur>> indiquant que le fichier n'existe pas ; on se permet de l'ignorer et de considérer que le fichier est vide.
 indexterm:[erreur, ENOENT (fichier introuvable)]
 
 [horizontal]
@@ -1750,7 +1750,7 @@ indexterm:[module, process, stderr]
 ----
 include::{sourceDir}/child_process/intro.js[]
 ----
-<1> Exécute la commande exécute la fonction de rappel, avec comme arguments la <<process.std,sortie standard>> et la <<process.std,sortie erreur>> du processus enfant.
+<1> Exécute la commande puis la fonction de rappel, avec comme arguments la <<process.std,sortie standard>> et la <<process.std,sortie erreur>> du processus enfant.
 <2> Affiche `npm version {npmV}`.
 
 L'utilisation du module `child_process` se justifie quand un programme
@@ -1860,7 +1860,7 @@ include::{sourceDir}/child_process/spawn.js[]
 ----
 <1> ``cat``{nbsp}est un programme qui affiche le contenu d'un fichier – un peu comme `fs.readFile`.
 <2> Les données retournées par la commande externe se lisent depuis les <<process.std,flux de sortie>>.
-<3> Affiche le contenu du fichier `package.json`.
+<3> Affiche le contenu du fichier `package.json` du _répertoire courant_ – lancez cet exemple avec `node spawn.js` depuis le répertoire `child_process`, qui en contient{nbsp}un.
 
 Les arguments et options à transmettre au programme sont passés dans un tableau.
 Dans le programme externe, on y accède avec <<process.argv,`process.argv`>>.
@@ -1943,7 +1943,7 @@ indexterm:[module, process]
 indexterm:[variable globale, process]
 indexterm:[variable d'environnement]
 
-La module `process` retourne des informations
+Le module `process` retourne des informations
 sur l'environnement dans lequel le script est exécuté.
 À l'instar de <<console,`console`>>, la variable `process`
 est globale.
@@ -2059,8 +2059,8 @@ mode : dev
 Nous verrons d'autres mises en situation des variables d'environnement pour
 <<../chapter-06/index.adoc#configuration,configurer une application>>
 dans le <<../chapter-06/index.adoc#,chapitre{nbsp}6>> et pour
-<<../chapter-08/index.adoc#debug,déboguer une application en ligne de commande>>
-dans le <<../chapter-08/index.adoc#,chapitre{nbsp}8>>.
+<<../appendix-a/index.adoc#debug,déboguer une application en ligne de commande>>
+dans l'<<../appendix-a/index.adoc#,annexe{nbsp}A>>.
 
 [[process.argv]]
 Les arguments d'exécution sont des morceaux d'information transmis
@@ -2176,7 +2176,7 @@ dans la cuisine avec un programme économique _et_ à{nbsp}40°C,
 en activant l'option rapide et en désactivant l'option séchage.
 
 Nous verrons d'autres mises en situation pour
-<<../chapter-08/index.adoc#argv,passer des paramètres à une application en ligne de commande>>
+<<../chapter-08/index.adoc#args,passer des paramètres à une application en ligne de commande>>
 dans le <<../chapter-08/index.adoc#,chapitre{nbsp}8>>.
 
 [[process.std]]
@@ -2240,7 +2240,7 @@ On en parle davantage dans la section sur le <<console,module `console`>>.
 ====
 
 Les flux de sortie et d'erreur sont manipulables en continu,
-à l'aide d'utilitaires systèmes existants (`grep`, `awk`, etc.)
+à l'aide d'utilitaires système existants (`grep`, `awk`, etc.)
 ou de programmes spécifiques (analyse de _logs_).
 On peut ainsi se concentrer sur un programme qui fait juste ce dont on a besoin.
 On laisse le travail de spécialisation à d'autres programmes.
@@ -2265,7 +2265,7 @@ C'est le moment idéal pour regarder du côté de l'entrée standard de Node.
 Implémentons quelque chose qui transforme un message :
 
 ----
-$ echo "un deuxtrois\nquatre" | node process/stdin-uppercase.js
+$ printf "un deuxtrois\nquatre\n" | node process/stdin-uppercase.js
 UN DEUXTROIS
 QUATRE
 ----
@@ -2286,7 +2286,7 @@ Voyons comment cela fonctionne :
 include::{sourceDir}/process/stdin-uppercase.js[]
 ----
 <1> Cette fonction est appelée avec le morceau de données qui vient d'être lu par Node ; elle est appelée autant de fois que nécessaire, jusqu'à ce que toutes les données entrantes soient lues.
-<2> Le paramètre est de <<buffer,type Buffer>> – on souhaite le transformer en <<../chapter-03/index.adoc#string,chaîne de caractères>>.
+<2> Le paramètre est de type Buffer – on souhaite le transformer en <<../chapter-03/index.adoc#string,chaîne de caractères>>.
 <3> La chaîne de caractères est transformée en majuscules et écrite dans le flux de sortie.
 indexterm:[objet, Buffer]
 indexterm:[Buffer]
@@ -2427,7 +2427,7 @@ indexterm:[module, process, liste des événements]
 
 [[signals]]
 La méthode `process.on` est à l'écoute des signaux système.
-Par exemple, la combinaison de touches kbd:[Ctrl+C] met en réalité
+Par exemple, la combinaison de touches kbd:[Ctrl+C] émet en réalité
 un signal d'interruption qui répond à l'identifiant `SIGINT`.
 
 Node gère ces signaux pour nous, mais on peut aussi se mettre à les écouter
@@ -2441,7 +2441,7 @@ Par exemple, affichons l'heure de l'arrêt du processus avant de rendre la main 
 include::{sourceDir}/process/interrupt.js[]
 ----
 <1> Un premier message s'affiche au démarrage du script.
-<2> Cette <<../chapter-03/index.adoc#function,fonction>> se déclenche lors de la réception du _signal d'interruption_ (`SIGINT`), lorsque le système d'exploitation lui relaie notre combinaison de touches kbd:[Ctrl+C].
+<2> Cette <<../chapter-03/index.adoc#functions,fonction>> se déclenche lors de la réception du _signal d'interruption_ (`SIGINT`), lorsque le système d'exploitation lui relaie notre combinaison de touches kbd:[Ctrl+C].
 <3> La fonction <<process.exit,`process.exit()`>> termine le processus.
 <4> Sinon, ce chronomètre mettra fin au processus au bout de 5 secondes.
 
@@ -2458,7 +2458,7 @@ kbd:[Ctrl+C]
 En plus du signal `SIGINT`, Node nous relaie les signaux suivants :
 
 [cols="1,2",options="header"]
-.Événements liés aux signaux systèmes
+.Événements liés aux signaux système
 |===
 | Événement   | Raison du déclenchement
 | `SIGINT`    | Interruption de la commande en{nbsp}cours
@@ -2469,7 +2469,7 @@ En plus du signal `SIGINT`, Node nous relaie les signaux suivants :
 |===
 
 `SIGKILL` est un autre événement important, mais on ne peut pas l'écouter.
-Quand il est émis, le processus doit être arrêté quoiqu'il arrive.
+Quand il est émis, le processus doit être arrêté quoi qu'il arrive.
 On l'utilise justement en dernier recours, quand `SIGINT`
 et `SIGTERM` ne font pas effet ; par exemple à cause d'un bogue dans notre code,
 ou d'une ressource qui ne rend pas la main.
@@ -2603,10 +2603,10 @@ Lecture terminée
 ----
 
 Le mécanisme de flux s'applique également à l'écriture.
-indexterm:[module, stream, stream.Writeable]
+indexterm:[module, stream, stream.Writable]
 indexterm:[flux de données, en écriture]
 *Un flux d'écriture écrit des données petit à petit*.
-Il correspond à une instance de l'objet <<stream.Writeable,`stream.Writeable`>>.
+Il correspond à une instance de l'objet <<stream.Writable,`stream.Writable`>>.
 
 L'exemple suivant illustre une succession d'écritures dans un même{nbsp}flux :
 
@@ -2629,7 +2629,7 @@ ou implique un certain volume de données.
 indexterm:[module, stream, stream.pipe()]
 indexterm:[flux de données, redirection (pipe)]
 Les données lues depuis une source (`Readable`) sont redirigées vers
-une destination (`Writeable`) à l'aide de la fonction `pipe()` :
+une destination (`Writable`) à l'aide de la fonction `pipe()` :
 
 [source%interactive,javascript]
 .stream/pipe.js
@@ -2677,7 +2677,7 @@ d'agir sur les données avant de les envoyer vers leur flux d'écriture distinct
 On peut aussi *transformer les contenus à la volée* en utilisant plusieurs
 fois la fonction `pipe()`.
 Les données sont passées à des objets capables de lire et d'écrire des flux.
-C'est le cas du <<extras,module `zlib`>>, responsable de compresser et de
+C'est le cas du <<zlib,module `zlib`>>, responsable de compresser et de
 décompresser des données :
 
 [source%interactive,javascript]
@@ -2704,7 +2704,7 @@ indexterm:[flux de données, redirection (pipe)]
 indexterm:[module, gzip]
 
 ----
-$ node stream/pipe-transform.js | gzip
+$ node stream/pipe-transform.js | gzip -d
 ----
 
 Nous avons vu comment transmettre des flux de données de manière interopérable
@@ -2718,14 +2718,14 @@ et entre deux scripts{nbsp}Node.
 `stream.on('data')`::
   Se déclenche lorsqu'un morceau de données a été{nbsp}lu.
 `stream.on('error')`::
-  Se déclenche lorqu'une erreur se produit.
+  Se déclenche lorsqu'une erreur se produit.
 `stream.on('end')`::
   Se déclenche lorsqu'il n'y a plus de données à{nbsp}lire.
 `stream.on('readable')`::
   Se déclenche lorsque la lecture de données est prête à démarrer.
 
-[horizontal, id="stream.Writeable"]
-.Principaux attributs d'un flux Writeable
+[horizontal, id="stream.Writable"]
+.Principaux attributs d'un flux Writable
 `stream.write()`::
   Écrit des données dans le flux.
 `stream.end()`::
@@ -2850,7 +2850,7 @@ indexterm:[module, exports]
 include::{sourceDir}/modules/enfant-export.js[]
 ----
 
-Comment cela ça se traduit-il lorsqu'on l'appelle avec `require()` ?
+Comment cela se traduit-il lorsqu'on l'appelle avec `require()` ?
 
 [source,javascript]
 .modules/parent-export.js
@@ -2895,7 +2895,7 @@ du nom des variables lors de l'export.
 ----
 include::{sourceDir}/modules/enfant-export-shorthand.js[]
 ----
-<1> Liste des valeurs retournée par l'objet `module.exports`.
+<1> Liste des valeurs retournées par l'objet `module.exports`.
 
 ====
 
@@ -2925,7 +2925,7 @@ indexterm:[variable globale, require()]
 Lorsqu'on fait appel à la fonction `require()`, Node effectue les actions suivantes :
 
 . Résout le chemin vers le module en question.
-. Lit du fichier.
+. Lit le fichier.
 . Interprète le code.
 . Exécute le code.
 . Retourne la valeur de `module.exports`.
@@ -2950,7 +2950,7 @@ indexterm:[module, npm]
 *Node met les modules en cache*.
 Si on inclut deux fois le même module, le deuxième import ira directement
 à la dernière étape de la liste d'actions.
-Cela implique aussi que si le module modifie une de ses variables privée,
+Cela implique aussi que si le module modifie une de ses variables privées,
 cette modification affectera le deuxième import.
 
 Voici un module illustrant une variable privée et une variable exportée :
@@ -3022,7 +3022,7 @@ La spécification des modules ECMAScript a été validée en{nbsp}2013,
 mais les navigateurs ont tardé à en implémenter le mécanisme :
 en{nbsp}2017 pour la plupart.
 C'est le cas du navigateur web Chrome et de
-sa <<../chapter-01/index.adoc#v8,machine virtuelle{nbsp}V8>>.
+sa <<../chapter-01/index.adoc#v8-engine,machine virtuelle{nbsp}V8>>.
 
 [WARNING]
 .[RemarquePreTitre]#Attention# Fonctionnalité expérimentale
@@ -3132,7 +3132,7 @@ $ node -r esm modules/ecmascript.mjs
 ----
 
 Pour en savoir plus sur l'option{nbsp}``-r``, rendez-vous
-dans la section "`<<require,Précharger un module>>`".
+dans la section "`<<options-require,Précharger un module>>`".
 
 ====
 
@@ -3264,17 +3264,17 @@ qui causent des problèmes difficiles à déceler.
 On apprendra à le configurer dans l'<<../appendix-a/index.adoc#eslint,annexe{nbsp}A>>.
 ====
 
-Les erreurs affichées affichent des informations importantes.
+Les erreurs affichent des informations importantes.
 Si elles n'indiquent pas forcément le chemin de résolution évident,
 elles demandent qu'on cherche à en comprendre la nature.
 
-[TIP]
+[TIP,id="pretty-error"]
 .[RemarquePreTitre]#npm# Module pretty-error
 ====
 indexterm:[module npm, pretty-error]
 Le module{nbsp}``npm``{nbsp}``pretty-error`` ([URL]#https://npmjs.com/pretty-error#)
 enjolive l'affichage des erreurs.
-Il suffit de l'installer, de le <<require,précharger>> et
+Il suffit de l'installer, de le <<options-require,précharger>> et
 d'exécuter un script pour en bénéficier.
 
 ----
@@ -3292,7 +3292,7 @@ Par convention, le premier paramètre est une erreur.
 
 Ce paramètre est nul (`null`) ou indéfini (`undefined`) lorsqu'il n'y a pas eu
 d'erreurs en cours de route.
-En revanche, il contient un objet d'erreur lorsque un problème s'est produit.
+En revanche, il contient un objet d'erreur lorsqu'un problème s'est produit.
 
 [source%interactive,javascript]
 .errors/callback.js
@@ -3327,7 +3327,7 @@ Nous y retrouvons le type d'erreur (`errno`),
 la référence vers la ressource concernée (`path`) et le nom de la fonction
 système utilisée par Node pour accéder à la ressource (`syscall`).
 
-La valeur et la signification du code d'erreur varie en fonction
+La valeur et la signification du code d'erreur varient en fonction
 du module Node employé à ce moment-là.
 Le <<fs,module{nbsp}``fs``>> ne retourne pas les mêmes codes
 que le <<http,module{nbsp}``http``>>.
@@ -3401,7 +3401,7 @@ $ node errors/promise-no-catch.js
 ----
 
 L'affichage de `UnhandledPromiseRejectionWarning` indique que l'erreur s'est
-produite mais qu'aucun `.catch()` ne l'a pris en charge.
+produite mais qu'aucun `.catch()` ne l'a prise en charge.
 Nous savons cependant que l'erreur s'est produite dans la méthode `.then()`
 suite à l'utilisation de `Promise.resolve()`.
 indexterm:[erreur, UnhandledPromiseRejectionWarning]
@@ -3438,7 +3438,7 @@ l'événement `uncaughtException` est produit :
 indexterm:[erreur, uncaughtException]
 
 [source%interactive,javascript]
-.errors/on-error.js
+.errors/on-error-uncaught.js
 ----
 include::{sourceDir}/errors/on-error-uncaught.js[]
 ----
@@ -3614,7 +3614,7 @@ La convergence vers les modules ECMAScript est en cours.
 Il y a fort à parier qu'ils seront pris en charge nativement par Node dans une
 version ultérieure.
 
-Nous verrons au <<../chapter-08/index.adoc#,chapitre{nbsp}9>> comment utiliser
+Nous verrons au <<../chapter-09/index.adoc#,chapitre{nbsp}9>> comment utiliser
 les modules Node dans les navigateurs.
 
 
@@ -3769,7 +3769,7 @@ Un point d'arrêt se crée en cliquant sur le numéro de ligne souhaité.
 Le débogueur se mettra en pause à chaque fois que le chemin d'exécution
 de l'interpréteur atteindra cette ligne.
 
-La valeur des variables ECMAScript courantes s'affichent au survol de la souris
+La valeur des variables ECMAScript courantes s'affiche au survol de la souris
 ou en interagissant avec la console.
 ====
 
@@ -3795,7 +3795,7 @@ se termineraient avant qu'on ait le temps de jeter un œil au contenu.
 indexterm:[V8 (machine virtuelle)]
 indexterm:[Node.js, --v8-options (option de démarrage)]
 
-Node repose sur la <<../chapter-01/index.adoc#v8,machine virtuelle{nbsp}V8>>
+Node repose sur la <<../chapter-01/index.adoc#v8-engine,machine virtuelle{nbsp}V8>>
 pour interpréter nos instructions ECMAScript et en expose différentes options
 pour affiner son comportement en fonction
 de notre environnement.
@@ -3817,7 +3817,7 @@ et d'ajuster les valeurs offrant le meilleur rapport stabilité/performances.
   au détriment de la vitesse.
   Idéal pour l'exécution de scripts Node sur des environnements à faible mémoire,
   comme les Raspberry{nbsp}Pi.
-`--mem_old_space_limit`::
+`--max-old-space-size`::
   Détermine la quantité de mémoire maximale qu'un processus Node pourra utiliser.
   Idéal pour le confiner sur des environnements à faible mémoire.
 `--gc_interval`::
@@ -3842,7 +3842,7 @@ et d'ajuster les valeurs offrant le meilleur rapport stabilité/performances.
 Le ramasse-miettes est un mécanisme informatique qui libère les objets inutilisés
 de la mémoire.
 Il est déclenché de manière cyclique par la
-<<../chapter-01/index.adoc#v8,machine virtuelle{nbsp}V8>>.
+<<../chapter-01/index.adoc#v8-engine,machine virtuelle{nbsp}V8>>.
 
 - [URL]#https://fr.wikipedia.org/wiki/Ramasse-miettes_(informatique)#
 ====

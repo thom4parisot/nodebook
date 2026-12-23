@@ -40,7 +40,7 @@ Nous compléterons ce programme en améliorant son expérience utilisateur
 mais aussi en le rendant robuste grâce aux tests et à l'écriture d'une
 documentation minimaliste, générée automatiquement.
 
-Enfin, nous verrons aussi comment aller plus loin en organisation son code
+Enfin, nous verrons aussi comment aller plus loin en organisant son code
 comme dans une véritable application, avec une compréhension plus poussée
 des chemins d'accès et des traitements en continu sur des flux de données.
 --
@@ -355,7 +355,7 @@ Dans le contexte des outils en ligne de commandes,
 les arguments et les options sont des paramètres qui sont interprétés
 par le programme pour contextualiser son action.
 Ils fonctionnent un peu comme des arguments de
-<<../chapter-03/index.adoc#function,fonction>> et des paramètres{nbsp}d'URL.
+<<../chapter-03/index.adoc#functions,fonction>> et des paramètres{nbsp}d'URL.
 
 L'enjeu des arguments et des options est de les
 *transformer en une structure de données* afin de les passer en tant
@@ -466,7 +466,7 @@ $ node options/types.js --country --fast furious  # <1>
 $ node options/types.js --country FR
 { _: [], fast: false, country: 'FR' }             # <2>
 ----
-<1> Omission de la valeur de `--option` et tentative d'affectation de valeur à l'option booléenne `--fast`.
+<1> Omission de la valeur de `--country` et tentative d'affectation de valeur à l'option booléenne `--fast`.
 <2> Une option vaut implicitement `false` par défaut quand elle est typée comme booléenne.
 
 L'exemple précédent renforce nos attentes : l'option `--country` sans valeur
@@ -588,7 +588,7 @@ C'est minimal, mais le fichier doit être lu
 dans son intégralité et copié entièrement dans la mémoire de Node avant d'en
 faire quelque chose.
 Une approche plus économique est d'utiliser les
-<<../chapter-04/index.adoc#stream,flux de données>> (<<../chapter-04/index.adoc#,chapitre{nbsp}4>>.
+<<../chapter-04/index.adoc#stream,flux de données>> (<<../chapter-04/index.adoc#,chapitre{nbsp}4>>).
 Nous y reviendrons <<streaming,plus loin>>.
 indexterm:[flux de données]
 indexterm:[application en ligne de commande, argument]
@@ -614,7 +614,7 @@ C'est l'équivalent d'une _route_ dans une
 indexterm:[application web, chemin d'accès (routing)]
 
 Les commandes suivantes illustrent la génération de résultats aléatoires.
-Leur nature varie en fonction de la sous-commande employée ;
+Leur nature varie en fonction de la sous-commande employée :
 
 ----
 $ node options/random.js number
@@ -749,7 +749,7 @@ indexterm:[RGB]
 include::{sourceDir}/colors/palette.js[]
 ----
 <1> Utilisation de la palette 8{nbsp}bits (256{nbsp}couleurs) - ``213``{nbsp}est un rose clair.
-<2> Utilisation de la palette RGB (millions de couleurs) – `255,69,0` correspond au orange.
+<2> Utilisation de la palette RGB (millions de couleurs) – `255,69,0` correspond à l'orange.
 
 Le module{nbsp}``npm`` _chalk_ ([URL]#https://npmjs.com/chalk#) facilite l'utilisation
 des codes ANSI en leur donnant des libellés mémorisables, en gérant
@@ -781,7 +781,7 @@ indexterm:[application en ligne de commande, proposer un choix]
 
 Les programmes interactifs demandent des informations de manière
 guidée à la personne utilisant l'exécutable,
-en plus des <<arguments,arguments et options>>.
+en plus des <<args,arguments et options>>.
 Poser une série de questions est une manière d'accompagner une personne
 dans une décision, d'exposer des choix dynamiques et de réduire les erreurs
 dans la création de fichiers, par exemple.
@@ -794,7 +794,7 @@ Coucou Thomas !
 
 Le module `readline` proposé par Node est peu connu.
 Il sert à transformer les <<../chapter-04/index.adoc#process.std,flux d'entrée et de sortie>>
-(<<../chapter-04/index.adoc#,chapitre{nbsp}4>>.
+(<<../chapter-04/index.adoc#,chapitre{nbsp}4>>).
 indexterm:[module, readline]
 indexterm:[module, process, stdin]
 Le système de curseur sait mettre en pause, revenir en arrière et effacer tout
@@ -827,7 +827,7 @@ L'exemple précédent peut être réécrit de la sorte :
 include::{sourceDir}/prompt/question.js[]
 ----
 <1> La question est créée avec l'identifiant `name` – cela facilite l'utilisation des réponses.
-<2> Les résultats sont retournés dans une <<../chapter-04/index.adoc#promise,promesse>> – c'est plus élégant et pratique à gérer qu'une fonction de rappel.
+<2> Les résultats sont retournés dans une <<../chapter-03/index.adoc#promise,promesse>> – c'est plus élégant et pratique à gérer qu'une fonction de rappel.
 indexterm:[promesse]
 <3> Les valeurs des réponses s'obtiennent grâce à leurs identifiants.
 
@@ -905,7 +905,7 @@ la création de fichiers de configuration sans avoir à mettre les mains dans le
 cambouis.
 Les choix mis à disposition dans l'interface se créent aussi dynamiquement,
 à partir de données obtenues depuis une ressource distante –
-ils n'est pas nécessaire de les écrire en dur dans le code.
+il n'est pas nécessaire de les écrire en dur dans le code.
 
 [[progress]]
 === Informer de la progression
@@ -950,7 +950,7 @@ réseau moins favorable par exemple.
 La seule chose qu'il manque à mon goût est d'avoir un réel sens de progression,
 c'est-à-dire une actualisation du contenu qui informe de l'avancement.
 
-Nous avons parlé des commandes ANSI pour <<colors,changer les couleurs>>.
+Nous avons parlé des commandes ANSI pour <<colours,changer les couleurs>>.
 indexterm:[ANSI (commande d'échappement)]
 indexterm:[application en ligne de commande, position du curseur]
 Il se trouve que certaines de ces commandes contrôlent aussi la *position du curseur*.
@@ -968,7 +968,7 @@ Il n'y a pas beaucoup de code à changer dans l'exemple précédent pour y parve
 include::{sourceDir}/progress/dots.js[]
 ----
 <1> La séquence d'échappement{nbsp}``\x1B`` suivie de la commande{nbsp}``1F`` déplace le curseur d'une ligne vers le haut.
-<2> Cette séquence est ajoutée en début de ligne remonter d'une ligne avant d'écrire la suite des caractères.
+<2> Cette séquence est ajoutée en début de ligne pour remonter d'une ligne avant d'écrire la suite des caractères.
 
 [format="csv", separator=";", options="header", cols="1,3"]
 .Liste de commandes ANSI pour déplacer le curseur
@@ -1074,7 +1074,7 @@ include::{sourceDir}/table.js[]
 .[RemarquePreTitre]#Pratique# Utilisation des couleurs
 ====
 indexterm:[application en ligne de commande, affichage en couleur]
-La lecture de la section "`<<colors,améliorer la lisibilité grâce aux couleurs>>`"
+La lecture de la section "`<<colours,améliorer la lisibilité grâce aux couleurs>>`"
 vous aidera à améliorer la lisibilité de vos tableaux.
 ====
 
@@ -1143,7 +1143,7 @@ include::{sourceDir}/update/cli.js[]
 <2> Nous gérons ensuite le code de notre exécutable – _parsing_ des arguments, gestion des actions, etc.
 
 Les utilisatrices et utilisateurs sont informés de la disponibilité d'une mise
-à jour dès qu'elles se servenrt du module exécutable en question.
+à jour dès qu'elles se servent du module exécutable en question.
 La décision d'actualiser leur appartient toutefois.
 
 
@@ -1339,7 +1339,7 @@ indexterm:[test, TAP (protocole)]
 indexterm:[Node.js, script exécutable]
 
 Tester l'exécutable est un moyen de vérifier que les câblages entre notre
-exécutable et notre mode Node sont bien faits.
+exécutable et notre module Node sont bien faits.
 L'idée n'est pas de tester à nouveau les mêmes aspects du code, mais bel et
 bien de nous assurer que les conditions d'utilisation du programme sont remplies.
 
@@ -1605,7 +1605,7 @@ $ node application/coerce-file.js --json-file ../package.json
 Le chemin d'accès passé en option est intercepté par une fonction.
 Elle le reçoit en argument et a la responsabilité d'en lire
 le contenu et de le transformer en objet ECMAScript grâce à la fonction
-<<../chapter-03.index.adoc#json,`JSON.parse()`>>
+<<../chapter-03/index.adoc#json,`JSON.parse()`>>
 (<<../chapter-03/index.adoc#,chapitre{nbsp}3>>).
 indexterm:[JSON, JSON.parse()]
 
@@ -1756,7 +1756,7 @@ indexterm:[application en ligne de commande, chemin absolu]
 Les fichiers passés en argument peuvent être un mélange de chemins absolus
 et de chemins relatifs, qui se normalisent avec la fonction `path.resolve()`.
 indexterm:[module, path, path.resolve()]
-indexterm:[module, path, path.cwd()]
+indexterm:[module, process, process.cwd()]
 La base à considérer est le _répertoire courant_, là où le programme est exécuté,
 c'est-à-dire la valeur de `process.cwd()`
 (<<../chapter-04/index.adoc#path,chapitre{nbsp}4>>).
@@ -1922,7 +1922,7 @@ indexterm:[module npm, through2]
 indexterm:[module, stream]
 
 Ce qui est intéressant avec cette approche est qu'elle nous apprend
-à intervenir nous-même sur un flux sans avoir à en connaître les tenants et aboutissant.
+à intervenir nous-même sur un flux sans avoir à en connaître les tenants et aboutissants.
 
 [TIP]
 .[RemarquePreTitre]#Alternative# Spécifier l'entrée ou la sortie standard en tant qu'option
@@ -1930,6 +1930,7 @@ Ce qui est intéressant avec cette approche est qu'elle nous apprend
 Certains programmes Linux utilisent le caractère{nbsp}``-`` pour symboliser l'entrée
 ou la sortie standard, selon l'intention de l'option.
 
+[subs="+quotes"]
 ----
 $ cat blah.txt | node streaming/input-fallback.js --input ##-##
 ----
@@ -2006,7 +2007,7 @@ Elle accélère et réduit le risque d'erreurs durant la saisie des commandes.
 ====
 Cette section n'a pas été testée avec les systèmes d'exploitation Windows.
 Les commandes référencées ci-après ne fonctionnent peut-être pas
-sous ses systèmes.
+sous ces systèmes.
 ====
 
 .Prérequis pour installer les exécutables de ce chapitre
@@ -2022,7 +2023,7 @@ les résultats de complétion au mécanisme de notre _shell_.
 
 [subs="+macros"]
 ----
-$ eval $(nodebook.ch08.autocomplete --completion) # <1>
+$ eval "$(nodebook.ch08.autocomplete --completion)" # <1>
 $ nodebook.ch08.autocomplete kbd:[Tab]
 --help coucou
 ----
@@ -2048,7 +2049,7 @@ et arguments de notre programme.
 
 [subs="+macros"]
 ----
-$ eval $(nodebook.ch08.omelette --completion)
+$ eval "$(nodebook.ch08.omelette --completion)"
 $ nodebook.ch08.omelette kbd:[Tab]
 --timezone now
 
@@ -2084,7 +2085,7 @@ arriver à la qualité des résultats du module _omelette_.
 
 [subs="+macros"]
 ----
-$ eval $(nodebook.ch08.yargs completion)
+$ eval "$(nodebook.ch08.yargs completion)"
 $ nodebook.ch08.yargs -kbd:[Tab]
 --help      --timezone  --version
 ----
@@ -2099,7 +2100,7 @@ include::{sourceDir}/autocomplete/yargs.js[]
 [TIP]
 .[RemarquePreTitre]#Pratique# Rendre l'autocomplétion permanente
 ====
-Les commandes `eval $(...)` des précédents exemples sont à consigner
+Les commandes `eval "$(...)"` des précédents exemples sont à consigner
 dans le fichier de configuration de votre shell,
 c'est-à-dire dans le fichier `~/.bashrc` pour _bash_, `~/.zshrc` pour _zsh_
 et `~/.config/fish/config.fish` pour{nbsp}__fish__.
@@ -2111,7 +2112,7 @@ indexterm:[Node.js, script exécutable]
 
 Nos programmes exécutables souffrent d'un défaut : ils imposent
 l'installation préalable de Node pour fonctionner.
-Ce n'est pas grave pour une machine de devéloppement ou sur une machine
+Ce n'est pas grave pour une machine de développement ou sur une machine
 de production car nous sommes à même de contrôler l'environnement d'exécution.
 
 La première solution consiste à empaqueter notre application avec le module
@@ -2132,7 +2133,7 @@ systèmes d'exploitation Windows, Linux et macOS.
 Nous pourrions faire de même pour des ordinateurs légers de type Raspberry{nbsp}Pi.
 
 Une solution alternative consiste à utiliser le logiciel _Docker_
-([URL]#https://docker.com/community-edition#).
+([URL]#https://docs.docker.com/get-docker/#).
 indexterm:[Docker]
 Ce système crée une base d'environnement réutilisable (le conteneur) à partir
 d'une recette d'installation (l'image).

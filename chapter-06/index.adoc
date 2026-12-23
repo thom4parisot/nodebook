@@ -104,7 +104,7 @@ indexterm:[module, npm]
 .Exemple de notebook RunKit dans le navigateur Firefox
 image::images/runkit-notebook.png[width="85%"]
 
-RunKit propose aussi un modèle de <<lambda,fonction éphémère>> dont le
+RunKit propose aussi un modèle de <<hosting.lambda,fonction éphémère>> dont le
 résultat devient accessible depuis une URL dédiée.
 indexterm:[fonction, éphémère (lambda)]
 Essayez de copier/coller le code suivant dans un nouveau notebook en vous
@@ -231,7 +231,7 @@ Récupérez tout le contenu et les exemples de cet ouvrage
 en recopiant `oncletom/nodebook` dans l'invite de saisie.
 ====
 
-La <<paas,plate-forme de services>> _Heroku_ ([URL]#https://heroku.com#)
+La <<hosting.paas,plate-forme de services>> _Heroku_ ([URL]#https://heroku.com#)
 pousse l'import GitHub un peu plus loin.
 indexterm:[Heroku]
 indexterm:[déploiement, service en ligne, Heroku]
@@ -254,7 +254,7 @@ indexterm:[déploiement, outil en ligne de commande]
 L'outil en ligne de commande d'un hébergeur permet de gérer les déploiements
 et d'autres aspects de l'hébergement en même temps.
 
-La <<paas,plate-forme de services>> _now_ ([URL]#https://zeit.co/now#)
+La <<hosting.paas,plate-forme de services>> _now_ ([URL]#https://zeit.co/now#)
 est un exemple de simplicité à ce niveau.
 indexterm:[déploiement, service en ligne, now]
 
@@ -322,7 +322,7 @@ $ gandi deploy
 ----
 ////
 
-L'outil de la <<paas,plate-forme de services>> _Heroku_ suit une approche
+L'outil de la <<hosting.paas,plate-forme de services>> _Heroku_ suit une approche
 légèrement différente.
 indexterm:[Heroku]
 indexterm:[déploiement, service en ligne, Heroku]
@@ -363,7 +363,7 @@ indexterm:[déploiement, Git]
 Le déploiement d'une branche Git est le moyen le plus facile d'automatiser
 tous les aspects d'un déploiement.
 
-Cette méthode est privilégiée par les <<paas,plates-formes de services>>
+Cette méthode est privilégiée par les <<hosting.paas,plates-formes de services>>
 comme _Heroku_, _now_ et _Clever Cloud_.
 Chaque projet d'application est accessible via un dépôt Git distant
 (_remote_) : un dépôt est utilisé pour versionner notre code (GitHub par exemple)
@@ -430,7 +430,7 @@ similaire à la mise à jour et au démarrage d'une application sur notre ordina
 
 Cette technique s'applique si notre application est placée sur un
 <<hosting.shared,hébergement mutualisé>>,
-<<hosting.vm,dédié ou virtualisé>> ou une <<hosting.cloud,offre cloud>>.
+<<hosting.cloud,dédié ou virtualisé>> ou une <<hosting.cloud,offre cloud>>.
 
 L'exemple suivant illustre l'initialisation d'un projet via la connexion
 SSH à un <<hosting.shared,hébergement mutualisé>> chez alwaysdata.
@@ -699,7 +699,7 @@ d'assistance technique.
 Le fichier suivant est un exemple de configuration pour Travis{nbsp}CI.
 Il se place à la racine d'un projet à tester et s'écrit avec la syntaxe{nbsp}YAML :
 
-[source,yaml,subs="+attributes"]
+[source,yaml,subs="attributes+"]
 .{empty}.travis.yml
 ----
 include::{sourceDir}/.travis.yml[]
@@ -734,7 +734,7 @@ L'exemple suivant illustre l'utilisation de
 l'<<deploy.cli,outil en ligne de commande>>{nbsp}``now`` dès qu'un nouveau
 _commit_ est poussé sur la branche `master` et que les tests passent au vert :
 
-[source,yaml,subs="+attributes"]
+[source,yaml,subs="attributes+"]
 .{empty}.travis.yml
 ----
 include::{sourceDir}/.travis-now.yml[]
@@ -964,7 +964,7 @@ besoins constants et pour héberger plusieurs applications sur une même machine
 |===
 Service; Déploiement; Add-ons; Tarif horaire; Tarif mensuel
 [URL]#https://ovh.com/fr/vps/#; "SSH"; {tick}; -; 4{nbsp}€/VM
-[URL]#https://online.net/fr/serveur-dedie#; "SSH, CLI, API"; {tick}; -; 14,5{nbsp}€/serveur
+[URL]#https://www.scaleway.com/fr/dedibox/#; "SSH, CLI, API"; {tick}; -; 14,5{nbsp}€/serveur
 [URL]#https://alwaysdata.com/fr/pricing/#vps#; "SSH, API"; {tick}; -; 149{nbsp}€/VM
 |===
 
@@ -1049,7 +1049,7 @@ de l'écran.
 Service; Déploiement; Gratuité; Tarif des requêtes
 [URL]#https://aws.amazon.com/lambda#; "Web, CLI, API"; 1{nbsp}M{nbsp}requêtes/mois; 0,2{nbsp}$/million
 [URL]#https://webtask.io#; "Web, GitHub, CLI, API"; 1{nbsp}requête/seconde; sur devis
-[URL]#https://cloud.google.com/functions/#; "Web, GitHub, CLI, API"; 2{nbsp}M{nbsp}equêtes/mois; 0,4{nbsp}$/million
+[URL]#https://cloud.google.com/functions/#; "Web, GitHub, CLI, API"; 2{nbsp}M{nbsp}requêtes/mois; 0,4{nbsp}$/million
 [URL]#https://zeit.co/now# + `micro`; "CLI, API"; 3{nbsp}apps; 15{nbsp}$/mois
 |===
 
@@ -1081,7 +1081,7 @@ indexterm:[AWS (Amazon Web Services)]
 ====
 Les Lambda d'Amazon ne sont pas accessibles depuis Internet par défaut.
 
-Pour ce faire, il faut les relier au service  et associer
+Pour ce faire, il faut les relier au service _API Gateway_ et associer
 chaque route à une Lambda.
 Le service se charge de transformer le résultat
 – une chaîne de caractères, un tableau ou un objet ECMAScript –
@@ -1284,7 +1284,7 @@ Le script d'exemple devrait avoir affiché la liste des tables contenues
 dans cette base de données ou un message d'erreur le cas échéant.
 
 La documentation du <<../chapter-05/index.adoc#modules,module{nbsp}``npm``>>
-_mysql2_ ([URL]#http://npmjs.com/mysql2#) détaille les différentes fonctions
+_mysql2_ ([URL]#https://npmjs.com/mysql2#) détaille les différentes fonctions
 utilisables pour interagir avec les bases de données compatibles.
 
 [TIP]
@@ -1414,7 +1414,7 @@ Service;Emplacement(s) du stockage;Tarif mensuel
 [URL]#https://aws.amazon.com/s3/#;Paris, Europe, Monde;0,024{nbsp}$/Go
 [URL]#https://ovh.com/fr/public-cloud/storage/#;France;0,01{nbsp}€/Go
 [URL]#https://cloud.google.com/storage/#;Europe, Monde;0,026{nbsp}$/Go
-[URL]#https://minio.io#;Flexible;-
+[URL]#https://min.io#;Flexible;-
 |===
 
 [[database-migration]]
@@ -1666,7 +1666,7 @@ après avoir installé le module _Phusion Passenger_ pour _nginx_
 ([URL]#https://phusionpassenger.com/library/install/nginx/#) :
 
 [source,nginx]
-.nginx/phusionwebapp.conf
+.nginx/phusion-webapp.conf
 ----
 include::{sourceDir}/nginx/phusion-webapp.conf[lines=2..-1]
 ----
@@ -1680,7 +1680,7 @@ _Phusion Passenger_ démarre l'application Node pour nous.
 Il la maintient en vie en cas de plantage.
 Son comportement se configure finement à l'aide de directives dont la liste
 intégrale se trouve sur
-[URL]#http://phusionpassenger.com/library/config/nginx/reference/#.
+[URL]#https://phusionpassenger.com/library/config/nginx/reference/#.
 
 [[monitoring]]
 == À quoi penser après la mise en ligne ?
@@ -1798,7 +1798,7 @@ En cas de faille critique, l'attaquant·e risque aussi de gagner un accès
 Solution : *redéployer nos applications* avec une version de Node plus récente.
 
 Je vous encourage à recevoir des alertes par courriel ou en
-vous abonnant au fil{nbsp}RSS pour être prevenu·e au bon moment.
+vous abonnant au fil{nbsp}RSS pour être prévenu·e au bon moment.
 
 [NOTE]
 .Courriel
@@ -1831,7 +1831,7 @@ stockées en base de données ou saisies par les usagers.
 
 _Snyk_ ([URL]#https://snyk.io#) est un service de sécurité gratuit pour les
 projets open source.
-Il scanne les vulnérabilités de nos dépendances et sous-dépendances
+Il scanne les vulnérabilités de nos dépendances et sous-dépendances.
 Il nous alerte sur la sévérité des failles décelées dans nos projets.
 
 Ces failles sont classées en trois niveaux : dangereuses, modérées et superficielles.
@@ -1868,7 +1868,7 @@ avec l'API de Snyk ou son application en ligne de commandes.
 [NOTE]
 .Base de données
 ====
-- [URL]#https://snyk.io/vuln/?type=npm#
+- [URL]#https://security.snyk.io/vuln/npm#
 ====
 
 [NOTE]
@@ -1897,7 +1897,7 @@ efficaces sans avoir à trop s'y connaître.
 
 La lecture des rapports de vulnérabilité est un bon moyen de comprendre
 comment ces exploits fonctionnent et comment penser nos applications
-pour éviter d'exposer une surface d'attaque minimale.
+pour n'exposer qu'une surface d'attaque minimale.
 
 
 == Conclusion

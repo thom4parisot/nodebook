@@ -61,7 +61,7 @@ La réponse courte est : nous n'exécutons pas Node dans un navigateur.
 Et voici la réponse longue : *Node est utilisé pour assembler du code*,
 le _transformer_ et le rendre fonctionnel dans une paire de
 balises `<script></script>`.
-Ce code peut aussi aussi bien être fourni par des bibliothèques tierces
+Ce code peut aussi bien être fourni par des bibliothèques tierces
 installées via{nbsp}``npm`` (_jQuery_, _React_ ou _d3_ par exemple) que par de
 l'outillage (optimiseurs, suite de tests, orchestration de tâches) ou encore
 par le code réutilisable de notre propre application{nbsp}web.
@@ -79,7 +79,7 @@ indexterm:[module, fs]
 indexterm:[module, http]
 indexterm:[variable globale, fetch()]
 - Ils ne gèrent pas le chargement de modules de la même manière
-(voir la section "`<<managing-dependencies,Dépendences de développement>>`").
+(voir la section "`<<modules,Importer des modules>>`").
 - L'implémentation même d'ECMAScript diffère selon les versions de Node
 employées – un navigateur moderne et Node{nbsp}{nodeCurrentVersion} comprennent
 l'objet natif `Promise`, mais pas Node{nbsp}0.12.
@@ -108,7 +108,7 @@ indexterm:[module npm, esprima]
 indexterm:[Abstract Syntax Tree (AST)]
 Cet arbre est lui-même analysable par de nouveaux outils :
 
-- les _source maps_ pour associer le code transformé au code d'origine,
+- [[source-maps]]les _source maps_ pour associer le code transformé au code d'origine,
 notamment dans les outils de développement des navigateurs ;
 indexterm:[Source map]
 - des minifieurs plus efficaces et ayant connaissance des portions de code exécutées ;
@@ -123,7 +123,7 @@ indexterm:[CommonJS (type de module)]
 [TIP]
 .[RemarquePreTitre]#Lien# Annonce d'esprima
 ====
-Aryia{nbsp}Hidayat présente esprima dans ce billet de blog :
+Ariya{nbsp}Hidayat présente esprima dans ce billet de blog :
 
 - [URL]#https://ariya.io/2011/12/introducing-esprima#
 
@@ -254,13 +254,13 @@ include::{sourceDir}/babel/es2018-es5.js[]
 Chaque fonctionnalité d'ECMAScript est transformée selon une règle personnalisable,
 intégrée à _Babel_ ou disponible sous forme d'un plug-in.
 Les _presets_ sont des modules{nbsp}``npm`` qui regroupent les règles
-de transformation selon un certaine logique.
+de transformation selon une certaine logique.
 indexterm:[Babel, preset]
 
-_preset-env_ [URL]#https://npmjs.com/babel-preset-env# convertit
+_preset-env_ [URL]#https://npmjs.com/package/@babel/preset-env# convertit
 notre code dans une version compatible avec la majorité des navigateurs
 supportés sur le marché.
-indexterm:[module npm, babel-preset-env]
+indexterm:[module npm, @babel/preset-env]
 Si vos besoins sont différents, sa configuration sait cibler des navigateurs
 en fonction soit de leur version, soit de leur part de marché.
 
@@ -445,7 +445,7 @@ Les modules ECMAScript ont émergé de ce bouillonnement.
 indexterm:[application front-end, balise <script>]
 
 Rappelons-le, la méthode incontournable pour charger du code dans un navigateur
-est l'utilisation de la base `<script>`.
+est l'utilisation de la balise `<script>`.
 Le chargement, l'évaluation et l'exécution du script bloquent le temps
 nécessaire au rendu d'un document{nbsp}HTML.
 
@@ -502,6 +502,7 @@ Ce mécanisme s'appuie sur plusieurs concepts importants :
 
 indexterm:[opérateur, export]
 indexterm:[opérateur, import]
+
 - Toute variable est privée sauf si elle est exportée avec l'opérateur `export`.
 - Les modules sont explicitement inclus avec l'opérateur `import`.
 - Les variables globales définies par l'utilisateur ne sont pas accessibles depuis un module.
@@ -591,6 +592,7 @@ Là où _Babel_ cherche uniquement à traduire un langage vers un autre,
 _Browserify_ est le couteau suisse pour effectuer des remplacements majeurs dans le code :
 
 indexterm:[ECMAScript, polyfill]
+
 - portage de la fonction `require()` et inclusion du code des modules sous-jacents ;
 - suppression de code conditionnel ;
 - remplacement d'API spécifiques à Node par des _polyfills_ pour le{nbsp}Web ;
@@ -609,7 +611,7 @@ adaptable, modulaire et puissant.
 Son apprentissage progressif peut faire de lui un allié de choix dans tous
 vos projets Node et{nbsp}Web.
 
-- [URL]#https://github.com/substack/browserify-handbook#
+- [URL]#https://github.com/browserify/browserify-handbook#
 ====
 
 Revenons maintenant à notre code auquel il manque la compréhension des
@@ -622,7 +624,7 @@ indexterm:[Babel]
 indexterm:[Babel, conversion]
 
 ----
-$ npm run browserify -- \
+$ ./node_modules/.bin/browserify \
   -t babelify \
   -e examples/import/script-import-jquery.js \
   -o examples/import/script-import-jquery-browserify.js
@@ -655,6 +657,7 @@ un code modulaire et compatible avec n'importe quel type de syntaxe :
 indexterm:[ECMAScript, polyfill]
 indexterm:[Babel]
 indexterm:[module npm, browserify]
+
 - Babel pour transformer la syntaxe ;
 - des _polyfills_ pour harmoniser les fonctionnalités ;
 - _browserify_ pour l'intégration avec les modules{nbsp}``npm``.
@@ -692,7 +695,7 @@ différents navigateurs.
 Son utilisation est devenue moins dominante du fait d'une nette amélioration de
 la qualité de ces derniers.
 
-- [URL]#http://learn.jquery.com/using-jquery-core/#
+- [URL]#https://learn.jquery.com/using-jquery-core/#
 ====
 
 === Le syndrome du plug-in jQuery
@@ -844,7 +847,7 @@ registre{nbsp}``npm`` ?
 
 === Séparation du fond et de la forme : données, rendu et interactions
 
-Les praticien·ne·s de l'intégration web nous le dirons souvent : il faut
+Les praticien·ne·s de l'intégration web nous le diront souvent : il faut
 *séparer le fond de la forme*.
 Il en est de même dans notre code – et pas que pour le développement _front-end_.
 
@@ -870,7 +873,7 @@ qu'il encourage cette pratique de la représentation des données.
 [TIP]
 .[RemarquePreTitre]#Documentation# API{nbsp}React
 ====
-Les exemples suivants se basent sur la bibliothèque _React_ ([URL]#https://reactjs.org#).
+Les exemples suivants se basent sur la bibliothèque _React_ ([URL]#https://react.dev#).
 Sa documentation offre de bons exemples pour se familiariser avec son utilisation.
 ====
 
@@ -896,7 +899,7 @@ Notre code applicatif est réduit à son plus strict minimum :
 ----
 include::{sourceDir}/modules/react-app.js[]
 ----
-<1> Méthode responsable du rendu HTML de notre composant `TimeInterval` dans l'élément `<div id="app">`.
+<1> Méthode responsable du rendu HTML de notre composant `DateInterval` dans l'élément `<div id="app">`.
 <2> Création de notre composant minuteur avec un intervalle de mise à jour de 1{nbsp}000 millisecondes.
 <3> Indication que le rendu du composant sera effectué dans l'élément `<div id="app">`.
 
@@ -911,7 +914,7 @@ dans un seul composant.
 ----
 include::{sourceDir}/modules/date-interval.jsx[]
 ----
-<1> Nous exportons un composant _React_ grâce à l'opérateur `extends` (<<../chapter-03/index.adoc#primitive-class,chapitre{nbsp}3>>).
+<1> Nous exportons un composant _React_ grâce à l'opérateur `extends` (<<../chapter-03/index.adoc#class.extends,chapitre{nbsp}3>>).
 <2> Le `constructor` est exécuté quand le composant est rendu dans le document.
 <3> La propriété `interval` nous est fournie dans `react-app.js` et nous stockons la structure de donnée retournée par le minuteur tout en déclenchant son actualisation toutes les 1{nbsp}000 millisecondes.
 <4> À chaque intervalle, nous mettons à jour la valeur `tickData` de l'état interne du composant (`this.state`).
@@ -944,7 +947,7 @@ Une extension pour les navigateurs Chrome et Firefox détaille l'arborescence
 des composants montés dans le document HTML ainsi qu'une vue de leurs propriétés
 respectives :
 
-- [URL]#https://chrome.google.com/webstore/detail/fmkadmapgofadopljbjfkapdkoienihi#
+- [URL]#https://chromewebstore.google.com/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi#
 - [URL]#https://addons.mozilla.org/firefox/addon/react-devtools/#
 
 .React Developer Tools
@@ -1120,11 +1123,11 @@ include::{sourceDir}/io/eventsource-server.js[]
 Le serveur est responsable de la gestion des connexions demandées par les
 différents clients.
 
-mdn::[Server-sent_events, title="EventSource"]
+mdn::web[Server-sent_events, title="EventSource"]
 
 En résumé, _EventSource_ est idéal pour maintenir une connexion avec le serveur
 et souscrire à des mises à jour en continu.
-Chaque connexion _EventSource_ devrait concerner qu'un seul et même type d'événement.
+Chaque connexion _EventSource_ ne devrait concerner qu'un seul et même type d'événement.
 
 [[io-websocket]]
 === Échanges en temps{nbsp}réel avec WebSocket
@@ -1201,7 +1204,7 @@ include::{sourceDir}/io/websocket-server.js[]
 Là aussi, le serveur est responsable de la gestion des connexions demandées par
 les différents clients.
 
-mdn::[WebSockets]
+mdn::web[WebSockets_API, title="WebSockets"]
 
 En résumé, _WebSocket_ est idéal pour maintenir une connexion en temps{nbsp}réel et
 pour relayer plusieurs messages à l'initiative du serveur et de tout client
@@ -1264,8 +1267,8 @@ C'est beaucoup plus rapide et tout aussi efficace.
 Trois arguments sont utiles à _watchify_ :
 
 - ``-v``{nbsp}(`--verbose`) : force la création du fichier compilé au lancement de la commande.
-- ``-o``{nbsp}(`--outfile`) : spécifie le chemin d'enregistrement du fichier compilé – il est impossible d'utiliser la <<../chapter-04/index.adoc#stdio,sortie standard>> (<<../chapter-04/index.adoc#,chapitre{nbsp}4>>).
-- ``-d``{nbsp}(`--debug`) : (lire "`<<browserify-sourcemaps,Les source{nbsp}maps>>`" dans ce même chapitre).
+- ``-o``{nbsp}(`--outfile`) : spécifie le chemin d'enregistrement du fichier compilé – il est impossible d'utiliser la <<../chapter-04/index.adoc#process.std,sortie standard>> (<<../chapter-04/index.adoc#,chapitre{nbsp}4>>).
+- ``-d``{nbsp}(`--debug`) : (lire "`<<source-maps,Les source{nbsp}maps>>`" dans ce même chapitre).
 
 [[livereload]]
 === Changements en temps{nbsp}réel dans le navigateur
@@ -1458,14 +1461,14 @@ préviennent les effets de bord.
 Dans le cas des feuilles de styles CSS, cela peut éviter de faire
 déborder la cascade – si l'on peut{nbsp}dire.
 
-Avec le langage Sass ([URL]#http://sass-lang.com#), nous pourrions songer à
+Avec le langage Sass ([URL]#https://sass-lang.com#), nous pourrions songer à
 générer des blocs de code selon des listes (idéal pour des thèmes de couleurs,
 des rubriques produits, etc.), à concevoir des composants comme des fonctions
 ou à bénéficier de fonctions de calcul de couleurs ou d'unités de mesure.
 
 Le langage Sass est originaire du monde Ruby, mais il a été depuis rendu
 accessible nativement à l'écosystème Node par le biais de _node-sass_
-([URL]#https://npmjs.com/node-sass#)– et, par extension,
+([URL]#https://npmjs.com/node-sass#) – et, par extension,
 par la bibliothèque{nbsp}C _libsass_.
 indexterm:[module npm, node-sass]
 
@@ -1502,10 +1505,10 @@ La compilation des fichiers s'effectue très simplement :
 
 [subs="+attributes"]
 ----
-$ ./node_modules/.bin/node-sass -o {sourceDir} {sourceDir}/buttons.scss
+$ ./node_modules/.bin/node-sass -o {sourceDir}/ui {sourceDir}/ui/buttons.scss
 ----
 
-Elle produit le fichier CSS `button.css`, lisible par tout navigateur :
+Elle produit le fichier CSS `buttons.css`, lisible par tout navigateur :
 
 [source,css]
 .ui/buttons.css
@@ -1544,7 +1547,6 @@ un _transform browserify_ pour compiler et/ou extraire notre code Sass ou
 CSS depuis nos modules CommonJS ou ECMAScript.
 
 C'est exactement la proposition du module _sassify_.
-indexterm
 Il intègre _node-sass_ en tant que _transform browserify_ et transforme le
 code à la volée durant la phase de compilation.
 indexterm:[module npm, browserify]
@@ -1576,10 +1578,10 @@ _transforms browserify_ comme vu dans la section
 
 [subs="+attributes"]
 ----
-$ ./node_modules/.bin/browserify \
+$ NODE_ENV=production ./node_modules/.bin/browserify \
   -t sassify \
   -t babelify \
-  -e {sourceDir}/Buttons.jsx \
+  -e {sourceDir}/ui/Buttons.jsx \
   -o {sourceDir}/Button-browserify.js
 ----
 
@@ -1588,10 +1590,10 @@ dans le document HTML lors de son exécution dans un navigateur :
 
 [subs="+attributes"]
 ----
-$ ./node_modules/.bin/browserify \
+$ NODE_ENV=production ./node_modules/.bin/browserify \
   -t [ sassify --auto-inject ] \
   -t babelify \
-  -e {sourceDir}/Buttons.jsx \
+  -e {sourceDir}/ui/Buttons.jsx \
   -o {sourceDir}/Button-browserify.js
 ----
 
@@ -1680,7 +1682,7 @@ d'images ainsi que leur export dans un répertoire différent.
 L'interface en ligne de commande de _sharp-cli_ ne permet pas de créer
 des opérations composites (redimensionner et convertir en niveaux de gris par exemple).
 Il faudra recourir à l'API Node de _sharp_ et chaîner les opérations en
-s'aidant des exemples documentés sur [URL]#http://sharp.dimens.io#.
+s'aidant des exemples documentés sur [URL]#https://sharp.pixelplumbing.com#.
 
 [TIP]
 .[RemarquePreTitre]#Alternative# gm
@@ -1696,7 +1698,7 @@ mais la quantité de ressources et la qualité du module en font une bonne
 alternative à considérer.
 ====
 
-L'utilisation d'un <<../chapter-05/index.adoc#npm-scripts,script{nbsp}``npm``>>
+L'utilisation d'un <<../chapter-05/index.adoc#scripts,script{nbsp}``npm``>>
 (<<../chapter-05/index.adoc#,chapitre{nbsp}5>>) est idéale pour décrire les
 différentes actions d'optimisation.
 Les scripts sont alors à invoquer manuellement, sur un crochet Git
@@ -1814,6 +1816,7 @@ J'ai favorisé des approches itératives et modulaires pour faciliter l'ajout ou
 indexterm:[module npm, chai]
 indexterm:[module npm, mocha]
 indexterm:[module npm, karma]
+
 * la bibliothèque _chai_ pour les assertions ;
 * la bibliothèque _mocha_ pour les tests ;
 * la bibliothèque _mocha_ pour la suite de tests exécutable par{nbsp}Node ;
@@ -1891,7 +1894,7 @@ isolée, soit dans un véritable arbre DOM, soit en rendu{nbsp}HTML.
 [TIP]
 .[RemarquePreTitre]#Documentation# Enzyme
 ====
-L'équipe d'Airbnb offre une documentation exhaustive sur [URL]#http://airbnb.io/enzyme/#.
+L'équipe d'Airbnb offre une documentation exhaustive sur [URL]#https://enzymejs.github.io/enzyme/#.
 J'ai beaucoup apprécié les exemples complets d'intégration avec
 _mocha_, _webpack_ et{nbsp}__tape__.
 ====
@@ -2129,7 +2132,7 @@ include::{sourceDir}/tests-browser/test-outside-world.js[]
 
 L'invocation de _karma_ se fait en invoquant `./node_modules/.bin/karma start`.
 Par mesure de simplicité, cette commande a été abstraite en tant que
-<<../chapter-05/index.adoc#npm-scripts,script{nbsp}``npm``>> :
+<<../chapter-05/index.adoc#scripts,script{nbsp}``npm``>> :
 
 .Exécution ponctuelle de karma
 ----
@@ -2249,7 +2252,7 @@ permettant l'exécution automatique des tests, de manière reproductible et
 dans un environnement systématiquement propre – sans trace d'exécution d'un
 précédent{nbsp}test.
 
-Cela a deux avantages indéniables :
+Cela a trois avantages indéniables :
 
 - exécuter les tests pour tout changement de code, peu importe qui en est l'auteur ;
 - s'assurer de l'exécution systématique des tests ;
@@ -2280,7 +2283,7 @@ Des services comme GitHub facilitent la connexion avec Travis{nbsp}CI et
 déclenchent automatiquement l'exécution des tests à chaque _commit_
 ou _pull{nbsp}request_.
 
-[source,yaml,subs="+attributes"]
+[source,yaml,subs="attributes+"]
 .{empty}.travis.yml
 ----
 include::.travis.yml[]
@@ -2295,7 +2298,7 @@ include::.travis.yml[]
 [TIP, id="travis-ci"]
 .[RemarquePreTitre]#Documentation# Travis{nbsp}CI
 ====
-Des services comme Travis{nbsp}CI sont puissants et amplement configurable
+Des services comme Travis{nbsp}CI sont puissants et amplement configurables
 pour de nombreux besoins – dont Node ([URL]#https://docs.travis-ci.com/user/languages/javascript-with-nodejs/#) –
 et y{nbsp}compris pour se connecter à des bases de données PostgreSQL ou MariaDB.
 

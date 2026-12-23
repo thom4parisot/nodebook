@@ -249,7 +249,7 @@ de configuration ou des fichiers _front-end_ pendant le développement.
   "...": "...",
   "scripts": {
     "build:css": "sass ...",
-    "dev": "npm-run-script -p 'watch:*' start",
+    "dev": "npm-run-all -p 'watch:*' start",
     "watch:css": "onchange '**/*.scss' -- npm run build:css",
     "start": "node server.js"
   }
@@ -306,7 +306,7 @@ une variable de tout caractère ambigu ou qui ne serait pas attendu.
 include::{sourceDir}/sanitize-filename.js[]
 ----
 <1> Affiche `aucun-problème.txt`.
-<2> Affiche `+.....sshid_rsa+` – les caractères{nbsp}``/`` sont nettoyés car il permettrait de créer des chemins compromettants pour l'application ou le système d'exploitation.
+<2> Affiche `+.....sshid_rsa+` – les caractères{nbsp}``/`` sont nettoyés car ils permettraient de créer des chemins compromettants pour l'application ou le système d'exploitation.
 
 === helmet
 indexterm:[module npm, helmet]
@@ -424,13 +424,13 @@ include::{sourceDir}/package-eslint.json[]
 
 Le niveau de sévérité de chaque règle est représenté par un identifiant :
 
-- `none` : règle désactivée ;
+- `off` : règle désactivée ;
 - `warn` : affiche un avertissement ;
 - `error` : affiche une erreur (le processus se terminera avec un code d'erreur).
 
 Certaines règles demandent ou acceptent des arguments supplémentaires.
 Elles sont toutes documentées sur le site web du projet :
-[URL]#http://eslint.org/docs/rules/#.
+[URL]#https://eslint.org/docs/rules/#.
 
 [NOTE]
 .[RemarquePreTitre]#Documentation# Règles personnalisées
@@ -549,11 +549,11 @@ _UglifyJS_ s'utilise en ligne de commande ou comme un module{nbsp}Node.
 === postcss
 indexterm:[module npm, postcss]
 
-_PostCSS_ ([URL]#https://npmjs.com/postcss#) est une optimiseur CSS modulaire.
+_PostCSS_ ([URL]#https://npmjs.com/postcss#) est un optimiseur CSS modulaire.
 Cet outil est construit autour d'un parseur CSS, d'un arbre syntaxique
 et d'un compilateur de texte.
 C'est la même recette qui a participé au succès et à la richesse fonctionnelle
-d'outils comme <<uglify-js2,UglifyJS>> et <<eslint,ESLint>>.
+d'outils comme <<uglify_es,UglifyJS>> et <<eslint,ESLint>>.
 
 Avec une ou plusieurs extension(s), vous basculez d'un optimiseur de code
 vers la possibilité de créer votre propre préprocesseur, comme{nbsp}Sass !
@@ -705,7 +705,7 @@ au <<../chapter-09/index.adoc#,chapitre{nbsp}9>>.
 indexterm:[ECMAScript, conversion]
 indexterm:[module npm, babel]
 
-_babel_ ([URL]#https://npmjs.com/babel#) est un outil qui permet de passer
+_babel_ ([URL]#https://npmjs.com/package/@babel/core#) est un outil qui permet de passer
 d'une version d'ECMAScript à une autre, fonctionnalité par fonctionnalité.
 C'est un outil indispensable pour écrire un code moderne et le faire
 fonctionner dans des navigateurs anciens.
@@ -956,7 +956,7 @@ _supports-color_ ([URL]#https://npmjs.com/supports-color#) vérifie
 si le contexte d'exécution du programme en ligne de commande
 supporte les couleurs.
 
-Cela nous évite d'envoyer des codes ANSI, qui, seraient affichés
+Cela nous évite d'envoyer des codes ANSI, qui seraient affichés
 au lieu d'être interprétés comme des couleurs.
 
 
@@ -1031,7 +1031,7 @@ include::{sourceDir}/faye.js[]
 Cet exemple de serveur minimaliste expose un point d'entrée auquel on peut accéder
 via le client _Faye_, dans un navigateur ou via un autre script{nbsp}Node.
 
-Tout message émit par un client sera relayé auprès des autres clients
+Tout message émis par un client sera relayé auprès des autres clients
 connectés.
 
 === swagger-client
@@ -1149,7 +1149,7 @@ include::{sourceDir}/template.jsx[]
 indexterm:[module npm, storybook]
 indexterm:[module npm, react]
 
-_storybook_ ([URL]#https://github.com/storybooks/storybook#) complète <<react,React>>
+_storybook_ ([URL]#https://github.com/storybookjs/storybook#) complète <<react,React>>
 et d'autres frameworks de _templating_ en créant un catalogue de composants
 auto-documentés.
 Les composants sont affichés en même temps que le code nécessaire pour les utiliser
@@ -1187,7 +1187,7 @@ indexterm:[module npm, chai]
 indexterm:[test, assertion]
 
 _chai_ ([URL]#https://npmjs.com/chai#) est une bibliothèque poussée d'assertions.
-Son mécanisme chaîne permet de quasiment écrire des phrases pour exprimer
+Son mécanisme chaîné permet de quasiment écrire des phrases pour exprimer
 l'intention des choses à vérifier.
 
 [source,javascript]

@@ -306,7 +306,7 @@ l'impossibilité de deviner qu'il ne s'agit pas du contenu attendu.
 .D'autres codes HTTP utiles à connaître
 |===
 | Code  | Raison                | Explication
-| `101` | `Switching Protocol`  | Le serveur indique basculer vers le protocole spécifié dans l'en-tête `Upgrade`.
+| `101` | `Switching Protocols` | Le serveur indique basculer vers le protocole spécifié dans l'en-tête `Upgrade`.
 | `201` | `Created`             | La ressource demandée a été créée.
 | `202` | `Accepted`            | La demande a été acceptée et la ressource sera disponible ultérieurement.
 | `204` | `No Content`          | La ressource demandée n'a pas de contenu.
@@ -366,7 +366,7 @@ Changez le dernier segment du chemin pour observer le changement.
 
 Ce mécanisme est utile pour relier un identifiant à un enregistrement précis
 en base de données, par exemple.
-Il se complète avec les <<argument,arguments d'URL>> pour véhiculer des
+Il se complète avec les <<arguments,arguments d'URL>> pour véhiculer des
 éléments optionnels – nous y reviendrons plus loin.
 indexterm:[application web, chemin d'accès (routing), argument]
 indexterm:[module, url, argument]
@@ -417,7 +417,7 @@ Ils comprennent le verbe `POST` pour <<upload,téléverser des fichiers>> ou
 indexterm:[HTTP, verbe, POST]
 indexterm:[curl]
 Tournons-nous à nouveau vers le programme `curl` pour observer les différences
-entre les réponses nos deux verbes HTTP `GET` et{nbsp}``HEAD`` :
+entre les réponses de nos deux verbes HTTP `GET` et{nbsp}``HEAD`` :
 
 [subs="+attributes,+quotes"]
 ----
@@ -492,7 +492,7 @@ indexterm:[module, fs, fs.createReadStream()]
 
 Ce que cet exemple nous apprend,
 c'est que l'*objet de réponse est aussi un flux d'écriture*.
-indexterm:[module, stream, stream.writeableStream]
+indexterm:[module, stream, stream.Writable]
 Peu importe le volume du fichier, l'envoi se régulera en fonction de la capacité
 de téléchargement du client et en consommant le minimum de mémoire possible.
 La lecture sera interrompue si le client annule le téléchargement.
@@ -607,7 +607,7 @@ téléchargement du navigateur web) et à distinguer l'ancienneté du fichier.
 | `Accept-Ranges`       | Indique la possibilité ou non de reprendre un téléchargement ou d'en choisir un segment avec l'en-tête de requête `Range`.
 |===
 indexterm:[HTTP, en-tête, Cache-Control]
-indexterm:[HTTP, en-tête, Cache-Disposition]
+indexterm:[HTTP, en-tête, Content-Disposition]
 indexterm:[HTTP, en-tête, Accept-Ranges]
 
 [TIP]
@@ -783,7 +783,7 @@ include::{sourceDir}/post/send.js[]
 
 Nous retrouvons l'en-tête `Content-Type` dans l'affichage du script `post/server.js`.
 Le contenu du message envoyé ressemble beaucoup à des arguments d'URL
-encodés avec <<encode-uri,encodeURIComponent()>>.
+encodés avec encodeURIComponent().
 indexterm:[encodeURIComponent()]
 indexterm:[application web, formulaire, encodage]
 
@@ -942,7 +942,7 @@ include::{sourceDir}/upload/index.html[]
 <2> Un fichier se téléverse avec un champ de type `file`.
 
 La structure du corps de message d'une requête `multipart/form-data` envoyée
-avec la commande `curl` ou un formulaire HTML ressemble ce qui suit :
+avec la commande `curl` ou un formulaire HTML ressemble à ce qui suit :
 
 ----
 multipart/form-data; boundary=-----1acfa07ebbd71d3c # <1>
@@ -954,7 +954,7 @@ Content-Type: text/plain                            # <4>
 
 Hello World
 
------1acfa07ebbd71d3c----                           # <5>
+-----1acfa07ebbd71d3c--                             # <5>
 ----
 <1> Contenu de l'en-tête `Content-Type` – l'attribut `boundary` précise le motif de délimitation des différents champs.
 <2> Ouverture des informations du premier champ.
@@ -1030,7 +1030,7 @@ indexterm:[sécurité, anti-virus]
 Ces opérations risquent de prendre du temps – de quelques secondes à plusieurs
 minutes dans le cas de fichiers volumineux.
 Au lieu de faire attendre l'utilisateur devant son écran, je recommande
-de faire appel à un <<job-queue,mécanisme de file d'attente>> pour traiter
+de faire appel à un mécanisme de file d'attente pour traiter
 l'effort indépendamment, en fonction des capacités de calcul disponibles.
 indexterm:[application web, traitement asynchrone (file d'attente)]
 
@@ -1115,7 +1115,7 @@ indexterm:[application web, cookie]
 
 La méthode `response.setHeader()` accepte un tableau pour créer plusieurs
 cookies en même temps :
-indexterm:[module, http, IncomingResponse]
+indexterm:[module, http, ServerResponse]
 
 ----
 $ node cookies/set-multiple.js
@@ -1219,7 +1219,7 @@ un rendu HTML adapté au client à l'origine de la requête.
 ----
 include::{sourceDir}/templating/list.njk[]
 ----
-<1> Nous indiquons à _nunjuck_ d'envelopper ce gabarit avec la structure décrite dans `layout.njk`.
+<1> Nous indiquons à _nunjucks_ d'envelopper ce gabarit avec la structure décrite dans `layout.njk`.
 <2> Début de la déclaration d'un bloc nommé `content`.
 <3> L'objet `dependencies` (qui est passé en paramètre au gabarit) est affiché après avoir été filtré avec la fonction native _nunjucks_ `length`.
 <4> La boucle{nbsp}``for`` répète le bloc de gabarit pour chaque élément de la collection – à la manière des méthodes `map()` et `forEach` des <<../chapter-03/index.adoc#array,tableaux ECMAScript>>.
@@ -1366,7 +1366,7 @@ _Express_ ([URL]#https://npmjs.com/express#).
 C'est un outil flexible et bien documenté, un choix de prédilection pour commencer.
 
 Vous pouvez vous en tenir à ce framework ou bien évoluer ou compléter son utilisation
-avec _fastify_ (plus récent et plus rapide), _restify_ (orienté <<api,API{nbsp}REST>>),
+avec _fastify_ (plus récent et plus rapide), _restify_ (orienté <<../appendix-a/index.adoc#restify,API{nbsp}REST>>),
 _koa_ (asynchrone et plus rapide) ou encore _hapi_ (plus structuré et plus complexe).
 indexterm:[module npm, fastify]
 indexterm:[module npm, restify]
@@ -1385,7 +1385,7 @@ indexterm:[application web, framework express, configuration]
 
 La configuration initiale d'_Express_ définit un serveur{nbsp}HTTP – à la manière
 de ce que nous faisions avec `http.createServer()` – et retourne
-un <<paths,routeur>> pour attacher des comportements à des chemins d'accès.
+un <<path,routeur>> pour attacher des comportements à des chemins d'accès.
 indexterm:[module, http, http.createServer()]
 
 ----
@@ -1398,13 +1398,13 @@ $ node framework/setup.js
 include::{sourceDir}/framework/setup.js[]
 ----
 <1> Création de l'application Express.
-<2> Déclaration d'une <<paths,route>> pour la page d'accueil.
-<3> La méthode `response.send()` est un raccourci qui combine et configure `response.write()`, `response.statusCode` et de `response.end()`.
+<2> Déclaration d'une <<path,route>> pour la page d'accueil.
+<3> La méthode `response.send()` est un raccourci qui combine et configure `response.write()`, `response.statusCode` et `response.end()`.
 <4> Branchement du serveur HTTP sur l'interface réseau du système d'exploitation.
 
 C'est vraiment très proche de ce que nous avons déjà appris
 à faire dans les sections "`<<server,Démarrer un serveur HTTP>>`" et
-"`<<paths,Répondre à un chemin>>`".
+"`<<path,Répondre à un chemin>>`".
 indexterm:[application web, serveur HTTP]
 indexterm:[application web, chemin d'accès (routing)]
 indexterm:[HTTP, démarrer un serveur]
@@ -1423,7 +1423,7 @@ d'où sortent les méthodes utilisées.
 - *Application* : [URL]#https://expressjs.com/fr/4x/api.html#app#
 - *Requête* : [URL]#https://expressjs.com/fr/4x/api.html#req#
 - *Réponse* : [URL]#https://expressjs.com/fr/4x/api.html#res#
-- *Routeur* : [URL]#https://expressjs.com/fr/4x/api.html#routeur#
+- *Routeur* : [URL]#https://expressjs.com/fr/4x/api.html#router#
 ====
 
 [[middleware]]
@@ -1432,13 +1432,13 @@ indexterm:[application web, framework express, middleware]
 indexterm:[application web, framework express, extension]
 indexterm:[application web, modularité]
 
-Un des premiers éléments différenciant est le *branchement d'extensions*.
+Un des premiers éléments différenciants est le *branchement d'extensions*.
 Une fois configurées, ces extensions s'appliquent à chaque requête entrante.
 Elles ajoutent des capacités de compréhension de la requête
 (<<post,parser des données de formulaire>> par exemple), de modifier la réponse
 ou de <<views,connecter des gabarits de présentation>>.
-indexterm:[application, formulaire]
-indexterm:[application, gabarit de présentation (templating)]
+indexterm:[application web, formulaire]
+indexterm:[application web, gabarit de présentation (template)]
 
 Chaque couche de transformation est appelée un middleware – une fonction
 intermédiaire entre la requête et la réponse.
@@ -1626,7 +1626,7 @@ include::{sourceDir}/framework/assets.js[]
 
 J'ai tendance à exposer les fichiers statiques depuis un répertoire virtuel dédié
 – ici, `/static`.
-Cela rend *plus clairement identifiables* et évite toute ambiguïté avec les
+Cela les rend *plus clairement identifiables* et évite toute ambiguïté avec les
 autres routes de l'application.
 Cela a aussi l'avantage de dissocier les fichiers sources (Sass, Less, etc.)
 des fichiers compilés.
@@ -1650,9 +1650,9 @@ compilés et pour le faire en continu dans un contexte de développement.
     "build:css": "node-sass ./assets --output ./assets",
     "start": "node assets.js",
     "...": "...",
-    "dev": "npm-run-all 'watch:*'",
+    "dev": "npm-run-all --parallel 'watch:*'",
     "watch:server": "nodemon assets.js",
-    "watch:css": "npm run build:css -- --watch --source-map"
+    "watch:css": "npm run build:css -- --watch --source-map true"
   }
 }
 ----
@@ -1663,7 +1663,7 @@ après avoir lancé `npm start`.
 
 La seconde partie lance le serveur de développement et la construction
 des fichiers Sass en continu avec l'option `--watch`.
-L'option `--source-map` s'utilisent dans un contexte de développement pour
+L'option `--source-map` s'utilise dans un contexte de développement pour
 associer les lignes du fichier compilé aux fichiers sources.
 Les doubles tirets{nbsp}(`--`) nous permettent de réutiliser le script
 `build:css` en lui passant deux options supplémentaires.
@@ -1679,7 +1679,7 @@ $ node framework/assets-file.js
 ----
 include::{sourceDir}/framework/assets-file.js[]
 ----
-<1> Nous définissions le fichier statique `/wikipedia.jpg` alors qu'il était initialement nommé `screenshot.jpg`.
+<1> Nous définissons le fichier statique `/wikipedia.jpg` alors qu'il était initialement nommé `screenshot.jpg`.
 <2> Ce chemin d'accès affiche bien l'image attendue.
 
 Cette technique est utilisable pour exposer un seul fichier au lieu d'un répertoire entier.
@@ -1748,7 +1748,7 @@ afin d'en extraire un ou plusieurs résultat(s).
 [CAUTION]
 .[RemarquePreTitre]#Sécurité# Systématiser les emplacements de paramètre
 ====
-indexterm:[base de donnée, paramètre d'accès]
+indexterm:[base de données, paramètre d'accès]
 L'utilisation des _emplacements de paramètre_ dans les requêtes SQL avec
 le caractère{nbsp}``?`` renforce la sécurité de notre application.
 
@@ -1830,7 +1830,7 @@ Fort heureusement pour nous, ces données se stockent avec la
 Nous allons utiliser le moteur de base de données _SQLite_
 à l'aide du module _connect-sqlite3_ ([URL]#https://npmjs.com/connect-sqlite3#)
 pour illustrer la persistance des données de session.
-indexterm:[base de donnée, SQLite]
+indexterm:[base de données, SQLite]
 indexterm:[module npm, connect-sqlite3]
 
 ----
@@ -1953,7 +1953,7 @@ $ node modularity/01/server.js
 ----
 include::{sourceDir}/modularity/01/server.js[]
 ----
-<1> Nous déplaçons la configuration et la connexion à la base de données dans son propre module.
+<1> Nous déplaçons la configuration et la connexion à la base de données dans leur propre module.
 <2> Nous déplaçons aussi le code des routes.
 <3> Au premier coup d'œil, la route est une association de chemin et d'une fonction.
 
@@ -1962,7 +1962,7 @@ Nous connectons ensuite ces fonctions aux chemins d'accès du routeur.
 
 Profitons du mécanisme de promesses pour que tout autre module
 puisse réagir à l'aboutissement de la connexion :
-indexterm:[base de donnée, connexion]
+indexterm:[base de données, connexion]
 
 [source,javascript]
 .modularity/01/src/database.js
@@ -2586,7 +2586,7 @@ Stockage sur un service en ligne::
   Les services d'hébergement gèrent la distribution des données et leur sauvegarde.
 
 J'utilise souvent SQLite pour prototyper quelque chose de rapide sur ma machine.
-Je passe ensuite à MySQL ou PostsgreSQL selon le projet – je me sens autonome sur
+Je passe ensuite à MySQL ou PostgreSQL selon le projet – je me sens autonome sur
 le premier pour l'installation tandis que je préfère un service qui gère tout de
 bout en bout avec le second.
 
@@ -2597,7 +2597,7 @@ Je le fais si un des aspects principaux du projet est de préserver des performa
 élevées, qui ne soient pas ralenties par l'activité d'une base{nbsp}SQL.
 indexterm:[base de données, Elasticsearch]
 
-Je complète en général avec Redis pour gérer les <<job-queues,files d'attente>>,
+Je complète en général avec Redis pour gérer les files d'attente,
 des données intermédiaires que je considère comme "`jetables`".
 indexterm:[base de données, Redis]
 indexterm:[application web, traitement asynchrone (file d'attente)]
@@ -2638,7 +2638,7 @@ volontairement ou via un logiciel vérolé installé sur leur ordinateur.
   indexterm:[module npm, sql-escape-string]
 
 Outre les données arbitraires, il faut toujours s'assurer des *permissions*.
-L'utilisateur a-t-il vraiment le droit d'être là ou il est ?
+L'utilisateur a-t-il vraiment le droit d'être là où il est ?
 Le volume du fichier téléversé est-il vraiment cohérent ?
 
 L'utilisation du <<../chapter-03/index.adoc#strict,mode strict>> a l'avantage
@@ -2692,7 +2692,7 @@ au mieux les attaques.
 
 Il met à disposition un guide spécialisé pour Node à l'adresse suivante :
 
-- [URL]#https://nodegoat.herokuapp.com/tutorial#
+- [URL]#https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html#
 ====
 
 
