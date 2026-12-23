@@ -29,7 +29,7 @@ ce qui en fait un langage élégant et moderne.
 --
 JavaScript est souvent raillé.
 Parce que ce n'est pas un vrai langage.
-Parce qu'il a été créé en 6 jours.
+Parce qu'il a été créé en 10 jours.
 Parce qu'il n'est pas orienté objet.
 
 JavaScript est un langage expressif qui a énormément gagné en maturité
@@ -129,8 +129,8 @@ il s'agit bien d'ECMAScript.
 
 Adobe Flash utilise un dérivé d'ECMAScript : ActionScript.
 Bien des machines virtuelles sont capables d'interpréter partiellement ou
-intégralement ECMAScript : Rhino, Konq, BESEN en Object Pascal ou encore
-Esprima, qui est elle-même écrite dans ce langage.
+intégralement ECMAScript : Rhino, Konq ou encore BESEN,
+écrite en Object Pascal.
 ====
 
 Si d'autres langages de programmation se cantonnent
@@ -253,7 +253,7 @@ dans le dépôt GitHub suivant : [URL]#https://github.com/tc39/proposals#.
 Le dernier stade avant la validation est le _stage{nbsp}3_.
 Dès qu'une fonctionnalité passe en _stage{nbsp}4_, elle est incluse
 dans la prochaine version d'ECMAScript
-– ECMAScript{nbsp}{docyear} une fois l'année {docyear} terminée.
+– publiée chaque année en juin.
 
 Les fonctionnalités approuvées sont consignées dans un document :
 [URL]#https://github.com/tc39/proposals/blob/master/finished-proposals.md#.
@@ -786,7 +786,7 @@ Début et fin de chaîne (``^``{nbsp}et{nbsp}``$``)::
   Quand l'option multiligne (`m`) est utilisée, les notions de début
   et de fin s'appliquent au niveau de la ligne.
 Limite de mot{nbsp}(`\b`)::
-  Symbolise tout caractère ne faisant pas partie d'un mot, y compris le début
+  Symbolise la position entre un mot et ce qui l'entoure, y compris le début
   ou la fin d'une chaîne.
 Ou{nbsp}(`|`)::
   Sépare deux choix (ex. `/noir|blanc/`).
@@ -806,7 +806,7 @@ include::{sourceDir}/regexp/limits.js[]
 <1> Affiche `["75015 Paris"]`.
 <2> Affiche `["75015 Paris", "75015"]` – le premier élément correspond à la chaîne identifiée tandis que le second correspond au _premier_ groupe de capture.
 <3> Affiche `["33900", "33900"]` – l'option multiligne itère de ligne en ligne jusqu'à trouver un motif.
-<4> Affiche `["33900", "33074", "33700"]` – l'option multiligne globale retourne tous les groupes de capture.
+<4> Affiche `["33900", "33074", "33700"]` – l'option multiligne globale retourne toutes les chaînes identifiées.
 
 On notera qu'il faut faire attention à ce que l'on regarde :
 le format de résultat varie selon qu'on utilise ou non des groupes de capture et
@@ -840,7 +840,7 @@ d'espacement", etc.
 include::{sourceDir}/regexp/classes.js[]
 ----
 <1> Affiche `["♥ RegExp", "RegExp"]` – et s'arrête là car l'espace suivant n'est pas un caractère de{nbsp}mot.
-<2> Affiche `"I ♥ {docyear}"` – on a extrait le début de la phrase et l'année placée en fin de chaîne.
+<2> Affiche `"I ♥ 2018"` – on a extrait le début de la phrase et l'année placée en fin de chaîne.
 indexterm:[expression régulière, classe]
 
 mdn::global[RegExp, title="Expressions régulières", text="les expressions régulières"]
@@ -866,7 +866,7 @@ indexterm:[expression régulière, replace()]
 ----
 include::{sourceDir}/regexp/replace.js[]
 ----
-<1> Affiche `"I love JavaScript"` – si le premier argument de `replace` est une chaîne, elle est convertie automatiquement en expression régulière.
+<1> Affiche `"I love JavaScript"` – si le premier argument de `replace` est une chaîne, elle est recherchée telle quelle.
 <2> Affiche `"I ♥ PHP"`.
 <3> Affiche `"JavaScript ♥ me"` – les symboles `$<numéro>` représentent les groupes de capture, qu'on place dans l'ordre de notre choix.
 
@@ -951,7 +951,7 @@ include::{sourceDir}/number/constants.js[]
 <1> Affiche{nbsp}``Infinity``.
 <2> Affiche{nbsp}``-Infinity``.
 <3> Affiche{nbsp}``1.7976931348623157e+308`` – le plus grand réel utilisable.
-<4> Affiche{nbsp}``5e-324`` – le plus petit réel utilisable.
+<4> Affiche{nbsp}``5e-324`` – le plus petit réel positif utilisable.
 <5> Affiche{nbsp}``9007199254740991`` – le plus grand entier utilisable.
 <6> Affiche{nbsp}``-9007199254740991`` – le plus petit entier utilisable.
 indexterm:[nombre, Number.POSITIVE_INFINITY]
@@ -1195,8 +1195,8 @@ Cela se passe en deux temps :
 . la _création_ de la fonction ;
 . l'_exécution_.
 
-ECMAScript fournit un ensemble de fonctions de base : `console.log()`,
-`setTimeout()`, etc.
+ECMAScript fournit un ensemble de fonctions de base : `parseInt()`,
+`parseFloat()`, etc.
 Node ajoute les siennes (comme `require()`).
 Nous avons la liberté d'en créer nous-mêmes, spécifiques à nos besoins.
 
@@ -1660,7 +1660,7 @@ include::{sourceDir}/array/destructuring.js[]
 <2> Affiche `"mardi"`.
 <3> Affiche `"mercredi"` – l'utilisation des virgules sans variable a permis de _sauter_ des positions dans la décomposition.
 
-La décomposition se combine agréablement avec l'opérateur `...` (_spread_).
+La décomposition se combine agréablement avec l'opérateur `...` (_rest_).
 Il accumule le reste des éléments dans une variable, sous forme de tableau.
 
 [source%interactive,javascript]
@@ -1746,7 +1746,7 @@ include::{sourceDir}/object/destructuring.js[]
 <2> Affiche `"Francine"` – on a décomposé puis renommé la clé `first_name` en une nouvelle variable : `prenom`.
 <3> Affiche `false` – on a décomposé la clé `is_admin` et, comme elle n'existe pas, on a spécifié la valeur par défaut `false`, au lieu de `undefined`.
 
-La décomposition se combine agréablement avec l'opérateur `...` (_spread_).
+La décomposition se combine agréablement avec l'opérateur `...` (_rest_).
 Il accumule _le reste_ des éléments dans une variable, sous forme d'objet.
 
 [source%interactive,javascript]
@@ -2291,7 +2291,7 @@ Cette résolution est soit _positive_ soit _négative_.
 ----
 include::{sourceDir}/promise/base.js[]
 ----
-<1> Affiche `Promise` – ce n'est pas le résultat que l'on voit, mais l'objet avec lequel interagir pour être prévenu de la mise à disposition du résultat.
+<1> Affiche `Promise { 'promesse tenue' }` – ce n'est pas le résultat lui-même, mais l'objet avec lequel interagir pour être prévenu de la mise à disposition du résultat.
 <2> Affiche `"un"`.
 <3> Affiche `"deux"` – c'est parce que la ligne d'avant a mis en attente la <<anonymous-function,fonction anonyme>>.
 <4> Affiche `"promesse tenue"` en dernier.
@@ -2418,7 +2418,7 @@ indexterm:[opérateur, async]
 indexterm:[opérateur, await]
 
 Les opérateurs `async` et `await` aident à mettre en pause
-l'interpréteur ECMAScript, en attendant le résultat d'une
+la fonction en cours, en attendant le résultat d'une
 fonction asynchrone (préfixée par `async`).
 Les <<promise,promesses>> sont implicitement compatibles.
 On peut donc les mettre à plat pour obtenir un résultat
@@ -2432,8 +2432,8 @@ pour comprendre l'impact de `async` et de{nbsp}`await`.
 ----
 include::{sourceDir}/promise/async-await.js[]
 ----
-<1> On crée une _fonction asynchrone auto-invoquée_ – parce qu'on ne peut pas encore utiliser de fonction asynchrone directement au niveau principal d'un script.
-<2> Chaque utilisation de `await` met l'interpréteur en pause.
+<1> On crée une _fonction asynchrone auto-invoquée_ – parce qu'on ne peut pas encore utiliser `await` directement au niveau principal d'un script.
+<2> Chaque utilisation de `await` met cette fonction en pause.
 <3> L'affichage du temps d'exécution de chaque promesse se fait lorsque les trois promesses sont résolues.
 
 On gagne en lisibilité, mais on perd en vitesse.

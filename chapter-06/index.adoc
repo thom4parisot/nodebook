@@ -792,7 +792,7 @@ Service, Déploiement, Add-ons, Gratuité, Tarif
 [URL]#https://clever-cloud.com#, "Git", {tick}, crédit{nbsp}20{nbsp}€, 5{nbsp}€/mois/app
 [URL]#https://gandi.net/hosting/simple#, "cli/git/SSH", {tick}, 10{nbsp}jours, 5{nbsp}€/mois/app
 [URL]#https://scalingo.com#, "Git/GitHub", {tick}, 30{nbsp}jours, 7{nbsp}€/mois/app
-[URL]#https://heroku.com#, "cli/Git/GitHub/Dropbox", {tick}, 1{nbsp}000{nbsp}heures/mois, 7{nbsp}$/mois/app
+[URL]#https://heroku.com#, "cli/Git/GitHub", {tick}, 1{nbsp}000{nbsp}heures/mois, 7{nbsp}$/mois/app
 |===
 
 La startup californienne Zeit ([URL]#https://zeit.co#) édite le service
@@ -1181,7 +1181,7 @@ regardent en général dans le fichier `package.json` :
 Cette notation signifie "`la version la plus récente de Node {nodeCurrentVersion}`".
 indexterm:[version sémantique]
 
-Enfin, la dernière version de Node est utilisée si cette information
+Enfin, une version{nbsp}LTS de Node est en général utilisée si cette information
 ne peut pas être déterminée avec les deux mécanismes précédemment cités.
 
 [[port]]
@@ -1203,7 +1203,7 @@ include::{sourceDir}/server-port.js[]
 Le déploiement est considéré comme réussi, mais l'application est injoignable.
 En effet, les plates-formes de services choisissent ce port pour nous
 et l'associent à l'URL de notre application
-– [URL]#monapplication.heroku.com# par exemple.
+– [URL]#monapplication.herokuapp.com# par exemple.
 
 Le port est exposé au travers d'une
 <<../chapter-04/index.adoc#process.env,variable d'environnement>>
@@ -1280,8 +1280,8 @@ include::{sourceDir}/sql-connect.js[]
 <2> Affiche `Connexion réussie :-)` en cas de succès de connexion à la base de données.
 <3> Clôture de la connexion – sinon, le script ne se terminerait pas sans avoir recours à{nbsp}kbd:[Ctrl+C].
 
-Le script d'exemple devrait avoir affiché la liste des tables contenues
-dans cette base de données ou un message d'erreur le cas échéant.
+Le script d'exemple devrait avoir affiché `Connexion réussie :-)`
+ou un message d'erreur le cas échéant.
 
 La documentation du <<../chapter-05/index.adoc#modules,module{nbsp}``npm``>>
 _mysql2_ ([URL]#https://npmjs.com/mysql2#) détaille les différentes fonctions
@@ -1594,7 +1594,7 @@ manuellement comme suit :
 
 [subs="+quotes"]
 ----
-# Cf. /etc/systemd/##nodebook##.d/app.conf
+# Cf. /etc/systemd/system/##nodebook##.service
 $ sudo systemctl start ##nodebook##.service
 ----
 

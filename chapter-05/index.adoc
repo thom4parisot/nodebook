@@ -603,7 +603,7 @@ l'interprétation des développeurs de modules `npm`.
 |         | `1.0.0`  | -                          | -
 | `^`     | `^1.0.0` | `1.x.x`                    | `>=1.0.0 <2.0.0`
 | `~`     | `~1.0.0` | `1.0.x`                    | `>=1.0.0 <1.1.0`
-| `*`     | `*`      | `x.x.x`                    | `>=0.0.1`
+| `*`     | `*`      | `x.x.x`                    | `>=0.0.0`
 |===
 indexterm:[version sémantique, syntaxe]
 
@@ -1311,9 +1311,9 @@ et la *configuration projet* qui affecte le fonctionnement de l'exécutable npm.
 |===
 Section;Obligatoire{nbsp}?;Type;Modifiable;Description
 `version`;{tick};<<semver,Semver>>;Avec <<version,`npm version`>>;""
-`description`;{tick};Texte;À la main;Explique l'intention du module à une personne qui le découvre
+`description`;{cross};Texte;À la main;Explique l'intention du module à une personne qui le découvre
 `keywords`;{cross};Tableau de texte;À la main;Facilite sa découverte sur [URL]#npmjs.com#
-`homepage`;{tick};Texte{nbsp}(URL);À la main;Indique où trouver de la documentation et des exemples d'utilisation – cela peut être l'adresse du dépôt GitLab ou GitHub
+`homepage`;{cross};Texte{nbsp}(URL);À la main;Indique où trouver de la documentation et des exemples d'utilisation – cela peut être l'adresse du dépôt GitLab ou GitHub
 `license`;{cross};Texte;À la main;Explicite les conditions de réutilisation du code dans un autre projet
 `bugs.url`;{cross};Texte{nbsp}(URL);À la main;Facilite la remontée de bogues
 `repository.type`;{cross};Texte;À la main;En général la valeur est `git`
@@ -1560,7 +1560,7 @@ indexterm:[version sémantique, version majeure]
 
 La commande `npm audit fix` corrigera toutes les dépendances pour lesquelles
 il est possible de changer la version de manière automatique et sans risque.
-Les mises à jour majeures sont toujours manuelles et demandent votre intervention.
+Les mises à jour majeures demandent votre intervention.
 indexterm:[npm, audit, fix]
 
 [[ci]]
@@ -1650,7 +1650,7 @@ npm ERR! npm config list [--json]
 npm ERR! npm config edit
 ----
 
-La sous-commande `get` affiche la valeur par défaut d'une clé de configuration :
+La sous-commande `get` affiche la valeur actuelle d'une clé de configuration :
 indexterm:[npm, config, get]
 
 ----
@@ -1719,7 +1719,7 @@ Clé           ; Valeur par défaut ;Remarque
 `loglevel`    ;`notice`           ;Change le taux d'affichage des messages – `silent`, `error`, `warn` diminueront ce taux tandis que `http`, `timing`, `info`, `verbose` ou `silly` augmenteront le niveau de détail.
 `offline`     ;`false`            ;Passez à `true` pour que l'installation des modules `npm` se fasse sans transiter par le réseau.
 `progress`    ;`true`             ;Passez à `false` pour désactiver l'affichage de la barre de progression.
-`proxy`       ;`true`             ;Adresse du proxy HTTP – remplace alors la variable d'environnement `HTTP_PROXY`.
+`proxy`       ;{empty}            ;Adresse du proxy HTTP – remplace alors la variable d'environnement `HTTP_PROXY`.
 `registry`    ;`https://registry.npmjs.org/`;Changez cette valeur par celle de votre registre privé ou auto-hébergé.
 `send-metrics`;`false`            ;Passez à `true` pour envoyer des statistiques d'utilisation à l'équipe de{nbsp}``npm``.
 `tmp`         ;`$TMPDIR`          ;Changez cette valeur pour utiliser un autre répertoire temporaire.
@@ -2243,16 +2243,15 @@ npm ERR! 404 Not Found: aria-roless@latest
 ==== Caractère de fin de ligne sous Windows
 indexterm:[erreur, npm error Expected linebreaks to be ...]
 
-Les anciennes versions de{nbsp}``npm`` avaient du mal à concilier les caractères de fin
-de ligne sous Windows (`\r\n`), différents des autres systèmes (`\n`).
+Ce message vient d'ESLint, pas de{nbsp}``npm`` : il signale les caractères de fin
+de ligne de Windows (`\r\n`), différents des autres systèmes (`\n`).
 
 ----
 npm error Expected linebreaks to be 'LF' but
   found 'CRLF' linebreak-style
 ----
 
-<<npm.update,Mettez{nbsp}``npm`` à jour>> vers une version plus récente pour
-régler le problème.
+Exécutez `npx eslint --fix .` pour régler le problème.
 
 [[error-pkg]]
 ==== Fichier package.json incomplet

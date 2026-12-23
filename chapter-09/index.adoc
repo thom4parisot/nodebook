@@ -505,7 +505,7 @@ indexterm:[opérateur, import]
 
 - Toute variable est privée sauf si elle est exportée avec l'opérateur `export`.
 - Les modules sont explicitement inclus avec l'opérateur `import`.
-- Les variables globales définies par l'utilisateur ne sont pas accessibles depuis un module.
+- Les variables globales définies par l'utilisateur restent accessibles depuis un module.
 
 Retravaillons le document HTML de la section précédente :
 
@@ -524,7 +524,7 @@ Nous voulons également savoir si la syntaxe d'import de la fonction{nbsp}``log`
 ----
 include::{sourceDir}/import/script-import.js[]
 ----
-<1> Affiche `undefined`.
+<1> Affiche `string`.
 <2> Affiche `function`.
 <3> Affiche `object`.
 
@@ -1084,8 +1084,7 @@ Chaque connexion est ouverte en faisant appel à la construction d'un objet
 
 - `open` : lorsque le client s'est connecté au serveur ;
 - `message` : lorsque le serveur émet des données à destination du client ;
-- `close` : lorsque la connexion est fermée par le serveur ;
-- `error` : lorsque la connexion est accidentellement interrompue.
+- `error` : lorsque la connexion est interrompue, accidentellement ou par le serveur.
 
 Ce modèle de connexion permet tout aussi bien d'avoir un canal de données
 unique avec chaque utilisateur ou encore d'émettre les mêmes données en temps
@@ -1634,8 +1633,7 @@ Il existe deux types de compression :
 
 - destructive : poids réduit au maximum, possibles artefacts visuels, destruction
 potentielle de couleurs dans le cas d'images complexes ;
-- sans perte : poids réduit, les couleurs supprimées ne sont pas perceptibles
-à l'œil{nbsp}nu.
+- sans perte : poids réduit, aucune couleur n'est supprimée.
 
 Il vaut mieux privilégier la _compression sans perte_ pour éviter les artefacts
 visuels et respecter la création d'origine.
@@ -1866,8 +1864,7 @@ $ karma start
 ----
 
 L'exécuteur de tests _karma_ se configure par le biais d'un fichier `karma.conf.js`.
-Nous en trouverons un à la racine du répertoire des ressources du
-<<../chapter-04/index.adoc#,chapitre{nbsp}4>>.
+Nous en trouverons un à la racine du répertoire des ressources de ce chapitre.
 
 
 === Tester ses composants React sans navigateur

@@ -523,11 +523,11 @@ C'est un paramètre obligatoire qu'il n'est pas nécessaire de nommer :
 
 ----
 $ node options/timezone.js Europe/London
-22:29
+6/16/2018, 22:29
 $ node options/timezone.js America/New_York
-17:29
+6/16/2018, 17:29
 $ node options/timezone.js Indian/Antananarivo  # <1>
-17/6/2018, 00:36
+6/17/2018, 00:36
 ----
 <1> Fuseau horaire de l'île de Madagascar.
 
@@ -551,8 +551,8 @@ Cet exemple se transformerait de la manière suivante si nous souhaitions
 
 ----
 $ node options/timezones.js Europe/London America/New_York
-Europe/London : 22:29
-America/New_York : 17:29
+Europe/London : 6/16/2018, 22:29
+America/New_York : 6/16/2018, 17:29
 ----
 
 [source,javascript]
@@ -580,8 +580,8 @@ de capture de valeur (`$({nbsp})`) et de l'opérateur de redirection{nbsp}``<`` 
 
 ----
 $ node options/timezones.js $(< options/zones.txt)
-Europe/London : 22:29
-America/New_York : 17:29
+Europe/London : 6/16/2018, 22:29
+America/New_York : 6/16/2018, 17:29
 ----
 
 C'est minimal, mais le fichier doit être lu
@@ -1131,7 +1131,7 @@ indexterm:[npm, install --global]
 ----
 $ node update/cli.js
 nodebook@0.10.0 est dispo
-Tape 'npm install --global nodebook'
+Tape 'npm install -g nodebook'
 ----
 
 [source,javascript]
@@ -1534,12 +1534,7 @@ définition d'arguments et d'options.
 
 ----
 $ node application/intro.js
-{ _: [],
-  version: false,
-  utc: false,
-  u: false,
-  help: false,
-  '$0': 'application/intro.js' }
+{ _: [], '$0': 'application/intro.js' }
 ----
 
 [source,javascript]
@@ -1775,7 +1770,7 @@ plus simple d'utilisation.
 
 ----
 $ node files/glob.js '../package-*.json'
-['…/chapter-08/package.json', '…/package-lock.json']
+['…/chapter-08/package-lock.json']
 ----
 
 Dans cet exemple, nous partons à la recherche de tous les fichiers préfixés
@@ -2179,10 +2174,10 @@ registre privé – dont ceux fournis par certains
 ====
 Microsoft met à disposition des images de Windows Server pour Docker à l'adresse suivante :
 
-- [URL]#https://hub.docker.com/r/microsoft/windowsservercore/#.
+- [URL]#https://hub.docker.com/r/microsoft/windows-servercore#.
 
 Nous pouvons tester une application Node dans un environnement Windows
-sans quitter notre système d'exploitation Linux ou macOS.
+à condition d'exécuter Docker sur un ordinateur Windows.
 ====
 
 ////

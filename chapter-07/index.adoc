@@ -93,7 +93,7 @@ Les navigateurs web sont des clients tandis que notre application Node est un se
 
 Le logiciel _curl_ ([URL]#https://curl.haxx.se#) est un client en ligne de commandes.
 Il est souvent installé par défaut sur les distributions Linux, sur macOS et
-à partir de Windows{nbsp}7 – via le terminal _PowerShell_.
+à partir de Windows{nbsp}10 – via la commande `curl.exe` dans _PowerShell_.
 
 Utilisons _curl_ pour observer le contenu d'une requête et de sa réponse.
 indexterm:[curl]
@@ -188,7 +188,7 @@ d'arbitraire certes mais compréhensible par un navigateur web.
 indexterm:[application web, port d'écoute]
 indexterm:[HTTP, port réseau]
 C'est un choix arbitraire de ma part : nous pouvons démarrer un serveur HTTP
-sur n'importe quel port tant qu'il est libre et supérieur ou égal à{nbsp}1000.
+sur n'importe quel port tant qu'il est libre et supérieur ou égal à{nbsp}1024.
 Quand on cherche à se connecter à une adresse comme [URL]#http://localhost# (HTTP)
 et [URL]#https://localhost# (HTTPS), la valeur du port vaut implicitement 80
 et{nbsp}443, respectivement.
@@ -688,7 +688,7 @@ $ node arguments/format.js
 include::{sourceDir}/arguments/format.js[]
 ----
 <1> Nous rentrons dans ce bloc en présence de l'argument d'URL `format=svg`.
-<2> L'en-tête `Content-Type` fait que le contenu est interprété (et affiché) comme du HTML – en retirant cette ligne, le document sera alors téléchargé.
+<2> L'en-tête `Content-Type` fait que le contenu est interprété (et affiché) comme du HTML – en retirant cette ligne, le document sera alors affiché comme du texte brut.
 <3> Sinon, le reste du temps, nous affichons la date telle quelle, en tant que texte.
 indexterm:[HTTP, en-tête, Content-Type]
 Les deux URL [URL]#{serverUrl}/date?format=svg# et [URL]#{serverUrl}/date# font
@@ -700,7 +700,7 @@ référence à une même ressource, mais l'affichage s'adapte au contexte.
 | Argument            | Représentation
 | `?cle=valeur`        | `{cle: "valeur"}`
 | `?cle`               | `{cle: ""}`
-| `?cle[]=1&cle[]=2`   | `{cle: [1,2]}`
+| `?cle[]=1&cle[]=2`   | `{"cle[]": ["1", "2"]}`
 |===
 
 [TIP]
@@ -959,14 +959,14 @@ Hello World
 <1> Contenu de l'en-tête `Content-Type` – l'attribut `boundary` précise le motif de délimitation des différents champs.
 <2> Ouverture des informations du premier champ.
 <3> Les attributs `name` et `filename` définissent respectivement le nom du champ de formulaire et celui du fichier en question.
-<4> L'attribut `Content-Type` concerne le fichier et aide à comprendre comment interpréter son contenu – ici, du texte brut.
-<5> Fermeture des informations du premier champ.
+<4> L'en-tête `Content-Type` concerne le fichier et aide à comprendre comment interpréter son contenu – ici, du texte brut.
+<5> Fermeture du corps du message, après le dernier champ.
 
 [TIP]
 .[RemarquePreTitre]#Pratique# Courriels et pièces{nbsp}jointes
 ====
 indexterm:[application web, envoyer un email]
-Les courriels utilisent aussi l'encodage `multipart/form-data` pour joindre
+Les courriels utilisent un encodage voisin, `multipart/mixed`, pour joindre
 des fichiers à un message.
 Si vous savez encoder ou décoder des fichiers pour le{nbsp}Web, vous savez scripter
 l'ajout de pièces{nbsp}jointes pour les courriels.
@@ -1048,7 +1048,7 @@ une durée limitée dans le temps.
 Le client transmet les cookies au serveur afin que ce dernier contextualise
 la demande – un identifiant utilisateur, des préférences ou autre.
 Un cookie créé par le domaine `example.com` est envoyé seulement lors d'une
-visite à `example.com` – sous-domaines inclus.
+visite à `example.com` – sous-domaines exclus par défaut.
 
 Ce mécanisme est aujourd'hui tristement célèbre pour son détournement
 par les industries de la publicité, du marketing et de la revente de données.
@@ -2499,11 +2499,11 @@ pour embarquer du contenu HTML dans une application native.
 Elles fonctionnent comme des navigateurs, sans les boutons de navigation.
 ====
 
-Le module{nbsp}``npm`` _jshttp_ ([URL]#https://github.com/jshttp#) affiche les en-têtes
+Le module{nbsp}``npm`` _httpstat_ ([URL]#https://npmjs.com/httpstat#) affiche les en-têtes
 de réponse comme le programme `curl` le ferait et détaille le parcours réseau,
 de la résolution du nom de domaine jusqu'au temps passé à négocier une transaction
 sécurisée.
-indexterm:[module npm, jshttp]
+indexterm:[module npm, httpstat]
 Nous comprenons ainsi mieux des temps qui sont rendus invisibles et sur lesquels nous
 pouvons faire des efforts – réduire les temps de transfert ou le temps de réponse
 de notre application par exemple.
@@ -2766,7 +2766,7 @@ seule route, c'est *une seule fonction qui retourne un résultat*.
 
 L'application s'endort quand elle ne reçoit pas de trafic dans un laps de temps donné.
 Elle est "`réveillée`" quand du trafic arrive.
-La facturation se fait à l'échelle de la seconde et au nombre de requêtes entrantes.
+La facturation se fait à l'échelle de la milliseconde et au nombre de requêtes entrantes.
 Nous en parlons un peu plus en détails dans le <<../chapter-06/index.adoc#,chapitre{nbsp}6>>.
 
 Ce mécanisme s'adapte à des résultats en réaction à un événement : _webhook_,

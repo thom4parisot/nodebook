@@ -156,7 +156,7 @@ indexterm:[nvm]
 
 `nvm` est l'acronyme de _Node Version Manager_.
 Ce logiciel permet d'*installer plusieurs versions de Node sur un même ordinateur*.
-Si vous êtes sous Windows, <<nvm-windows,`nvm-windows`>> offre exactement
+Si vous êtes sous Windows, <<nvm-windows,`nvm-windows`>> offre presque
 les mêmes fonctionnalités (voir encadré).
 
 Si vous venez d'un autre univers de programmation,
@@ -172,7 +172,7 @@ Le programme s'obtient à l'adresse suivante : [URL]#https://github.com/nvm-sh/n
 Il existe trois alternatives :
 
 - `nvm-windows` ([URL]#https://github.com/nvm-windows/nvm#) offre
-les mêmes fonctionnalités que son équivalent pour Linux et macOS.
+presque les mêmes fonctionnalités que son équivalent pour Linux et macOS.
 Il est facile à installer et ne demande pas de privilège système particulier
 pour fonctionner.
 - Deux autres solutions sont à essayer si `nvm-windows` pose problème :
@@ -263,7 +263,7 @@ Ces distributions Linux listent Node dans leurs paquets officiels.
 Un simple `apt-get install nodejs` et ça fonctionne !
 Ou presque, car bien souvent on écopera d'une vieille version de{nbsp}Node.
 
-Des paquets officiels pour Debian (≥{nbsp}jessie), Ubuntu (≥{nbsp}12.04), Mint,
+Des paquets officiels pour Debian (≥{nbsp}jessie), Ubuntu (≥{nbsp}16.04), Mint,
 RedHat Enterprise Linux (RHEL) et CentOS sont maintenus sur
 [URL]#https://github.com/nodesource/distributions#.
 
@@ -285,10 +285,11 @@ $ curl -sL https://deb.nodesource.com/setup_{v}.x | bash -
 $ apt-get install -y nodejs
 ----
 
-Pour RHEL et CentOS, il faudra se mettre en `root` et saisir la commande suivante :
+Pour RHEL et CentOS, il faudra se mettre en `root` et saisir les commandes suivantes :
 [subs="+attributes"]
 ----
 $ curl -sL https://rpm.nodesource.com/setup_{v}.x | bash -
+$ yum install -y nodejs
 ----
 
 === Distributions Linux : les{nbsp}autres
@@ -393,7 +394,7 @@ $ choco install nodejs
 [WARNING]
 .[RemarquePreTitre]#Attention# Versions de Windows
 ====
-Node n'est pas compatible avec les versions antérieures à Vista.
+Node n'est pas compatible avec les versions antérieures à Windows{nbsp}7.
 Cela inclut Windows{nbsp}XP.
 
 Mieux vaudra utiliser un <<online,service en ligne>> pour essayer Node sur
@@ -407,7 +408,7 @@ indexterm:[microcontrôleur, installation]
 indexterm:[Raspberry Pi (voir microcontrôleur)]
 indexterm:[installation, Raspberry Pi]
 
-Des binaires sont disponibles pour les microcontrôleurs fonctionnant avec des
+Des binaires sont disponibles pour les nano-ordinateurs fonctionnant avec des
 processeurs ARM{nbsp}v6/7/8, au cœur de ce que l'on appelle
 _Internet des Objets_ (_Internet of Things_, _IoT_).
 Ces petits ordinateurs consomment peu d'énergie, disposent d'une connectique
@@ -455,7 +456,7 @@ $ cd node-v{nodeV}
 $ ./configure && make && make install
 ----
 
-La compilation manuelle requiert la présence de GCC (≥ 4.9), de Python (≥ 2.6)
+La compilation manuelle requiert la présence de GCC (≥ 4.9), de Python (2.6 ou 2.7)
 et de GNU Make (≥ 3.81).
 
 Les instructions de compilation varient d'un système d'exploitation à l'autre.
@@ -503,10 +504,10 @@ Plusieurs variantes d'images Node se trouvent à notre disposition :
 
 [Menu]#standard# (`node:{v}`)::
   Base Linux Debian pour tout type d'applications Node.
-[Menu]#Debian# (`node:{v}-wheezy`)::
-  Comme [Menu]#standard# mais sur des bases Debian différentes, comme Wheezy, Stretch, etc.
+[Menu]#Debian# (`node:{v}-stretch`)::
+  Comme [Menu]#standard# mais sur des bases Debian différentes, comme Jessie, Stretch, etc.
 [Menu]#Alpine# (`node:{v}-alpine`)::
-  Distribution spécialement créée pour Docker ([URL]#https://alpinelinux.org#), qui pèse à peine quelques{nbsp}Mo.
+  Distribution Linux minimaliste ([URL]#https://alpinelinux.org#), qui pèse à peine quelques{nbsp}Mo.
 [Menu]#Allégée# (`node:{v}-slim`)::
   Base Linux Debian sans outillage parfois nécessaire à des modules Node – utile si vous souhaitez économiser de l'espace disque.
 
@@ -827,7 +828,7 @@ Que faire si la faille de sécurité affecte la version de Node installée sur :
 
 Les versions de Node qui corrigent des failles de sécurité ou des bogues connus
 n'ont quasiment aucun risque de casser une application existante.
-On les appelle les versions _patch_.
+Ce sont le plus souvent des versions _patch_.
 Elles sont indiquées par le troisième numéro de version : `v{v}.0.*0*`, `v{v}.0.*1*`, …
 
 Plusieurs ressources sont à notre disposition pour se tenir informé·e :

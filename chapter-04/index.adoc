@@ -427,9 +427,9 @@ D'autres marqueurs savent afficher d'autres types de données :
 `%j`::
   Affiche la valeur en tant que <<../chapter-03/index.adoc#json,structure{nbsp}JSON>>.
 `%O`::
-  Affiche l'objet avec une profondeur maximum de 4{nbsp}éléments.
+  Affiche l'objet avec une profondeur maximum de 2{nbsp}éléments.
 `%o`::
-  Idem que{nbsp}``%O`` mais sur une profondeur maximum de 2{nbsp}éléments.
+  Idem que{nbsp}``%O`` mais sur une profondeur maximum de 4{nbsp}éléments.
 
 [horizontal]
 .Propriétés notables
@@ -673,14 +673,14 @@ classe `URL`::
   Représentation de la structure d'une{nbsp}URL.
 classe `URLSearchParams`::
   Représentation des paramètres{nbsp}d'URL.
+`url.format()`::
+Transforme un objet `URL` en chaîne de caractères grâce à des contrôles{nbsp}fins.
 indexterm:[module, url, url.parse()]
 indexterm:[module, url, URL]
 indexterm:[module, url, URLSearchParams]
 
 [horizontal]
 .Propriétés notables de la classe `URL`
-`url.format()`::
-Transforme un objet `URL` en chaîne de caractères grâce à des contrôles{nbsp}fins.
 `url.toString()`::
 Transforme l'objet `URL` en chaîne de caractères.
 attribut `url.hash`::
@@ -791,11 +791,11 @@ En l'exécutant, nous obtenons le résultat suivant :
 
 ----
 $ node fs/ls.js
-[ '.eslintrc.yaml',
+[ 'child_process',
   'console',
-  'debug.txt',
   'deprecation-warning.js',
-  'process/env.js',
+  'dirname-filename.js',
+  'errors',
   ...
   'util' ]
 ----
@@ -813,8 +813,8 @@ $ cd ../..
 $ node chapter-04/examples/fs/ls.js
 [ '.eslintignore',
   'README.md',
-  'chapter-01'
-  'chapter-02'
+  'chapter-01',
+  'chapter-02',
   ...
   'tests' ]
 ----
@@ -1300,7 +1300,7 @@ indexterm:[flux de données]
   indexterm:[HTTP, verbe, GET]
   Il s'agit d'une version simplifiée de `http.request()`.
 `http.request()`::
-  Crée une connexion HTTP du type de son choix : `GET`, `POST`, `OPTION`, `PUT`,
+  Crée une connexion HTTP du type de son choix : `GET`, `POST`, `OPTIONS`, `PUT`,
   etc.
 
 [[http.request]]
@@ -1328,7 +1328,7 @@ include::{sourceDir}/http/request.js[]
 La fonction `url.parse()` du <<url,module{nbsp}``url``>> est une alternative à la
 construction manuelle de l'URL.
 Les opérateurs de <<../chapter-03/index.adoc#object,manipulation d'objets>>
-comme le _destructuring_ et l'expansion (_rest_) favorisent
+comme le _destructuring_ et l'expansion (_spread_) favorisent
 une écriture concise et élégante.
 indexterm:[module, url, url.parse()]
 
@@ -1353,9 +1353,6 @@ indexterm:[module, npm]
 `request.on('response')`::
   Se déclenche lorsque la ressource distante a accepté la requête et s'apprête
   à nous transmettre les données.
-`request.on('end')`::
-  Se déclenche lorsque la ressource distante a signalé ne plus avoir de données
-  à nous transmettre.
 `request.end()`::
   Termine l'initialisation et entame la connexion vers la ressource distante.
   Dans le cas d'une requête `POST`, `PUT` ou `DELETE`, le premier paramètre
@@ -1368,7 +1365,7 @@ indexterm:[module, npm]
   distant : format de fichier réponse attendu (`Accept`), agent utilisateur
   (`User-Agent`), nature des données envoyées (`Content-Type`), etc.
 `request.setTimeout()`::
-  Définit un chronomètre pour déclarer la requête en erreur si aucune réponse
+  Définit un chronomètre pour déclencher l'événement `timeout` si aucune réponse
   n'a été obtenue dans ce délai imparti.
 `request.write()`::
   Transmet un morceau de contenu vers la ressource distante.
@@ -1503,7 +1500,7 @@ caractère{nbsp}``à`` n'a pas été compris par le navigateur, qui affiche `Ã{
 indexterm:[encodage de caractères]
 
 Si le serveur distant ne précise pas l'encodage des caractères,
-le navigateur l'interprète en <<ascii,ASCII>>.
+le navigateur l'interprète en <<ascii,ASCII>> étendu.
 indexterm:[encodage de caractères, ASCII]
 Or, les éditeurs de code enregistrent les fichiers avec un autre encodage : UTF-8.
 Ce standard englobe les alphabets du monde entier, dont les accents et
@@ -1697,7 +1694,7 @@ indexterm:[erreur, ENOENT (fichier introuvable)]
   Retourne l'identifiant réseau de la machine.
   indexterm:[module, os, os.hostname()]
 `os.networkInterfaces()`::
-  Retourne un tableau contenant des informations à propos de la ou des
+  Retourne un objet contenant des informations à propos de la ou des
   carte(s) réseau de l'ordinateur.
   Entre autres, on retrouve l'adresse{nbsp}IP (IPv4, IPv6), l'adresse MAC
   et le masque réseau.
@@ -2452,7 +2449,7 @@ En pratique le résultat ressemble à ceci :
 $ node process/interrupt.js
 2018-03-16T10:58:32.855Z - Processus démarré
 kbd:[Ctrl+C]
-2018-03-16T10:58:40.000Z - Processus terminé (manuellement)
+2018-03-16T10:58:35.000Z - Processus terminé (manuellement)
 ----
 
 En plus du signal `SIGINT`, Node nous relaie les signaux suivants :
@@ -2580,7 +2577,7 @@ Il correspond à une instance de l'objet <<stream.Readable,`stream.Readable`>>.
 indexterm:[module, stream, stream.Readable]
 indexterm:[flux de données, en lecture]
 L'exemple précédent n'a affiché qu'un seul morceau car la taille maximale
-par défaut est d'environ `16{nbsp}Ko`.
+par défaut est d'environ `64{nbsp}Ko`.
 
 [source%interactive,javascript]
 .stream/read.js
@@ -2596,9 +2593,9 @@ Plus ce nombre est petit, moins Node utilise de mémoire :
 
 ----
 $ node stream/read.js
-100 octets lus
-100 octets lus
-78 octets lus
+100 octets reçus
+100 octets reçus
+44 octets reçus
 Lecture terminée
 ----
 
@@ -2781,7 +2778,7 @@ plus proches du matériel et des protocoles réseau.
   Le module `readline` se base dessus.
   indexterm:[module, tty]
 [[v8]]`v8`::
-  Lecture et écriture d'instructions de la machine virtuelle{nbsp}V8
+  Lecture des statistiques et réglage des options de la machine virtuelle{nbsp}V8
   dans le processus actuel.
   indexterm:[module, v8]
   indexterm:[V8 (machine virtuelle)]
@@ -2881,7 +2878,7 @@ include::{sourceDir}/modules/parent-export-multiple.js[]
 ----
 <1> Affiche{nbsp}``42``.
 <2> Affiche un nombre aléatoire entre{nbsp}0 et{nbsp}100.
-<3> Réexporte la fonction `enfant.number`.
+<3> Réexporte la fonction `enfant.random`.
 
 
 [TIP]
@@ -3079,7 +3076,7 @@ include::{sourceDir}/modules/ecmascript-multiple.mjs[]
 <1> On importe la valeur par défaut, ainsi qu'une valeur nommée – c'est particulièrement pratique pour sélectionner avec finesse ce que l'on veut utiliser d'un module.
 <2> La fonction `reset()` remet le compteur à{nbsp}zéro.
 
-On notera au passage qu'on utilise la
+On notera au passage qu'on utilise une syntaxe proche de la
 <<../chapter-03/index.adoc#object-destructuring,décomposition d'objet>>
 pour extraire un export nommé depuis un module ECMAScript.
 
@@ -3818,10 +3815,11 @@ et d'ajuster les valeurs offrant le meilleur rapport stabilité/performances.
   Idéal pour l'exécution de scripts Node sur des environnements à faible mémoire,
   comme les Raspberry{nbsp}Pi.
 `--max-old-space-size`::
-  Détermine la quantité de mémoire maximale qu'un processus Node pourra utiliser.
+  Détermine la quantité de mémoire maximale qu'un processus Node pourra utiliser
+  pour ses objets JavaScript.
   Idéal pour le confiner sur des environnements à faible mémoire.
 `--gc_interval`::
-  Détermine le nombre de cycles entre chaque déclenchement du ramasse-miettes.
+  Détermine le nombre d'allocations entre chaque déclenchement du ramasse-miettes.
 `--expose_gc`::
   Expose les fonctions de manipulation du ramasse-miettes.
   Idéal si vous souhaitez contrôler finement l'optimisation de la mémoire.

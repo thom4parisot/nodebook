@@ -116,7 +116,7 @@ include::{sourceDir}/eventemitter3.js[]
 ----
 <1> Affiche `[ [Function], [Function] ]`.
 <2> Affiche `on: ping,ping` puis `once: ping,ping`.
-<3> Affiche `on: ping,ping`.
+<3> Affiche `on: pong`.
 <4> N'affiche rien, l'événement étant désormais déconnecté.
 
 
@@ -225,7 +225,7 @@ lors d'un `push`, avant un `commit` ou après avoir rapatrié des changements.
   "...": "...",
   "scripts": {
     "precommit": "lint-staged",
-    "post-merge": "npm install"
+    "postmerge": "npm install"
   }
 }
 ----
@@ -463,21 +463,21 @@ Prenons par exemple le fichier CSS suivant :
 include::{sourceDir}/sample.css[]
 ----
 
-_csslint_ lancera trois alertes en lisant le fichier `sample.css`,
+_csslint_ lancera cinq alertes en lisant le fichier `sample.css`,
 même si celui-ci est syntaxiquement parfaitement valide :
 
 ----
 $ ../node_modules/.bin/csslint sample.css
 
-csslint: There are 3 problems in sample.css.
-
+csslint: There are 5 problems in sample.css.
+...
 sample.css
-1: warning at line 4, col 11
+2: warning at line 4, col 11
 Values of 0 shouldn't have units specified.
   border: 0px solid black;
 
 sample.css
-2: warning at line 4, col 3
+3: warning at line 4, col 3
 Using height with border can sometimes make
   elements larger than you expect.
   border: 0px solid black;
@@ -976,7 +976,7 @@ _fastify_ ([URL]#https://npmjs.com/fastify#) est un framework
 inspiré de _Express_.
 Il se focalise sur la simplicité de l'expérience de développement et sur
 de hautes performances.
-Il sait valider les données sortantes à l'aide de schémas.
+Il sait valider les données entrantes à l'aide de schémas.
 
 Pour aller au-delà des données, il se combine avec le module _point-of-view_
 ([URL]#https://npmjs.com/point-of-view#).
@@ -1037,8 +1037,8 @@ connectés.
 === swagger-client
 indexterm:[module npm, swagger-client]
 
-_swagger-client_ ([URL]#https://npmjs.com/swagger-client#) sert à valider
-des requêtes et des réponses HTTP en fonction de schémas qui répondent
+_swagger-client_ ([URL]#https://npmjs.com/swagger-client#) sert à envoyer
+des requêtes HTTP à une API décrite par un schéma qui répond
 à la spécification OpenAPI.
 
 Cette spécification permet entre autres de gérer automatiquement les routes
@@ -1055,7 +1055,7 @@ Pour la plupart, elles fonctionnent aussi bien sous Node que dans les navigateur
 ce qui est une excellente nouvelle pour partager des comportements d'affichage
 entre les deux environnements.
 
-Tous les modules que nous allons voir généreront cette sortie{nbsp}HTML :
+Tous les modules que nous allons voir généreront une sortie{nbsp}HTML proche de celle-ci :
 
 [source,html]
 ----
@@ -1319,7 +1319,7 @@ d'utiliser{nbsp}du{nbsp}C.
 indexterm:[module npm, johnny-five]
 
 _johnny-five_ ([URL]#https://npmjs.com/johnny-five#) est une bibliothèque
-haut{nbsp}niveau pour Arduino, Raspberry{nbsp}Pi et tout autre microcontrôleur.
+haut{nbsp}niveau pour Arduino, Raspberry{nbsp}Pi et toute autre carte électronique.
 Elle simplifie les interactions avec des moteurs, des servo-contrôleurs,
 des capteurs etc.
 
