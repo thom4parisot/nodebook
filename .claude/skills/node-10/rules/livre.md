@@ -66,6 +66,7 @@ Sur le web, c'est une note à côté du passage ; dans le livre papier, une lign
 - **Commandes** : une invite `$ ` par commande. Le chemin des exemples passe par `{sourceDir}`, avec `[subs="+attributes"]`.
 - **Attributs dans un bloc coloré** : écrire `subs="attributes+"`. Avec `+attributes`, le YAML est coloré avant le remplacement et `{nodeCurrentVersion}` reste affiché tel quel.
 - **Exergue** `##mot##` : ajouter `subs="+quotes"`, sinon les dièses s'affichent.
+- **Repères de légende** : dans un fichier inclus, le numéro suit le signe de commentaire du langage, pour que l'exemple reste valide. `// <1>` en JavaScript et SCSS, `# <1>` en YAML et nginx, `<!--1-->` en HTML. systemd n'accepte `#` qu'en début de ligne : mettre le repère sur sa propre ligne, juste au-dessus.
 - **JSON** : pas de numéro de légende dans le bloc, l'expliquer dans le paragraphe suivant. Pour une ellipse, suivre le chapitre : `...` seul sur sa ligne au chapitre 5, `"...": "..."` ailleurs.
 - **npm** : préciser `npm@6` pour toute mise à jour de npm. La dernière version ne démarre pas sous Node 10.
 
