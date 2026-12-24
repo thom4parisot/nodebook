@@ -44,7 +44,8 @@ Un lot correspond à un commit relu séparément.
 
 Le remplacement de RunKit se fait à part, dans le module `asciidoctor-extension-interactive-runner`. Le livre l'installe depuis sa branche GitHub, sans attendre npm :
 
-- **130 exemples sur 174 s'exécutent dans la page.** Les autres ont besoin de Node (fichiers, processus, serveurs) : la page propose de copier leur code ou leur commande.
+- **131 exemples sur 175 ont un bouton « Exécuter ».** Les autres ont besoin de Node (fichiers, processus, serveurs) : la page propose de copier leur code ou leur commande.
+- **Reste à corriger dans le module** : il lance le code comme un fichier, alors que les exemples `base/*.js` du chapitre 3 sont de simples valeurs (`3`, `'Node.js'`). Leur console reste vide, et `base/object.js` affiche une erreur. L'invite de commandes de Node, elle, affiche la valeur.
 - **Installer les modules des chapitres avant de construire** (`npm run install:all`). Sinon, sept exemples perdent leur bouton « Exécuter ».
 - **`package-lock.json` fixe le commit exact**, avec une adresse `git+https`. Installer avec `npm ci` : sous npm 6, `npm install` essaie d'abord une adresse `git://` coupée par GitHub, et attend environ 7 minutes.
 - **C'est provisoire** : passer au numéro de version dès que le module est publié sur npm. D'ici là, ne pas supprimer sa branche, sinon le livre ne s'installe plus.
