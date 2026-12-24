@@ -1,7 +1,7 @@
 /**
  * Thème du livre à l'écran, accessible d'après la RGAA 5. L'impression est dans print.css.
- * Couleurs et cadres : la couverture du livre, collection Blanche d'Eyrolles.
- * Police du texte et lavande du code : détour.studio.
+ * Couleurs, cadre et facettes : la couverture du livre, collection Blanche d'Eyrolles.
+ * Police du texte, lavande et blé du code : détour.studio.
  */
 
 @font-face {
@@ -46,16 +46,20 @@
   --lien-visite: #5a4891;
   --fond-ligne: #e7e8e4; /* code dans une phrase */
   --fond-cible: #e0e6e0;
+  --astuce: #33696b;
 
-  --code-mot-cle: #65539c;
-  --code-chaine: #33696b;
+  --code-mot-cle: #5a2ca0;
+  --code-fonction: #00558c;
+  --code-chaine: #9c3412;
+  --code-nombre: #6b4e00;
   --code-commentaire: #5f6566;
   --code-ponctuation: #4d5b5e;
 
-  /* le terminal reste sombre dans les deux modes */
-  --terminal: #1a262a;
-  --terminal-encre: #f5f5f2;
-  --terminal-accent: #bfcbc2;
+  /* sommaire et terminal : sombres dans les deux modes */
+  --sombre: #1a262a;
+  --sombre-encre: #f5f5f2;
+  --sombre-accent: #bfcbc2;
+  --sombre-filet: #31494f;
 }
 
 @media screen and (prefers-color-scheme: dark) {
@@ -69,14 +73,17 @@
     --lien-visite: #c5b9ea;
     --fond-ligne: #2a3a3f;
     --fond-cible: #31494f;
+    --astuce: #86c2c0;
 
-    --code-mot-cle: #c5b9ea;
-    --code-chaine: #86c2c0;
+    --code-mot-cle: #cdb5fa;
+    --code-fonction: #82cbf5;
+    --code-chaine: #f7ab8c;
+    --code-nombre: #f0cf72;
     --code-commentaire: #a3aeab;
     --code-ponctuation: #bfcbc2;
 
-    --terminal: #0f171a;
-    --terminal-encre: #d9dfdb;
+    --sombre: #0f171a;
+    --sombre-encre: #d9dfdb;
   }
 }
 
@@ -92,14 +99,17 @@
     --lien-visite: #43316f;
     --fond-ligne: #eef0ee;
     --fond-cible: #dfe6e0;
+    --astuce: #174546;
 
     --code-mot-cle: #43316f;
-    --code-chaine: #174546;
+    --code-fonction: #0f4266;
+    --code-chaine: #6f2f14;
+    --code-nombre: #523c00;
     --code-commentaire: #3d4344;
     --code-ponctuation: #1a262a;
 
-    --terminal: #000;
-    --terminal-encre: #fff;
+    --sombre: #000;
+    --sombre-encre: #fff;
   }
 }
 
@@ -114,11 +124,16 @@
     --lien-visite: #ddd4f8;
     --fond-ligne: #1f2c30;
     --fond-cible: #2a3a3f;
+    --astuce: #b5e3e1;
 
     --code-mot-cle: #ddd4f8;
-    --code-chaine: #b5e3e1;
+    --code-fonction: #b0dcf7;
+    --code-chaine: #f2c3a5;
+    --code-nombre: #f0d592;
     --code-commentaire: #d3dad3;
     --code-ponctuation: #e3e8e4;
+
+    --sombre-filet: #bfcbc2;
   }
 }
 
@@ -143,7 +158,10 @@ body {
 }
 
 #header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   padding-top: 1.25rem;
+  position: relative;
 }
 
 p,
@@ -203,15 +221,21 @@ a:hover {
 }
 
 /* 12.5 : lien d'évitement, visible à la prise de focus */
-.evitement {
-  background: var(--papier);
+a.evitement {
+  background: var(--titre);
+  color: var(--papier);
+  font-size: 1.25rem;
+  font-weight: 700;
   left: 0;
+  outline-color: currentColor;
+  outline-offset: -5px;
   padding: .75rem 1.25rem;
   position: absolute;
   top: 0;
+  z-index: 2; /* devant le titre et le sommaire */
 }
 
-.evitement:not(:focus) {
+a.evitement:not(:focus) {
   clip-path: inset(50%);
 }
 
@@ -224,24 +248,41 @@ h4 {
 }
 
 #header > h1,
-h2 {
-  color: var(--titre);
+h2,
+#toctitle {
   font-family: "League Gothic", "Arial Narrow", sans-serif;
   font-weight: 400;
   letter-spacing: .01em;
-  line-height: 1.05;
+  line-height: 1;
 }
 
-/* le cartouche de la couverture : un titre, un filet, un contenu */
+#header > h1,
+h2 {
+  color: var(--titre);
+}
+
+/* le cartouche de la couverture, posé sur ses facettes */
 #header > h1,
 #header > .details {
+  background: var(--papier);
   border: .3rem solid var(--cadre);
   margin: 0;
-  padding: 1.25rem 1.5rem;
+  max-width: 34rem;
+  padding: 1.5rem;
+  z-index: 1;
 }
 
 #header > h1 {
-  font-size: clamp(2.75rem, 1.5rem + 6vw, 4.5rem);
+  font-size: clamp(2.75rem, 1.25rem + 8.5vw, 6rem);
+}
+
+#header::after {
+  aspect-ratio: 798 / 691;
+  background: url("facettes.svg") 0 0 / contain no-repeat;
+  content: "";
+  justify-self: end;
+  margin: -2.2rem 0 -.5rem;
+  width: 11rem;
 }
 
 #header > .details {
@@ -251,8 +292,19 @@ h2 {
 }
 
 h2 {
-  font-size: 2.5rem;
-  margin: 3.5rem 0 1.25rem;
+  font-size: 3rem;
+  margin: 4.5rem 0 1.25rem;
+}
+
+/* la petite facette de la couverture */
+h2::before {
+  background: #569294;
+  content: "";
+  display: block;
+  height: .95rem;
+  margin: 0 0 .7rem .3rem;
+  transform: skewX(-30deg);
+  width: 2.2rem;
 }
 
 h3 {
@@ -274,20 +326,20 @@ h4 {
 }
 
 #toc {
-  background: var(--papier);
-  border: 2px solid var(--cadre);
-  font-size: 1rem;
+  background: var(--sombre);
+  border-right: 1px solid var(--sombre-filet);
+  color: var(--sombre-encre);
+  color-scheme: dark; /* barre de défilement */
   line-height: 1.4;
   margin-top: 1.5rem;
   max-height: 20rem;
+  order: 1; /* après les facettes */
   overflow-y: auto;
 }
 
 #toctitle {
-  border-bottom: 2px solid var(--cadre);
-  font-size: 1.125rem;
-  font-weight: 700;
-  padding: .5rem 1rem;
+  font-size: 2rem;
+  padding: 1.5rem 1.25rem .75rem;
 }
 
 /* chaîne vide : avec none, Safari ne les annonce plus comme des listes */
@@ -297,59 +349,97 @@ h4 {
   padding: 0;
 }
 
-#toc > ul {
-  padding: .5rem .25rem;
-}
-
-#toc ul ul {
-  font-size: .9375rem;
-  margin: 0 0 .5rem 1rem;
-}
-
 #toc li {
   margin: 0;
+}
+
+.sectlevel1 > li {
+  border-top: 1px solid var(--sombre-filet);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: .35rem 0;
+}
+
+.sectlevel2 > li {
+  color: var(--sombre-accent);
+  font-size: .9375rem;
+  font-weight: 400;
 }
 
 #toc a {
   color: inherit;
   display: block;
-  padding: .3rem .5rem .3rem .75rem;
+  padding: .25rem 1rem .25rem 1.25rem;
+}
+
+#toc .sectlevel2 a {
+  padding-left: 2.25rem;
 }
 
 #toc a:not(:hover) {
   text-decoration: none;
 }
 
-/* section en cours de lecture : graisse et trait, pas seulement la couleur */
+/* section en cours de lecture : découpée dans le sommaire, avec un trait */
 #toc .active > a {
-  border-left: .25rem solid var(--titre);
+  background: var(--papier);
+  border-left: .35rem solid var(--titre);
+  color: var(--encre);
   font-weight: 700;
-  padding-left: .5rem;
+  padding-left: .9rem;
+}
+
+#toc .sectlevel2 .active > a {
+  padding-left: 1.9rem;
 }
 
 #toc a:focus-visible {
+  outline-color: currentColor;
   outline-offset: -2px; /* sinon rogné par le défilement */
 }
 
 /* en em : le sommaire repasse au-dessus du texte si on agrandit les caractères */
 @media screen and (min-width: 64em) {
+  /* sur grand écran, le sommaire s'élargit pour rester contre le texte */
+  :root {
+    --largeur-sommaire: max(20rem, 50vw - 26rem);
+  }
+
   body {
-    padding-left: 20rem;
+    padding-left: var(--largeur-sommaire);
+  }
+
+  #header,
+  #content,
+  .next {
+    margin-left: 0;
+    max-width: 47.5rem;
+    padding-left: 3.5rem;
+    padding-right: 2rem;
   }
 
   #header {
+    padding-bottom: 7rem;
     padding-top: 2.5rem;
   }
 
+  #header::after {
+    bottom: 1rem;
+    margin: 0;
+    position: absolute;
+    right: 2rem;
+    width: 18rem;
+  }
+
   #toc {
-    border-width: 0 2px 0 0;
     height: 100%;
     left: 0;
     margin: 0;
     max-height: none;
+    padding-left: calc(var(--largeur-sommaire) - 20rem);
     position: fixed;
     top: 0;
-    width: 20rem;
+    width: var(--largeur-sommaire);
   }
 }
 
@@ -370,8 +460,8 @@ kbd {
 
 /* 10.11 : les lignes trop longues passent à la ligne */
 pre {
-  border: 2px solid var(--cadre);
   font-size: .9375rem;
+  font-weight: 500;
   margin: 0;
   overflow-wrap: anywhere;
   padding: 1rem;
@@ -379,13 +469,13 @@ pre {
 }
 
 pre:not(.prismjs) {
-  background: var(--terminal);
-  color: var(--terminal-encre);
+  background: var(--sombre);
+  color: var(--sombre-encre);
 }
 
 pre:not(.prismjs) :is(span, b, kbd, mark) {
   background: none;
-  color: var(--terminal-accent);
+  color: var(--sombre-accent);
 }
 
 [data-bash-subs]::before {
@@ -413,7 +503,7 @@ pre:not(.prismjs) mark {
 }
 
 .token:is(.keyword, .important) {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .token:is(.string, .attr-value, .regex) {
@@ -421,11 +511,11 @@ pre:not(.prismjs) mark {
 }
 
 .token:is(.number, .boolean, .constant) {
-  color: var(--titre);
+  color: var(--code-nombre);
 }
 
 .token:is(.function, .class-name, .attr-name) {
-  color: var(--lien);
+  color: var(--code-fonction);
 }
 
 .token:is(.comment, .doctype) {
@@ -436,11 +526,17 @@ pre:not(.prismjs) mark {
   color: var(--code-ponctuation);
 }
 
-.listingblock > .title {
-  border: 2px solid var(--cadre);
-  border-bottom: 0;
+/* onglet des blocs titrés, coupé en biais comme les facettes */
+.listingblock > .title,
+.exampleblock .title,
+td.content > .title {
+  background: var(--onglet, var(--encre-douce));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.4rem), calc(100% - 1.4rem) 100%, 0 100%);
+  color: var(--papier);
   margin: 0;
-  padding: .4rem 1rem;
+  overflow-wrap: anywhere;
+  padding: .4rem 2.4rem .4rem 1rem;
+  width: fit-content;
 }
 
 /* renvois numérotés, du code vers sa liste d'explications */
@@ -463,23 +559,20 @@ pre:not(.prismjs) mark {
   --interactive-background: var(--papier);
   --interactive-bar: var(--papier);
   --interactive-text: var(--encre);
-  --interactive-border: var(--cadre);
+  --interactive-border: var(--encre-douce);
   --interactive-accent: var(--lien);
   --interactive-accent-text: var(--papier);
   --interactive-error: var(--titre);
 }
 
-/* #content : pour passer devant les styles du module */
-#content .interactive > .title {
+/* le cadre entoure déjà le bloc. #content : pour passer devant les styles du module */
+#content .interactive > * {
+  border: 0;
   margin: 0;
 }
 
-#content .interactive > :not(.title) {
-  border-width: 2px;
-}
-
 #content .interactive > :is(.interactive-toolbar, .interactive-console) {
-  border-top-width: 0;
+  border-top: 2px solid var(--encre-douce);
 }
 
 /* une fois modifiable, le code perd la coupure des lignes longues */
@@ -497,9 +590,22 @@ table.tableblock {
   margin: 1.75rem 0;
 }
 
+.admonitionblock {
+  --onglet: var(--lien);
+}
+
+.admonitionblock.tip {
+  --onglet: var(--astuce);
+}
+
+.admonitionblock:is(.warning, .caution) {
+  --onglet: var(--titre);
+}
+
+.listingblock,
 .admonitionblock > table,
 .exampleblock > .content {
-  border: 2px solid var(--cadre);
+  border: 2px solid var(--onglet, var(--encre-douce));
   overflow-wrap: anywhere; /* adresses longues */
 }
 
@@ -519,6 +625,7 @@ table.tableblock {
   left: 1rem;
   padding: .5rem 0;
   position: absolute;
+  z-index: 1; /* devant l'onglet */
 }
 
 .icon > .title {
@@ -533,26 +640,20 @@ table.tableblock {
   padding: 0 1rem .85rem;
 }
 
-td.content > .title,
-.exampleblock .title {
-  border-bottom: 2px solid var(--cadre);
-  color: inherit;
+.exampleblock .title,
+td.content > .title {
   font-size: 1.125rem;
   margin: 0 -1rem .85rem;
-  padding: .5rem 1rem;
 }
 
 td.content > .title {
   padding-left: 2.85rem;
 }
 
-.admonitionblock:is(.warning, .caution) td.content > .title {
-  color: var(--titre);
-}
-
-/* sur le fond du code, la rouille manque de contraste */
-.admonitionblock:is(.warning, .caution) td.content > .title code {
-  color: var(--encre);
+/* le fond clair du code ne va ni sur un onglet, ni dans le sommaire */
+:is(#toc, .listingblock > .title, td.content > .title) code {
+  background: none;
+  padding: 0;
 }
 
 .exampleblock > .content {
@@ -614,7 +715,7 @@ table.tableblock :is(th, td) {
 }
 
 table.tableblock thead th {
-  border-bottom: .25rem solid var(--cadre);
+  border-bottom: .25rem solid var(--encre-douce);
 }
 
 .hdlist {
@@ -699,7 +800,7 @@ kbd {
 }
 
 .next ul {
-  border-top: .25rem solid var(--cadre);
+  border-top: .25rem solid var(--encre-douce);
   padding-top: 1.25rem;
 }
 
