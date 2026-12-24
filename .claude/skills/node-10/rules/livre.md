@@ -44,6 +44,23 @@ Les manipulations proposées avec ce service dans ce chapitre ne fonctionnent pl
 
 Trois étiquettes : « Service fermé » et « Déconseillé » avec `CAUTION`, « Nouveau nom » avec `NOTE`. Une ou deux phrases, avec une date vérifiée. Quand il existe un remplaçant officiel, le nommer : celui que désignent les auteurs du projet ou le message de npm (_node-sass_ : Dart Sass), ou une fonction arrivée dans Node (_pkg_ : à partir de Node 25.5). Vérifier s'il marche avec Node 10, et donner la version qui convient. Sans remplaçant officiel, ne pas en choisir un soi-même. Le marqueur se place hors d'une liste : au milieu, il la coupe en deux.
 
+## Les errata
+
+Toute correction qu'un lecteur de l'édition précédente doit connaître reçoit une phrase, sur sa propre ligne, à la fin du passage corrigé :
+
+```asciidoc
+Crée une connexion HTTP du type de son choix : `GET`, `POST`, `OPTIONS`…
+errata:[Le verbe HTTP s'appelle `OPTIONS`, et non `OPTION`.]
+```
+
+Sur le web, c'est une note à côté du passage ; dans le livre papier, une ligne de l'index des errata, avec son numéro de page. L'index se construit tout seul.
+
+- **La phrase** se comprend seule, sans voir le passage : elle nomme la fonction ou l'exemple, dit ce qu'il faut lire et ce qui était faux. Moins de 140 signes si possible.
+- **Un `]` dans la phrase** s'écrit `\]`.
+- **`errata:papier[…]`** ne sort que dans l'index : pour un exemple faux que le texte signale déjà.
+- **L'emplacement** : jamais dans un titre, un tableau ou un bloc de code. Prendre alors la fin du paragraphe voisin.
+- **Pas d'errata** pour une coquille, une mise en page, un lien réparé ou un encadré « Service fermé ».
+
 ## Les blocs à recopier
 
 - **Commandes** : une invite `$ ` par commande. Le chemin des exemples passe par `{sourceDir}`, avec `[subs="+attributes"]`.

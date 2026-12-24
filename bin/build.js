@@ -10,6 +10,7 @@ const bash$Extension = require('../src/asciidoctor-extension-bash-dollar.js');
 const externalLinksAttributes = require('../src/asciidoctor-external-links-attributes.js');
 const prismExtension = require('asciidoctor-prism-extension');
 const MDNExtension = require('../src/asciidoctor-extension-mdn.js');
+const errataExtension = require('../src/asciidoctor-extension-errata.js');
 const hashScroll = require('../src/asciidoctor-toc-hash-scroll.js');
 const styles = require('../src/asciidoctor-opendocument-styles.js');
 const memoryLogger = asciidoctor.MemoryLogger.create();
@@ -64,6 +65,7 @@ asciidoctor.Extensions.register(runnerExtension);
 asciidoctor.Extensions.register(bash$Extension);
 asciidoctor.Extensions.register(externalLinksAttributes);
 asciidoctor.Extensions.register(MDNExtension);
+asciidoctor.Extensions.register(errataExtension);
 asciidoctor.Extensions.register(hashScroll);
 
 const isError = (m) => ['ERROR', 'FATAL'].includes(m.getSeverity());

@@ -293,3 +293,90 @@ td > p:first-child {
   border-width: 5px;
   border-color: var(--brand-color);
 }
+
+/* Errata : note de côté s'il y a la place, sinon en bas de l'écran */
+.errata-ref {
+  background: none;
+  border: 1px solid;
+  border-radius: 1em;
+  color: var(--brand-color, #1238b8);
+  cursor: pointer;
+  font: 600 .7em/1 sans-serif;
+  margin: 0 .3em;
+  padding: .3em .55em;
+  position: relative;
+  vertical-align: super;
+}
+  /* agrandit la zone à toucher, sans écarter les lignes */
+  .errata-ref::after {
+    content: "";
+    inset: -.7em;
+    position: absolute;
+  }
+
+.errata {
+  background: #f4f6ff;
+  border: 0;
+  border-top: 3px solid var(--brand-color, #1238b8);
+  bottom: 0;
+  box-sizing: border-box;
+  color: #222;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1.5;
+  margin: 0;
+  max-height: 50vh;
+  overflow: auto;
+  padding: 1rem 3.5rem 1.5rem 1rem;
+  text-align: left;
+  top: auto;
+  width: 100%;
+}
+  .errata strong {
+    display: block;
+  }
+
+.errata-close {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: 1.75rem/1 sans-serif;
+  height: 3rem;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 3rem;
+}
+
+@media screen and (min-width: 84em) {
+  .errata-ref {
+    pointer-events: none;
+  }
+
+  .errata:not(:popover-open) {
+    background: none;
+    border-left: 3px solid var(--brand-color, #1238b8);
+    border-top: 0;
+    clear: right;
+    display: block;
+    float: right;
+    font-size: .85rem;
+    margin: 0 -14.5rem 1rem 0;
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 0 1rem;
+    position: static;
+    width: 13rem;
+  }
+    .errata:not(:popover-open) .errata-close {
+      display: none;
+    }
+}
+
+/* les notes ne s'impriment pas : leurs numéros non plus */
+@media print {
+  .errata-ref {
+    display: none;
+  }
+}
