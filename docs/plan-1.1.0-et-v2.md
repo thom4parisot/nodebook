@@ -64,7 +64,7 @@ Les dépendances des chapitres ne changent pas.
 
 *Contrôle* : une installation neuve donne la commande `nodebook`, sous Node 10 et sous Node 26.
 
-### Lot 5. Les errata et les notes · taille M · presque fini sur la branche de travail
+### Lot 5. Les errata et les notes · taille M · fini sur la branche de travail
 
 **Les réparations, faites :**
 
@@ -80,9 +80,15 @@ Les dépendances des chapitres ne changent pas.
 - **L'édition à l'accueil** : « Écrit pour Node 10. 1ʳᵉ édition, révision 2. », avec la fin de vie de Node 10. Les chapitres n'en parlent pas.
 - **12 phrases** sous des exemples faux. Leur code ne change pas : il se corrige en v2.
 
-**À faire :**
+**L'index des errata, fait** : 131 phrases, écrites une seule fois à côté du passage corrigé avec `errata:[…]` (`src/asciidoctor-extension-errata.js`).
 
-- **Publier une page d'errata.** Elle servira aussi à qui possède le livre papier.
+- **Sur le web**, 118 notes : à côté du texte sur un grand écran, en bas de l'écran sur un téléphone.
+- **Dans le livre papier**, un « Index des errata » à la fin, rangé par chapitre avec les numéros de page. Il se remplit dans LibreOffice : _Outils > Actualiser > Tous les index_. Les 13 phrases de plus signalent des exemples faux, déjà commentés dans le texte du site.
+
+**Reste, dans le module `asciidoctor-converter-opendocument`** (version papier ODT, défauts antérieurs) :
+
+- Les introductions des chapitres ne s'affichent pas dans LibreOffice : elles sortent en paragraphes imbriqués. La première phrase d'errata du chapitre 3, placée dans l'introduction, manque donc dans l'index, avec l'intitulé « Chapitre 3 ».
+- Chaque entrée de l'index général affiche « undefined » dans le texte.
 
 *Contrôle* : `node .claude/skills/node-10/scripts/renvois.js`, après la construction, n'affiche plus aucun renvoi cassé.
 
