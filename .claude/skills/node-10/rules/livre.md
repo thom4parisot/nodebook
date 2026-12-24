@@ -42,7 +42,7 @@ Les manipulations proposées avec ce service dans ce chapitre ne fonctionnent pl
 ====
 ```
 
-Trois étiquettes : « Service fermé » et « Déconseillé » avec `CAUTION`, « Nouveau nom » avec `NOTE`. Une ou deux phrases, avec une date vérifiée. Pas de recommandation d'un autre outil. Le marqueur se place hors d'une liste : au milieu, il la coupe en deux.
+Trois étiquettes : « Service fermé » et « Déconseillé » avec `CAUTION`, « Nouveau nom » avec `NOTE`. Une ou deux phrases, avec une date vérifiée. Pas de recommandation d'un autre outil, sauf si Node sait désormais le faire lui-même : une phrase le dit, avec la version (« Node sait désormais créer ce fichier exécutable, à partir de Node{nbsp}25.5. »). Le marqueur se place hors d'une liste : au milieu, il la coupe en deux.
 
 ## Les blocs à recopier
 

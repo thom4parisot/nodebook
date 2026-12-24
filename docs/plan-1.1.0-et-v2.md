@@ -75,19 +75,13 @@ Les dépendances des chapitres ne changent pas.
 
 **Les errata et les marqueurs, faits**, après lecture de chaque texte par l'auteur :
 
-- **88 corrections** de ce qui était faux, au mot près, sans toucher au propos.
-- **34 marqueurs** « Service fermé », « Nouveau nom » ou « Déconseillé », sur le modèle de celui de polyfill.io.
+- **91 corrections** de ce qui était faux, au mot près, sans toucher au propos.
+- **40 marqueurs** « Service fermé », « Nouveau nom » ou « Déconseillé », sur le modèle de celui de polyfill.io.
+- **L'édition à l'accueil** : « Écrit pour Node 10. 1ʳᵉ édition, révision 2. », avec la fin de vie de Node 10. Les chapitres n'en parlent pas.
 - **12 phrases** sous des exemples faux. Leur code ne change pas : il se corrige en v2.
-
-**À revoir avec l'auteur :**
-
-- Les marqueurs de RunKit (ch. 2 et 6), de `node-sass` (ch. 7, 9 et annexe A) et de `pkg` (ch. 8).
-- La mention « Node 10 n'est plus maintenu » dans l'encadré des versions.
-- Les accents graves visibles autour de quatre mots du chapitre 3.
 
 **À faire :**
 
-- **Ajouter un bandeau** : « Écrit pour Node 10. 1ʳᵉ édition, révision 2. »
 - **Publier une page d'errata.** Elle servira aussi à qui possède le livre papier.
 
 *Contrôle* : `node .claude/skills/node-10/scripts/renvois.js`, après la construction, n'affiche plus aucun renvoi cassé.
