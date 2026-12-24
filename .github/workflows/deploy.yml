@@ -1,70 +1,78 @@
-# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
-
-# This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-name: Build and deploy
+# Publie la v1 du livre sur https://apprendre-nodejs.fr/v1/, chez Deuxfleurs :
+# à chaque changement de la branche v1, ou à la main (onglet « Actions »).
+name: Déploiement
 
 on:
   push:
     branches: [ v1 ]
-    paths:
-    - foreword/**/*
-    - chapter-*/**/*
-    - appendix-*/**/*
-    - '*.adoc'
-    - .github/workflows/deploy.yml
-    - 'src/*'
-    - '**/*/package{-lock}.json'
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: Lister ce qui changerait, sans rien envoyer ni effacer
+        type: boolean
+
+permissions:
+  contents: read
+
+# Un seul déploiement à la fois. Les essais ont leur propre file : GitHub ne
+# garde qu'une exécution en attente, un essai annulerait un vrai déploiement.
+concurrency:
+  group: ${{ inputs.essai && 'essai' || 'deploiement' }}-${{ github.ref }}
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  # Teste les exemples, construit le livre avec Node 10 et garde le site obtenu.
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  deploiement:
+    needs: tests
+    # À la main, on peut lancer ce workflow depuis une autre branche : sans effet.
+    if: github.ref == 'refs/heads/v1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment:
       name: apprendre-nodejs.fr/v1
       url: https://apprendre-nodejs.fr/v1/
+
     steps:
-
-    # Setup
-    - uses: actions/checkout@v2
-    - uses: actions/setup-node@v2
+    - uses: actions/download-artifact@v8
       with:
-        node-version: '10'
-        cache: npm
-    - name: apt install
-      run: sudo apt install libxml2-utils --no-install-recommends --yes
-    - name: npm install
+        name: site
+        path: site
+
+    # L'envoi efface en ligne ce qui manque ici : un site incomplet s'arrête là.
+    # « set -x » montre dans le journal le contrôle qui a échoué.
+    - name: Vérifier que le site est complet
       run: |
-        npm ci
-        npm run install:all
+        set -x
+        grep -o 'révision&#160;[0-9][0-9]*' site/index.html
+        ls site/chapter-0{1..9}/index.html
+        # ce qui exécute les exemples dans la page, avec un de leurs modules npm
+        ls site/interactive-runner/{client,worker,packages/lodash}.js
+        # 125 fichiers en décembre 2026, dont 88 images
+        test "$(find site -type f | wc -l)" -ge 100
+        # aucune vidéo restée à l'état de pointeur git-lfs
+        test -z "$(grep -rl 'git-lfs.github.com/spec' site)"
+
+    # Le chemin finit par /v1/ : la racine du site et /v2/ sont hors de portée.
+    - name: Envoyer le site dans /v1/
+      run: |
+        : "${AWS_ACCESS_KEY_ID:?secret S3_ACCESS_KEY_ID absent}"
+        : "${AWS_SECRET_ACCESS_KEY:?secret S3_SECRET_ACCESS_KEY absent}"
+        aws s3 sync site/ s3://apprendre-nodejs.fr/v1/ \
+          --delete --no-progress ${{ inputs.essai && '--dryrun' || '' }}
       env:
-        SHARP_IGNORE_GLOBAL_LIBVIPS: 1
+        AWS_ENDPOINT_URL: https://garage.deuxfleurs.fr
+        AWS_REGION: garage
+        # Sans cette ligne, Garage 1 refuse l'envoi (somme de contrôle inconnue).
+        AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+        AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
 
-    # Test
-    - name: test
+    # L'accueil en ligne doit être celui qu'on vient d'envoyer.
+    - name: Vérifier la page en ligne
+      if: ${{ !inputs.essai }}
       run: |
-        ./bin/cli.js --help
-        npm test
-        make build-html
-        make build-odt
-        xmllint --noout dist/book.fodt 2>&1
-      env:
-        DEBUG: tape-spawn
-
-    # Build
-    - name: build
-      run: |
-        git-lfs pull
-        make build-docbook
-
-    # Deploy
-    - name: ssh-key
-      uses: shimataro/ssh-key-action@v2
-      with:
-        key: "${{ secrets.SSH_DEPLOY_KEY }}"
-        known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
-
-    - name: rsync
-      run: rsync -r --delete-after --quiet ./dist/ oncletom@ssh-oncletom.alwaysdata.net:/home/oncletom/www_nodejs/v1/
-
-    # Publish npm package
-    # TODO
+        curl --fail --silent --show-error --retry 3 \
+          --output en-ligne.html https://apprendre-nodejs.fr/v1/
+        cmp en-ligne.html site/index.html

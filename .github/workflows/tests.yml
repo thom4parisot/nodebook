@@ -4,8 +4,11 @@ name: Tests
 
 on:
   push:
+    # Sur v1, deploy.yml lance ces tests, puis publie le site construit ici.
+    branches-ignore: [ v1 ]
   pull_request:
     branches: [ v1 ]
+  workflow_call:
 
 permissions:
   contents: read
@@ -19,6 +22,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        # Les vidéos du chapitre 9 : utiles seulement au site publié.
+        lfs: ${{ github.ref == 'refs/heads/v1' }}
     - uses: actions/setup-node@v7
       with:
         node-version: '10'
@@ -33,9 +39,20 @@ jobs:
     - name: Tester les exemples et relire le code
       run: npm test
 
-    - name: Construire le livre
+    - name: Construire le site
+      run: make build-html
+
+    - name: Garder le site pour deploy.yml
+      if: github.ref == 'refs/heads/v1'
+      uses: actions/upload-artifact@v7
+      with:
+        name: site
+        path: dist
+        if-no-files-found: error
+        retention-days: 7
+
+    - name: Construire les versions DocBook et ODT
       run: |
-        npm run build:html
         npm run build:docbook
         npm run build:odt
 
