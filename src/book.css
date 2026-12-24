@@ -226,6 +226,7 @@ li {
 
 li > p,
 td > p:last-child,
+th > p:last-child,
 dd > p:last-child {
   margin-bottom: 0;
 }
@@ -733,9 +734,9 @@ table.tableblock thead th {
   border-bottom: .25rem solid var(--filet);
 }
 
-/* en-têtes de ligne : souvent des adresses ou des noms de code longs */
+/* en-têtes de ligne : mots entiers, coupés seulement s'ils ne tiennent pas */
 table.tableblock tbody th {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .hdlist {
@@ -776,9 +777,9 @@ dd {
     font-size: .9375rem;
   }
 
-  table.tableblock :is(td, th) {
+  table.tableblock :is(td, thead th) {
     hyphens: auto;
-    min-width: 3.5rem;
+    min-width: 3rem;
     overflow-wrap: anywhere;
   }
 
@@ -788,6 +789,14 @@ dd {
 
   .hdlist td.hdlist2 {
     padding-bottom: .75rem;
+  }
+}
+
+@media (max-width: 24em) {
+  /* quatre colonnes et plus : il faut bien couper les noms les plus longs */
+  table.tableblock:has(col:nth-child(4)) tbody th {
+    min-width: 5rem;
+    overflow-wrap: anywhere;
   }
 }
 

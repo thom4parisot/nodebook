@@ -20,6 +20,10 @@ const ADMONITIONS = {
 /** Première cellule d'une ligne, si elle n'est pas vide */
 const FIRST_CELL = /(<tr>\n)<td (class="tableblock[^>]*>(?:(?!<\/td>).)+)<\/td>/gs;
 
+/** Une adresse longue se coupe après un point plutôt qu'au milieu d'un mot */
+const breakable = html => html
+  .replace(/>[^<]+/g, text => text.replace(/\w\.(?=\w{3})/g, '$&<wbr>'));
+
 /** @param {string} html */
 const toText = html => html
   .replace(/<[^>]+>/g, '')
@@ -69,7 +73,8 @@ const FILTERS = {
     return html.slice(0, endOfHead)
       .replace(/<th ([^>]*)><\/th>/g, '<td $1></td>')
       .replace(/<th /g, '$&scope="col" ')
-      + html.slice(endOfHead).replace(FIRST_CELL, '$1<th scope="row" $2</th>');
+      + html.slice(endOfHead).replace(FIRST_CELL, (_, row, cell) =>
+        `${row}<th scope="row" ${breakable(cell)}</th>`);
   },
 
   /** 2.1 : titre du cadre ; 10.1 : pas d'attribut de présentation */

@@ -31,6 +31,14 @@ test('RGAA 5.5 et 5.6 : en-têtes de colonne et de ligne', async t => {
   t.equal(count(html, /<t[dh] /g), count(html, /<\/t[dh]>/g));
 });
 
+test('les adresses des en-têtes de ligne se coupent après un point', async t => {
+  const html = toHTML('[options="header"]\n|===\n| A | B\n| https://www.example.com[www.example.com], Node.js | b.example\n|===');
+
+  t.ok(html.includes('href="https://www.example.com"'), 'lien intact');
+  t.ok(html.includes('>www.<wbr>example.<wbr>com</a>, Node.js</'));
+  t.ok(html.includes('>b.example</'), 'autres cellules intactes');
+});
+
 test('RGAA 5.7 : un encadré dans une cellule garde son rôle', async t => {
   const html = toHTML('[cols="1,1a",options="header"]\n|===\n| A | B\n| un\n|\nNOTE: Texte\n|===');
 
