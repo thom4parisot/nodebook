@@ -8,6 +8,9 @@
  * les classes et les identifiants ne changent pas.
  */
 
+const {readFileSync} = require('fs');
+const {join} = require('path');
+
 /** Nom des encadrés dont l'émoji n'est suivi d'aucun titre */
 const ADMONITIONS = {
   caution: 'Attention',
@@ -33,6 +36,24 @@ const toText = html => html
 const presentation = html => html
   .replace('<table>', '<table role="presentation">');
 
+/**
+ * Réserve la place d'une image PNG, pour que le texte ne bouge pas quand elle arrive.
+ *
+ * @param {string} html
+ * @param {Object} node
+ */
+const reserve = (html, node) => {
+  const target = node.getAttribute('target');
+
+  if (!target.endsWith('.png')) {
+    return html;
+  }
+
+  const png = readFileSync(join(node.getDocument().getBaseDir(), target));
+
+  return html.replace('<img ', `$&style="aspect-ratio: ${png.readUInt32BE(16)} / ${png.readUInt32BE(20)}" `);
+};
+
 /** @type {Object<string, function(string, Object): string>} */
 const FILTERS = {
   /** 9.2 : zones principales de la page */
@@ -54,10 +75,10 @@ const FILTERS = {
 
   /** 1.7 : une image et sa légende forment un tout */
   image: (html, node) => node.hasTitle()
-    ? html
+    ? reserve(html, node)
       .replace(/^<div/, '<figure')
       .replace(/<div (class="title">.*)<\/div>\n<\/div>$/, '<figcaption $1</figcaption>\n</figure>')
-    : html,
+    : reserve(html, node),
 
   table: html => {
     // sans en-tête, c'est une mise en colonnes : 5.7, et 5.8 pour la légende

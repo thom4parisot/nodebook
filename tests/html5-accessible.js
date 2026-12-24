@@ -67,14 +67,19 @@ test('RGAA 13.6 : émoji des encadrés', async t => {
 });
 
 test('RGAA 1.7 : légende des images', async t => {
-  const html = toHTML('.Une _légende_\nimage::a.png["Un, deux",link="/b",width="50%"]');
+  const html = toHTML('.Une _légende_\nimage::cover.png["Un, deux",link="/b",width="50%"]');
 
   t.ok(/<figure class="imageblock">\n<div class="content">[^]*<\/figcaption>\n<\/figure>/.test(html));
   t.ok(/<figcaption class="title">.*Une <em>légende<\/em><\/figcaption>/.test(html));
   t.ok(html.includes('alt="Un, deux"'));
   t.equal(count(html, /<div/g), count(html, /<\/div>/g));
 
-  t.notOk(toHTML('image::a.png[]').includes('<figure'), 'pas de figure sans légende');
+  t.notOk(toHTML('image::cover.png[]').includes('<figure'), 'pas de figure sans légende');
+});
+
+test('la place d\'une image est réservée avant son chargement', async t => {
+  t.ok(toHTML('image::cover.png[]').includes('style="aspect-ratio: 800 / 765"'));
+  t.throws(() => toHTML('image::absente.png[]'), /absente\.png/, 'une image absente arrête la construction');
 });
 
 test('RGAA 2.1 et 10.1 : vidéos', async t => {
