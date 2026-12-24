@@ -40,14 +40,13 @@ Un lot correspond à un commit relu séparément.
 
 *Contrôle* : une requête vers un fichier hors du dossier `files` est refusée.
 
-### Lot 3. L'exécution dans le navigateur · taille XS · en attente du paquet npm
+### Lot 3. L'exécution dans le navigateur · taille XS · fait sur la branche de travail
 
-Le remplacement de RunKit se fait à part, dans le module `asciidoctor-extension-interactive-runner`. Ici, il reste à :
+Le remplacement de RunKit se fait à part, dans le module `asciidoctor-extension-interactive-runner`. Le livre l'installe depuis sa branche GitHub, sans attendre npm :
 
-- **Mettre à jour ce paquet** dans le livre, une fois la nouvelle version publiée. Les exemples et leurs options ne changent pas.
-- **Ajouter une note aux chapitres 2 et 6**, qui envoient encore vers RunKit.
-
-La nouvelle version doit se charger sous Node 10 et avec Asciidoctor.js 2.2.9, qui construisent le livre.
+- **130 exemples sur 174 s'exécutent dans la page.** Les autres ont besoin de Node (fichiers, processus, serveurs) : la page propose de copier leur code ou leur commande.
+- **Installer les modules des chapitres avant de construire** (`npm run install:all`). Sinon, sept exemples perdent leur bouton « Exécuter ».
+- **`package-lock.json` fixe le commit exact.** Après la fusion de cette branche, relancer `npm install` avec la nouvelle adresse. Une fusion en _squash_ suivie de la suppression de la branche empêcherait d'installer le livre.
 
 *Contrôle* : la construction passe sous Node 10, les blocs interactifs s'exécutent dans la page, et plus rien n'est chargé depuis runkit.com.
 
@@ -92,12 +91,20 @@ Les dépendances des chapitres ne changent pas.
 
 *Contrôle* : `node .claude/skills/node-10/scripts/renvois.js`, après la construction, n'affiche plus aucun renvoi cassé.
 
-### Lot 6. Le site et la publication · taille S
+### Lot 6. Le site et la publication · taille S · en cours
 
-- **Intégrer la feuille de style** au lieu de charger celle de thom4.net, disparue. Réparer le lien « Sommaire ».
-- **Déployer chez Deuxfleurs depuis GitHub**, à chaque changement de la branche `v1`. L'envoi se limite au dossier `/v1/` (`aws s3 sync`) : la v2 ne risque rien.
-- **Rediriger `/node.js/…` vers `/v1/…`.**
-- **Publier `nodebook@1.1.0` sur npm**, puis une release GitHub avec la liste des corrections.
+- **Intégrer la feuille de style** au lieu de charger celle de thom4.net, disparue, et réparer le lien « Retour au sommaire » : c'est la PR 521, à fusionner quand l'auteur la dira prête.
+- **Déployer chez Deuxfleurs depuis GitHub**, à chaque changement de la branche `v1` : fait, jamais essayé avec les vraies clés. L'envoi se limite au dossier `/v1/` (`aws s3 sync`) : la v2 ne risque rien.
+- **Publier `nodebook@1.1.0` sur npm**, puis une release GitHub avec la liste des corrections. Le numéro de version est changé.
+
+L'ordre compte. Le site se corrige à chaque changement, un numéro npm jamais :
+
+1. fusionner la PR 521 dans cette branche, puis ouvrir la PR vers `v1` ;
+2. dans _Settings > Branches_, remplacer le contrôle AppVeyor, qui ne répond plus, par `node-10` ;
+3. fusionner avec « Create a merge commit », ni _squash_ ni _rebase_ ;
+4. ajouter les clés S3 dans l'environnement `apprendre-nodejs.fr/v1`, sous les noms `S3_ACCESS_KEY_ID` et `S3_SECRET_ACCESS_KEY` ;
+5. lancer _Actions > Déploiement_ avec la case « essai », puis sans ;
+6. publier sur npm, poser l'étiquette `v1.1.0`, créer la release.
 
 *Contrôle* : la page en ligne porte la mention « révision 2 », et une installation neuve donne la 1.1.0.
 
@@ -141,9 +148,8 @@ assert.deepEqual(notes.toSorted(croissant), [1, 2, 10]); // <2>
 | Quoi | Quand |
 |---|---|
 | Relire chaque lot | au fil de l'eau |
-| Ajouter les deux clés S3 de Guichet dans les secrets GitHub | avant le lot 6 |
+| Ajouter les deux clés S3 de Guichet dans les secrets GitHub | après la fusion dans `v1` |
 | Révoquer l'ancienne clé de déploiement chez alwaysdata | dès que possible |
-| Publier `asciidoctor-extension-interactive-runner` sur npm | avant le lot 3 |
 | Publier `nodebook` sur npm | lot 6 |
 | Demander à Eyrolles où en est la fiche de la 2ᵉ édition | avant l'étape 1 de la v2 |
 
