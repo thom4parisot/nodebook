@@ -52,6 +52,9 @@ var DEFAULT_ATTRIBUTES = [
   'table-caption=Tableau',
   'untitled-label=Sans titre',
   'mdn-caption-prefix=[RemarquePreTitre]#Documentation#',
+  // les fichiers qui exécutent les exemples, partagés entre les chapitres
+  'runner-assetsdir=../interactive-runner',
+  'runner-command=$ cd $(nodebook dir {chapterId})\n$ node {file}',
   'docinfo=shared',
   `docinfodir=${join(__dirname, '..', 'src')}`,
 ];
@@ -61,7 +64,6 @@ const BUILD_DIR = join(__dirname, '..', 'dist');
 asciidoctor.LoggerManager.setLogger(memoryLogger);
 asciidoctor.SyntaxHighlighter.register('prism', prismExtension);
 asciidoctor.Extensions.register(microtypoExtension);
-asciidoctor.Extensions.register(runnerExtension);
 asciidoctor.Extensions.register(bash$Extension);
 asciidoctor.Extensions.register(externalLinksAttributes);
 asciidoctor.Extensions.register(MDNExtension);
@@ -72,6 +74,11 @@ const isError = (m) => ['ERROR', 'FATAL'].includes(m.getSeverity());
 
 const builder = (backend, ext, attributes=DEFAULT_ATTRIBUTES) => {
   const spinner = ora({ interval: 30 });
+
+  // le papier n'exécute pas les exemples
+  if (backend === 'html5') {
+    runnerExtension.register(asciidoctor.Extensions);
+  }
 
   return (SOURCE_FILE) => {
     const destinationFile = SOURCE_FILE.replace('.adoc', ext);
