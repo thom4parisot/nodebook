@@ -260,6 +260,7 @@ indexterm:[Babel, preset]
 _preset-env_ [URL]#https://npmjs.com/package/@babel/preset-env# convertit
 notre code dans une version compatible avec la majorité des navigateurs
 supportés sur le marché.
+errata:[Le module _preset-env_ s'installe sous le nom `@babel/preset-env`, et non `babel-preset-env`, prévu pour Babel{nbsp}6.]
 indexterm:[module npm, @babel/preset-env]
 Si vos besoins sont différents, sa configuration sait cibler des navigateurs
 en fonction soit de leur version, soit de leur part de marché.
@@ -344,6 +345,7 @@ _polyfill.io_.
 Son nom de domaine a changé de propriétaire en 2024 et a servi à diffuser du
 code malveillant sur les sites qui l'utilisaient.
 Si une de vos pages charge un script depuis `polyfill.io`, retirez-le.
+errata:papier[Ne plus charger de script depuis `polyfill.io` : ce service a diffusé du code malveillant en 2024.]
 
 Un script hébergé par un service externe s'exécute avec les mêmes droits que
 le nôtre : il peut lire et modifier toute la{nbsp}page.
@@ -506,6 +508,7 @@ indexterm:[opérateur, import]
 - Toute variable est privée sauf si elle est exportée avec l'opérateur `export`.
 - Les modules sont explicitement inclus avec l'opérateur `import`.
 - Les variables globales définies par l'utilisateur restent accessibles depuis un module.
+errata:[Un module ECMAScript a accès aux variables globales de la page. Dans `script-import.js`, `typeof pro` affiche `string`, et non `undefined`.]
 
 Retravaillons le document HTML de la section précédente :
 
@@ -620,6 +623,7 @@ Nous allons maintenant chercher à transformer le fichier `script-import-jquery.
 non seulement pour rendre la syntaxe `import` intelligible
 (c'est le <<transpilation,rôle de Babel>>), mais aussi pour faire le
 lien avec les modules{nbsp}``npm`` :
+errata:[Le script `npm run browserify` n'existe pas. Lancer `./node_modules/.bin/browserify` depuis `$(nodebook dir chapter-09 --root)`.]
 indexterm:[Babel]
 indexterm:[Babel, conversion]
 
@@ -901,6 +905,7 @@ Notre code applicatif est réduit à son plus strict minimum :
 include::{sourceDir}/modules/react-app.js[]
 ----
 <1> Méthode responsable du rendu HTML de notre composant `DateInterval` dans l'élément `<div id="app">`.
+errata:[Dans l'exemple `react-app.js`, le composant s'appelle `DateInterval`, et non `TimeInterval`.]
 <2> Création de notre composant minuteur avec un intervalle de mise à jour de 1{nbsp}000 millisecondes.
 <3> Indication que le rendu du composant sera effectué dans l'élément `<div id="app">`.
 
@@ -1085,6 +1090,7 @@ Chaque connexion est ouverte en faisant appel à la construction d'un objet
 - `open` : lorsque le client s'est connecté au serveur ;
 - `message` : lorsque le serveur émet des données à destination du client ;
 - `error` : lorsque la connexion est interrompue, accidentellement ou par le serveur.
+errata:[`EventSource` n'a pas d'événement `close`. Une fermeture par le serveur déclenche `error`.]
 
 Ce modèle de connexion permet tout aussi bien d'avoir un canal de données
 unique avec chaque utilisateur ou encore d'émettre les mêmes données en temps
@@ -1510,6 +1516,7 @@ include::{sourceDir}/ui/buttons.scss[]
 <5> Composition d'un sélecteur de classe à partir du sélecteur courant (`.btn.btn--icon`).
 
 La compilation des fichiers s'effectue très simplement :
+errata:[Avec _node-sass_, compiler `examples/ui/buttons.scss`, et non `examples/buttons.scss`. Le résultat est `examples/ui/buttons.css`.]
 
 [subs="+attributes"]
 ----
@@ -1583,6 +1590,7 @@ include::{sourceDir}/ui/Buttons.jsx[]
 Sans surprise, le module _sassify_ se charge comme la majorité des
 _transforms browserify_ comme vu dans la section
 "`<<browserify,Importer des modules{nbsp}``npm`` pour le Web>>`" dans ce même chapitre :
+errata:[Avec _sassify_, compiler `examples/ui/Buttons.jsx`, et non `examples/Buttons.jsx`. Ajouter `NODE_ENV=production` devant la commande.]
 
 [subs="+attributes"]
 ----
@@ -1642,6 +1650,7 @@ Il existe deux types de compression :
 - destructive : poids réduit au maximum, possibles artefacts visuels, destruction
 potentielle de couleurs dans le cas d'images complexes ;
 - sans perte : poids réduit, aucune couleur n'est supprimée.
+errata:[La compression d'image sans perte ne supprime aucune couleur, même imperceptible.]
 
 Il vaut mieux privilégier la _compression sans perte_ pour éviter les artefacts
 visuels et respecter la création d'origine.
@@ -1661,6 +1670,7 @@ Ce module en ligne de commande est basé sur _sharp_ ([URL]#https://npmjs.com/sh
 une bibliothèque Node de modification d'images écrite en ECMAScript et _{cpp}_.
 _sharp_ nous aidera entre autres à redimensionner, découper, retourner, recentrer,
 assembler et appliquer des effets graphiques de manière prédictible.
+errata:[Avec _sharp-cli_, lire `--fit inside`, et non `--min`. Créer aussi le dossier de sortie et terminer la valeur de `--output` par `/{base}`.]
 
 ----
 $ mkdir -p images/thumbs images/square
@@ -1889,6 +1899,7 @@ $ karma start
 
 L'exécuteur de tests _karma_ se configure par le biais d'un fichier `karma.conf.js`.
 Nous en trouverons un à la racine du répertoire des ressources de ce chapitre.
+errata:[Le fichier `karma.conf.js` se trouve dans les ressources du chapitre{nbsp}9, et non du chapitre{nbsp}4.]
 
 
 === Tester ses composants React sans navigateur

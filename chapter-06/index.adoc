@@ -823,6 +823,7 @@ Une application se déploie avec un <<deploy.cli,outil en ligne de commande>> ou
 avec <<deploy.git,`git push`>>.
 Et nous pouvons l'automatiser avec une <<deploy.recipe,recette de déploiement>>
 et de l'<<deploy.ci,intégration continue>>.
+errata:[Une application se déploie sur Heroku avec Git, GitHub ou la ligne de commande, et non avec Dropbox.]
 indexterm:[déploiement, outil en ligne de commande]
 indexterm:[déploiement, Git]
 
@@ -1239,6 +1240,7 @@ indexterm:[version sémantique]
 
 Enfin, une version{nbsp}LTS de Node est en général utilisée si cette information
 ne peut pas être déterminée avec les deux mécanismes précédemment cités.
+errata:[Si le projet n'indique pas de version de Node, l'hébergeur choisit en général une version{nbsp}LTS, et non la toute dernière.]
 
 [[port]]
 === L'application tourne mais elle est injoignable
@@ -1260,6 +1262,7 @@ Le déploiement est considéré comme réussi, mais l'application est injoignabl
 En effet, les plates-formes de services choisissent ce port pour nous
 et l'associent à l'URL de notre application
 – [URL]#monapplication.herokuapp.com# par exemple.
+errata:[L'adresse d'une application Heroku se termine par `herokuapp.com`, et non par `heroku.com`.]
 
 Le port est exposé au travers d'une
 <<../chapter-04/index.adoc#process.env,variable d'environnement>>
@@ -1338,6 +1341,7 @@ include::{sourceDir}/sql-connect.js[]
 
 Le script d'exemple devrait avoir affiché `Connexion réussie :-)`
 ou un message d'erreur le cas échéant.
+errata:[L'exemple `sql-connect.js` affiche `Connexion réussie :-)`, et non la liste des tables.]
 
 La documentation du <<../chapter-05/index.adoc#modules,module{nbsp}``npm``>>
 _mysql2_ ([URL]#https://npmjs.com/mysql2#) détaille les différentes fonctions
@@ -1655,12 +1659,14 @@ include::{sourceDir}/systemd/nodebook.d/app.conf[]
 ----
 <1> L'application démarrera dès que l'interface réseau sera opérationnelle.
 <2> L'application sera relancée en cas de plantage.
+errata:[Dans l'exemple systemd, `DefaultStartLimitBurst` et `StartLimitIntervalSec` sont ignorés. Les relances ne sont pas limitées à 5 en 120{nbsp}secondes.]
 <3> Le processus sera démarré au nom de l'utilisateur système `nobody`.
 <4> C'est comme si nous nous placions dans `/usr/local/node-app` avant de lancer l'application – c'est la valeur qu'on retrouve avec `process.cwd()`.
 <5> Commande à exécuter pour démarrer l'application.
 
 Le service associé au fichier de configuration précédent peut être démarré
 manuellement comme suit :
+errata:[Le fichier du service systemd s'appelle `/etc/systemd/system/nodebook.service`, et non `/etc/systemd/nodebook.d/app.conf`.]
 
 [subs="+quotes"]
 ----
@@ -1674,6 +1680,7 @@ arrêtent et relancent un service.
 Pour que le service soit lancé automatiquement au prochain démarrage
 du système d'exploitation, ajoutez au fichier une section `[Install]` avec
 `WantedBy=multi-user.target`, puis exécutez `systemctl enable nodebook.service`.
+errata:papier[Le service systemd ne se lance pas seul au démarrage de l'ordinateur : ajouter une section `[Install\]` avec `WantedBy=multi-user.target`, puis exécuter `systemctl enable nodebook.service`.]
 
 [TIP]
 .[RemarquePreTitre]#Alternative# Et{nbsp}pour Windows ?
@@ -1976,6 +1983,7 @@ efficaces sans avoir à trop s'y connaître.
 La lecture des rapports de vulnérabilité est un bon moyen de comprendre
 comment ces exploits fonctionnent et comment penser nos applications
 pour n'exposer qu'une surface d'attaque minimale.
+errata:[Une application bien pensée n'expose qu'une surface d'attaque minimale. Le texte disait l'inverse.]
 
 
 == Conclusion

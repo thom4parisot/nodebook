@@ -126,6 +126,7 @@ include::{sourceDir}/eventemitter3.js[]
 <1> Affiche `[ [Function], [Function] ]`.
 <2> Affiche `on: ping,ping` puis `once: ping,ping`.
 <3> Affiche `on: pong`.
+errata:[Dans l'exemple `eventemitter3.js`, le deuxième appel à `emit()` affiche `on: pong`, et non `on: ping,ping`.]
 <4> N'affiche rien, l'événement étant désormais déconnecté.
 
 
@@ -143,6 +144,7 @@ Nous pouvons ainsi lancer un processus et retracer un cheminement complexe de
 données.
 
 Par défaut, les messages ne s'affichent pas :
+errata:[L'exemple _debug_ se lance avec `node debug.js`, et non `node examples/debug.js`.]
 
 ----
 $ node debug.js
@@ -226,6 +228,7 @@ _husky_ ([URL]#https://npmjs.com/husky#) intègre Git aux
 <<../chapter-05/index.adoc#scripts,scripts{nbsp}``npm``>>.
 Autrement dit, vous pouvez déclencher des scripts lors d'événements Git,
 lors d'un `push`, avant un `commit` ou après avoir rapatrié des changements.
+errata:[Dans les scripts de `package.json`, _husky_ attend la clé `postmerge`, et non `post-merge`.]
 
 [source,json]
 .package.json
@@ -241,6 +244,7 @@ lors d'un `push`, avant un `commit` ou après avoir rapatrié des changements.
 
 Cette écriture vaut jusqu'à la version{nbsp}4.0 de _husky_ ; les suivantes, à partir de
 janvier{nbsp}2020, l'ignorent sans rien afficher.
+errata:papier[Les scripts `precommit` et `postmerge` fonctionnent jusqu'à la version{nbsp}4.0 de _husky_. Les versions suivantes les ignorent.]
 
 La liste complète des _hooks_ Git se trouve dans la documentation
 officielle : [URL]#https://git-scm.com/docs/githooks#.
@@ -253,6 +257,7 @@ _onchange_ ([URL]#https://npmjs.com/onchange#) observe une liste de fichiers
 en continu et déclenche une commande dès que l'un d'entre eux est modifié.
 C'est particulièrement utile pour reconstruire automatiquement des fichiers
 de configuration ou des fichiers _front-end_ pendant le développement.
+errata:[Dans l'exemple _onchange_, le script `dev` appelle `npm-run-all`, et non `npm-run-script`.]
 
 [source,json]
 .package.json
@@ -437,6 +442,7 @@ include::{sourceDir}/package-eslint.json[]
 Le niveau de sévérité de chaque règle est représenté par un identifiant :
 
 - `off` : règle désactivée ;
+errata:[Une règle _eslint_ se désactive avec `off`, et non `none`.]
 - `warn` : affiche un avertissement ;
 - `error` : affiche une erreur (le processus se terminera avec un code d'erreur).
 
@@ -477,6 +483,7 @@ include::{sourceDir}/sample.css[]
 
 _csslint_ lancera cinq alertes en lisant le fichier `sample.css`,
 même si celui-ci est syntaxiquement parfaitement valide :
+errata:[_csslint_ lance cinq alertes sur le fichier `sample.css`, et non trois.]
 
 ----
 $ ../node_modules/.bin/csslint sample.css
@@ -917,6 +924,7 @@ include::{sourceDir}/redis.js[]
 
 Pour que cet exemple fonctionne, remplacez `promisify(client.hset)`
 par `promisify(client.hset).bind(client)`.
+errata:papier[Dans l'exemple `redis.js`, écrire `promisify(client.hset).bind(client)`. Sans `.bind(client)`, le script échoue.]
 
 [CAUTION]
 .[RemarquePreTitre]#Déconseillé# hiredis
@@ -1014,6 +1022,7 @@ inspiré de _Express_.
 Il se focalise sur la simplicité de l'expérience de développement et sur
 de hautes performances.
 Il sait valider les données entrantes à l'aide de schémas.
+errata:[Les schémas de _fastify_ servent à valider les données entrantes, et non les données sortantes.]
 
 [NOTE]
 .[RemarquePreTitre]#Nouveau nom# point-of-view
@@ -1084,6 +1093,7 @@ indexterm:[module npm, swagger-client]
 _swagger-client_ ([URL]#https://npmjs.com/swagger-client#) sert à envoyer
 des requêtes HTTP à une API décrite par un schéma qui répond
 à la spécification OpenAPI.
+errata:[_swagger-client_ sert à appeler une API, et non à valider des requêtes et des réponses HTTP.]
 
 Cette spécification permet entre autres de gérer automatiquement les routes
 de notre application pour nous concentrer sur le code qui génère les données de sortie.
@@ -1100,6 +1110,7 @@ ce qui est une excellente nouvelle pour partager des comportements d'affichage
 entre les deux environnements.
 
 Tous les modules que nous allons voir généreront une sortie{nbsp}HTML proche de celle-ci :
+errata:[Les modules de _templating_ produisent un HTML proche de celui du livre, mais pas toujours identique.]
 
 [source,html]
 ----
@@ -1374,6 +1385,7 @@ _johnny-five_ ([URL]#https://npmjs.com/johnny-five#) est une bibliothèque
 haut{nbsp}niveau pour Arduino, Raspberry{nbsp}Pi et toute autre carte électronique.
 Elle simplifie les interactions avec des moteurs, des servo-contrôleurs,
 des capteurs etc.
+errata:[Le Raspberry{nbsp}Pi est un nano-ordinateur, et non un microcontrôleur.]
 
 === node-red
 indexterm:[module npm, node-red]

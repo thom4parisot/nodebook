@@ -94,6 +94,7 @@ Les navigateurs web sont des clients tandis que notre application Node est un se
 Le logiciel _curl_ ([URL]#https://curl.haxx.se#) est un client en ligne de commandes.
 Il est souvent installé par défaut sur les distributions Linux, sur macOS et
 à partir de Windows{nbsp}10 – via la commande `curl.exe` dans _PowerShell_.
+errata:[_curl_ est fourni à partir de Windows{nbsp}10, et non de Windows{nbsp}7. Dans _PowerShell_, il se lance avec `curl.exe`.]
 
 Utilisons _curl_ pour observer le contenu d'une requête et de sa réponse.
 indexterm:[curl]
@@ -192,6 +193,7 @@ sur n'importe quel port tant qu'il est libre et supérieur ou égal à{nbsp}1024
 Quand on cherche à se connecter à une adresse comme [URL]#http://localhost# (HTTP)
 et [URL]#https://localhost# (HTTPS), la valeur du port vaut implicitement 80
 et{nbsp}443, respectivement.
+errata:[Sans droits d'administration, un serveur HTTP démarre sur un port supérieur ou égal à{nbsp}1024, et non à{nbsp}1000.]
 
 Le module{nbsp}``npm`` _get-port_ ([URL]#https://npmjs.com/get-port#) retourne
 un numéro de port parmi ceux disponibles sur le système d'exploitation.
@@ -301,6 +303,7 @@ Les statuts HTTP sont importants dans la création d'applications web.
 Leur code permet de vérifier que le client et le serveur se sont bien compris. +
 Si une page d'erreur est affichée avec un statut{nbsp}``200``, le client sera dans
 l'impossibilité de deviner qu'il ne s'agit pas du contenu attendu.
+errata:[La raison du code HTTP `101` est `Switching Protocols`, et non `Switching Protocol`.]
 
 [options="header", cols="1,1,4"]
 .D'autres codes HTTP utiles à connaître
@@ -565,6 +568,7 @@ include::{sourceDir}/static/send.js[]
 <1> En utilisant la syntaxe{nbsp}``*``, le routeur accepte une arborescence de chemins – `doc.pdf` tout comme `un/long/chemin.pdf`.
 <2> L'arborescence se récupère avec un paramètre du même{nbsp}nom –{nbsp}``*``.
 <3> Le module _send_ prend en charge la suite de la transmission – l'option `root` refuse les chemins qui sortent de ce répertoire.
+errata:[Dans `static/send.js`, indiquer le répertoire `files` dans l'option `root` de _send_. Sans elle, un visiteur peut lire les autres fichiers du serveur.]
 
 L'option `root` corrige la faille décrite dans l'encadré précédent :
 [URL]#{serverUrl}/files/..%2F..%2Fhello.js# répond désormais avec une erreur{nbsp}403.
@@ -689,10 +693,12 @@ include::{sourceDir}/arguments/format.js[]
 ----
 <1> Nous rentrons dans ce bloc en présence de l'argument d'URL `format=svg`.
 <2> L'en-tête `Content-Type` fait que le contenu est interprété (et affiché) comme du HTML – en retirant cette ligne, le document sera alors affiché comme du texte brut.
+errata:[Sans l'en-tête `Content-Type`, le SVG de `arguments/format.js` s'affiche comme du texte brut. Il n'est pas téléchargé.]
 <3> Sinon, le reste du temps, nous affichons la date telle quelle, en tant que texte.
 indexterm:[HTTP, en-tête, Content-Type]
 Les deux URL [URL]#{serverUrl}/date?format=svg# et [URL]#{serverUrl}/date# font
 référence à une même ressource, mais l'affichage s'adapte au contexte.
+errata:[Avec `url.parse()`, `?cle[\]=1&cle[\]=2` donne `{"cle[\]": ["1", "2"\]}`, et non `{cle: [1,2\]}`.]
 
 [options="header"]
 .Exemples d'arguments et leurs représentations en structure ECMAScript
@@ -943,6 +949,7 @@ include::{sourceDir}/upload/index.html[]
 
 La structure du corps de message d'une requête `multipart/form-data` envoyée
 avec la commande `curl` ou un formulaire HTML ressemble à ce qui suit :
+errata:[En `multipart/form-data`, un délimiteur s'écrit avec deux tirets, puis la valeur de `boundary`. Deux tirets de plus à la fin ferment tout le message, et non un champ.]
 
 ----
 multipart/form-data; boundary=-----1acfa07ebbd71d3c # <1>
@@ -970,6 +977,7 @@ Les courriels utilisent un encodage voisin, `multipart/mixed`, pour joindre
 des fichiers à un message.
 Si vous savez encoder ou décoder des fichiers pour le{nbsp}Web, vous savez scripter
 l'ajout de pièces{nbsp}jointes pour les courriels.
+errata:[Les courriels joignent des fichiers avec l'encodage `multipart/mixed`, et non `multipart/form-data`.]
 ====
 
 Il nous faudrait écrire davantage que 20{nbsp}lignes de code si nous devions
@@ -1049,6 +1057,7 @@ Le client transmet les cookies au serveur afin que ce dernier contextualise
 la demande – un identifiant utilisateur, des préférences ou autre.
 Un cookie créé par le domaine `example.com` est envoyé seulement lors d'une
 visite à `example.com` – sous-domaines exclus par défaut.
+errata:[Par défaut, un cookie créé par `example.com` n'est envoyé qu'à ce domaine, et non à ses sous-domaines.]
 
 Ce mécanisme est aujourd'hui tristement célèbre pour son détournement
 par les industries de la publicité, du marketing et de la revente de données.
@@ -1109,6 +1118,7 @@ $ node cookies/parse.js
 include::{sourceDir}/cookies/parse.js[]
 ----
 <1> Nous passons l'intégralité de l'en-tête de requête `Cookie` à la fonction `cookie.parse` – elle lève une erreur, qui arrête le serveur, si le client n'a encore aucun cookie.
+errata:papier[Les serveurs de `cookies/parse.js` et de `cookies/set-multiple.js` s'arrêtent avec une erreur si le client n'a encore aucun cookie.]
 <2> Affiche `{"compteur":"1"}`.
 indexterm:[HTTP, en-tête, Cookie]
 indexterm:[application web, cookie]
@@ -1128,6 +1138,7 @@ include::{sourceDir}/cookies/set-multiple.js[]
 ----
 <1> Nous créons plusieurs cookies en passant un tableau de valeurs à la méthode `response.setHeader()`.
 <2> Crée un cookie dont la durée est limitée à 9{nbsp}millions de secondes (~104{nbsp}jours) – à condition d'écrire `Max-Age=9000000`, avec un signe égal.
+errata:papier[Dans `cookies/set-multiple.js`, lire `Max-Age=9000000`, et non `Max-Age: 9000000`. Avec les deux-points, la durée du cookie est ignorée.]
 <3> Crée un cookie visible pour le chemin d'accès `/path` (et les sous-chemins) – la deuxième directive empêche les scripts clients d'en lire ou modifier la valeur.
 <4> L'utilisation de `cookie.serialize()` est une autre manière de créer des cookies en construisant un objet ECMAScript au lieu d'une chaîne de caractères.
 <5> La ligne précédente équivaut à l'écriture de cette ligne.
@@ -1489,6 +1500,7 @@ $ node framework/middleware-multi.js
 include::{sourceDir}/framework/middleware-multi.js[]
 ----
 <1> Nous branchons les middlewares de <<security,sécurité>> à notre application – en premier, car un middleware ne s'applique qu'à ce qui est déclaré après{nbsp}lui.
+errata:[Dans `framework/middleware-multi.js`, brancher _helmet_ avant `express.static()`. Branché après, il ne protège pas les fichiers statiques.]
 <2> Nous branchons le middleware utilisé dans la section <<static,répondre avec des fichiers statiques>> sur l'URL `{serverUrl}/files`.
 <3> La racine de l'application affiche une image contenue dans un autre répertoire.
 
@@ -1654,6 +1666,7 @@ Ces connaissances s'appliquent dans notre cas de figure, sans distinction. +
 L'extrait suivant de fichier `package.json` illustre l'organisation
 des scripts pour démarrer le site en temps normal, pour générer les fichiers
 compilés et pour le faire en continu dans un contexte de développement.
+errata:[Dans `package.json`, le script `dev` s'écrit avec `npm-run-all --parallel`. Sans cette option, `watch:css` ne démarre jamais.]
 
 [source,json]
 .package.json
@@ -1682,6 +1695,7 @@ L'option `--source-map` s'utilise dans un contexte de développement pour
 associer les lignes du fichier compilé aux fichiers sources.
 Les doubles tirets{nbsp}(`--`) nous permettent de réutiliser le script
 `build:css` en lui passant deux options supplémentaires.
+errata:[Avec _node-sass_, lire `--source-map true`, et non `--source-map`. Sans valeur, la commande plante.]
 
 Le middleware statique s'utilise aussi avec des fichiers.
 
@@ -1810,6 +1824,7 @@ $ node framework/session.js
 include::{sourceDir}/framework/session.js[]
 ----
 <1> Configuration du middleware avec un secret qui signe le <<cookies,cookie>> pour détecter sa falsification – en production, utilisez une longue valeur aléatoire, lue depuis une variable d'environnement.
+errata:[Le secret d'_express-session_ signe le cookie pour détecter sa falsification, et non pour rendre son nom moins prévisible.]
 <2> Création d'une donnée de session nommée `pokemon`, de valeur aléatoire.
 <3> Affiche un message similaire à `Mon Pokémon en session : Pikachu`.
 
@@ -2522,6 +2537,7 @@ indexterm:[module npm, httpstat]
 Nous comprenons ainsi mieux des temps qui sont rendus invisibles et sur lesquels nous
 pouvons faire des efforts – réduire les temps de transfert ou le temps de réponse
 de notre application par exemple.
+errata:[Le module{nbsp}``npm`` qui détaille le parcours réseau d'une requête s'appelle _httpstat_, et non _jshttp_.]
 
 .En-têtes de réponse et durée des différentes étapes de l'exécution d'une requête{nbsp}HTTP
 image::images/httpstat.png[]
@@ -2684,10 +2700,12 @@ include::{sourceDir}/path-traversal.js[]
 ----
 <1> Affiche `/etc/passwd` – notre chemin de base a été complètement remplacé.
 <2> Affiche `+/etc/passwd doit commencer par /.../chapter-07/examples/+` – le séparateur `sep` évite d'accepter un répertoire voisin comme `+/.../chapter-07/examples-prives+`.
+errata:[Le second affichage de `path-traversal.js` est un message d'erreur sur `/etc/passwd`, et non le chemin du répertoire `examples`.]
 
 Un moyen solide de vérifier que nous n'avons pas été dérouté·e en dehors
 d'un répertoire racine – ici, `base_dir` – est de vérifier que le chemin final
 débute bien par le chemin du répertoire racine, suivi d'un{nbsp}séparateur.
+errata:[Dans `path-traversal.js`, `base_dir` doit se terminer par un séparateur (`sep`). Sinon, un répertoire voisin comme `examples-prives` est accepté.]
 indexterm:[sécurité, en-tête HTTP]
 indexterm:[HTTP, sécurité]
 
@@ -2797,6 +2815,7 @@ L'application s'endort quand elle ne reçoit pas de trafic dans un laps de temps
 Elle est "`réveillée`" quand du trafic arrive.
 La facturation se fait à l'échelle de la milliseconde et au nombre de requêtes entrantes.
 Nous en parlons un peu plus en détails dans le <<../chapter-06/index.adoc#,chapitre{nbsp}6>>.
+errata:[Les Lambda se facturent à la milliseconde, et non à la seconde.]
 
 Ce mécanisme s'adapte à des résultats en réaction à un événement : _webhook_,
 notification, erreur, etc.

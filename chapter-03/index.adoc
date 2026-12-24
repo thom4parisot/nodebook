@@ -31,6 +31,7 @@ JavaScript est souvent raillé.
 Parce que ce n'est pas un vrai langage.
 Parce qu'il a été créé en 10 jours.
 Parce qu'il n'est pas orienté objet.
+errata:[JavaScript a été créé en 10{nbsp}jours, et non en{nbsp}6.]
 
 JavaScript est un langage expressif qui a énormément gagné en maturité
 depuis les années 2010.
@@ -131,6 +132,7 @@ Adobe Flash utilise un dérivé d'ECMAScript : ActionScript.
 Bien des machines virtuelles sont capables d'interpréter partiellement ou
 intégralement ECMAScript : Rhino, Konq ou encore BESEN,
 écrite en Object Pascal.
+errata:[Esprima analyse le code ECMAScript sans l'exécuter : ce n'est pas une machine virtuelle.]
 ====
 
 Si d'autres langages de programmation se cantonnent
@@ -254,6 +256,7 @@ Le dernier stade avant la validation est le _stage{nbsp}3_.
 Dès qu'une fonctionnalité passe en _stage{nbsp}4_, elle est incluse
 dans la prochaine version d'ECMAScript
 – publiée chaque année en juin.
+errata:[La nouvelle version d'ECMAScript est publiée chaque année en juin, et non une fois l'année terminée.]
 
 Les fonctionnalités approuvées sont consignées dans un document :
 [URL]#https://github.com/tc39/proposals/blob/master/finished-proposals.md#.
@@ -788,6 +791,7 @@ Début et fin de chaîne (``^``{nbsp}et{nbsp}``$``)::
 Limite de mot{nbsp}(`\b`)::
   Symbolise la position entre un mot et ce qui l'entoure, y compris le début
   ou la fin d'une chaîne.
+  errata:[Dans une expression régulière, `\b` désigne la limite d'un mot. C'est une position, et non un caractère.]
 Ou{nbsp}(`|`)::
   Sépare deux choix (ex. `/noir|blanc/`).
 Groupe de capture (entre{nbsp}``(``{nbsp}et{nbsp}``)``)::
@@ -807,6 +811,7 @@ include::{sourceDir}/regexp/limits.js[]
 <2> Affiche `["75015 Paris", "75015"]` – le premier élément correspond à la chaîne identifiée tandis que le second correspond au _premier_ groupe de capture.
 <3> Affiche `["33900", "33900"]` – l'option multiligne itère de ligne en ligne jusqu'à trouver un motif.
 <4> Affiche `["33900", "33074", "33700"]` – l'option multiligne globale retourne toutes les chaînes identifiées.
+errata:[Avec l'option `g`, `match()` retourne toutes les chaînes identifiées, et non tous les groupes de capture.]
 
 On notera qu'il faut faire attention à ce que l'on regarde :
 le format de résultat varie selon qu'on utilise ou non des groupes de capture et
@@ -867,6 +872,7 @@ indexterm:[expression régulière, replace()]
 include::{sourceDir}/regexp/replace.js[]
 ----
 <1> Affiche `"I love JavaScript"` – si le premier argument de `replace` est une chaîne, elle est recherchée telle quelle.
+errata:[Une chaîne passée en premier argument à `replace()` est recherchée telle quelle, et non convertie en expression régulière.]
 <2> Affiche `"I ♥ PHP"`.
 <3> Affiche `"JavaScript ♥ me"` – les symboles `$<numéro>` représentent les groupes de capture, qu'on place dans l'ordre de notre choix.
 
@@ -952,6 +958,7 @@ include::{sourceDir}/number/constants.js[]
 <2> Affiche{nbsp}``-Infinity``.
 <3> Affiche{nbsp}``1.7976931348623157e+308`` – le plus grand réel utilisable.
 <4> Affiche{nbsp}``5e-324`` – le plus petit réel positif utilisable.
+errata:[`Number.MIN_VALUE` (`5e-324`) est le plus petit réel positif, et non le plus petit réel.]
 <5> Affiche{nbsp}``9007199254740991`` – le plus grand entier utilisable.
 <6> Affiche{nbsp}``-9007199254740991`` – le plus petit entier utilisable.
 indexterm:[nombre, Number.POSITIVE_INFINITY]
@@ -1199,6 +1206,7 @@ ECMAScript fournit un ensemble de fonctions de base : `parseInt()`,
 `parseFloat()`, etc.
 Node ajoute les siennes (comme `require()`).
 Nous avons la liberté d'en créer nous-mêmes, spécifiques à nos besoins.
+errata:[ECMAScript ne fournit ni `console.log()` ni `setTimeout()` : c'est Node, ou le navigateur, qui les ajoute.]
 
 [source%interactive,javascript]
 .functions/base.js
@@ -1534,6 +1542,7 @@ include::{sourceDir}/array/map.js[]
 
 Le troisième argument de la méthode `map()` prend ici tout son sens.
 Par exemple, si l'on souhaite repérer les doublons d'un tableau :
+errata:[L'exemple `array/map-dedupe.js` ne retire pas les doublons du tableau : il les remplace par `null`.]
 
 [source%interactive,javascript]
 .array/map-dedupe.js
@@ -1604,6 +1613,7 @@ include::{sourceDir}/array/index-of-includes.js[]
 <3> Affiche{nbsp}``-1`` – cet élément est absent du tableau.
 <4> Affiche{nbsp}``3`` – le dernier `"deux"` est l'élément{nbsp}``3`` du tableau.
 <5> Affiche{nbsp}``true`` – l'élément `"deux"` existe dans le tableau.
+errata:[Dans `array/index-of-includes.js`, le premier appel à `includes()` cherche `"deux"`, et non `"un"`.]
 <6> Affiche{nbsp}``false`` – l'élément `"trois"` n'existe pas dans le tableau.
 
 Il existe ensuite d'autres méthodes comme `find()`, `some()` et `every()`.
@@ -1662,6 +1672,7 @@ include::{sourceDir}/array/destructuring.js[]
 
 La décomposition se combine agréablement avec l'opérateur `...` (_rest_).
 Il accumule le reste des éléments dans une variable, sous forme de tableau.
+errata:[Dans une décomposition, l'opérateur `\...` s'appelle _rest_, et non _spread_.]
 
 [source%interactive,javascript]
 .array/destructuring-rest.js
@@ -2125,6 +2136,7 @@ include::{sourceDir}/class/base.js[]
 <2> `this` fait référence à _ce contexte_, c'est-à-dire à _cette instance de classe_ ; deux instances peuvent être initialisées avec des données différentes.
 <3> `toJSON()` est une méthode de la classe.
 <4> `isbn()` est un accesseur (préfixe `get`) – une propriété dont la valeur est calculée à chaque fois qu'elle est appelée. Attention, l'exemple contient une erreur : il faut lire `this.ean13.slice(3)`.
+errata:papier[Dans `class/base.js`, l'accesseur `isbn()` doit retourner `this.ean13.slice(3)`, et non `this.ean13.split(3)[1\]`.]
 <5> `clean()` est une méthode dite _statique_ – elle est appelée en dehors d'une instance.
 
 Nous développerons cet exemple dans les sections qui suivent.
@@ -2292,6 +2304,7 @@ Cette résolution est soit _positive_ soit _négative_.
 include::{sourceDir}/promise/base.js[]
 ----
 <1> Affiche `Promise { 'promesse tenue' }` – ce n'est pas le résultat lui-même, mais l'objet avec lequel interagir pour être prévenu de la mise à disposition du résultat.
+errata:[L'exemple `promise/base.js` affiche d'abord `Promise { 'promesse tenue' }`, et non `Promise` seul.]
 <2> Affiche `"un"`.
 <3> Affiche `"deux"` – c'est parce que la ligne d'avant a mis en attente la <<anonymous-function,fonction anonyme>>.
 <4> Affiche `"promesse tenue"` en dernier.
@@ -2423,6 +2436,7 @@ fonction asynchrone (préfixée par `async`).
 Les <<promise,promesses>> sont implicitement compatibles.
 On peut donc les mettre à plat pour obtenir un résultat
 sans avoir à utiliser `then()` ni{nbsp}``catch()``.
+errata:[`await` met en pause la fonction en cours, et non l'interpréteur ECMAScript.]
 
 Transformons l'exemple de la <<promise.all,section précédente>>
 pour comprendre l'impact de `async` et de{nbsp}``await``.
@@ -2433,6 +2447,7 @@ pour comprendre l'impact de `async` et de{nbsp}``await``.
 include::{sourceDir}/promise/async-await.js[]
 ----
 <1> On crée une _fonction asynchrone auto-invoquée_ – parce qu'on ne peut pas encore utiliser `await` directement au niveau principal d'un script.
+errata:[Au niveau principal d'un script, on peut appeler une fonction asynchrone, mais on ne peut pas utiliser `await`.]
 <2> Chaque utilisation de `await` met cette fonction en pause.
 <3> L'affichage du temps d'exécution de chaque promesse se fait lorsque les trois promesses sont résolues.
 

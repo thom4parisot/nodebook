@@ -233,6 +233,7 @@ et le reste du script est passé au programme référencé en argument – ici,{
 Ce nouvel environnement dure le temps de l'exécution du script.
 Sous Linux, supprimez d'abord le repère `+# <1>+` de la première ligne du fichier
 installé : il empêche le script de démarrer.
+errata:papier[Sous Linux, l'exemple `bin/time-sh.js` ne démarre pas. Supprimer `# <1>` à la fin de sa première ligne.]
 
 ----
 $ ./bin/time-sh.js
@@ -271,6 +272,7 @@ avec notre système d'exploitation est de
 l'<<../chapter-05/index.adoc#install.global,installer globalement>>.
 L'exécutable{nbsp}``npm`` sait aussi installer un module à partir
 d'un chemin vers un répertoire contenant un fichier `package.json` :
+errata:[Remplacer `npm install --global .` par `npm install --global ..` : le fichier `package.json` est dans le dossier parent.]
 indexterm:[npm, install --global]
 
 ----
@@ -456,6 +458,7 @@ Le paramétrage est similaire à celui des _alias_.
 include::{sourceDir}/options/defaults.js[]
 ----
 <1> L'option `--country` aura{nbsp}``FR`` comme valeur par défaut – à condition d'écrire `default` au lieu de `defaults`.
+errata:papier[Dans `options/defaults.js`, écrire `default` au lieu de `defaults`. Sinon, `--country` n'a pas de valeur par défaut.]
 
 Un autre concept utile est celui des *types*.
 Nous définissons explicitement nos attentes sur ce que telle ou telle option
@@ -469,6 +472,7 @@ $ node options/types.js --country FR
 { _: [], fast: false, country: 'FR' }             # <2>
 ----
 <1> Omission de la valeur de `--country` et tentative d'affectation de valeur à l'option booléenne `--fast`.
+errata:[Dans la commande `options/types.js --country --fast furious`, la valeur omise est celle de `--country`, et non de `--option`.]
 <2> Une option vaut implicitement `false` par défaut quand elle est typée comme booléenne.
 
 L'exemple précédent renforce nos attentes : l'option `--country` sans valeur
@@ -522,6 +526,7 @@ selon l'organisme de standardisation _IANA_ ([URL]#https://www.iana.org/time-zon
 Une liste de fuseaux se trouve sur [URL]#https://time.is/time_zones#.
 L'idée est d'afficher l'heure courante selon le fuseau horaire donné en argument.
 C'est un paramètre obligatoire qu'il n'est pas nécessaire de nommer :
+errata:[Les exemples `timezone.js` et `timezones.js` affichent la date avant l'heure : `6/16/2018, 22:29`, et non `22:29`.]
 
 ----
 $ node options/timezone.js Europe/London
@@ -1137,6 +1142,7 @@ et que nous publions sur le registre{nbsp}``npm``, nous aurions tendance
 
 Maintenant, nous pouvons présenter une information
 plus digeste et actionnable à la personne qui utilise notre module :
+errata:[L'exemple `update/cli.js` affiche `npm install -g nodebook`, et non `npm install --global nodebook`.]
 indexterm:[npm, install --global]
 
 ----
@@ -1542,6 +1548,7 @@ Options:
 
 La commande d'aide est générée automatiquement à partir de la
 définition d'arguments et d'options.
+errata:[Sans option, l'exemple `application/intro.js` affiche seulement `_` et `$0`, et non `version`, `utc`, `u` et `help` à `false`.]
 
 ----
 $ node application/intro.js
@@ -1788,6 +1795,7 @@ Dans cet exemple, nous partons à la recherche de tous les fichiers préfixés
 par `package-` et terminés par `.json`.
 Cette intention est exprimée par un seul argument qui contient le caractère
 de __globbing__{nbsp}(`*`).
+errata:[L'exemple `files/glob.js` affiche `package-lock.json`, mais pas `package.json`.]
 indexterm:[symboles et motifs, +*+ (chemin d'accès)]
 
 [source,javascript]
@@ -1935,6 +1943,7 @@ Ce qui est intéressant avec cette approche est qu'elle nous apprend
 ====
 Certains programmes Linux utilisent le caractère{nbsp}``-`` pour symboliser l'entrée
 ou la sortie standard, selon l'intention de l'option.
+errata:[Pour lire l'entrée standard avec `streaming/input-fallback.js`, l'option s'écrit `--input -`, sans dièses autour du tiret.]
 
 [subs="+quotes"]
 ----
@@ -1955,6 +1964,7 @@ sont lues, bloc par{nbsp}bloc.
 Dans votre code, appelez aussi la fonction de rappel reçue en troisième argument
 par la fonction de transformation : sans elle, ces exemples s'arrêtent après
 64{nbsp}kilo-octets.
+errata:papier[Avec _through2_, appeler la fonction de rappel reçue en troisième argument. Sinon, la lecture s'arrête après 64{nbsp}kilo-octets.]
 
 Nous sommes désormais en mesure de travailler avec des fichiers au même
 titre qu'avec l'entrée et la sortie standards.
@@ -2029,6 +2039,7 @@ de notre terminal, le _shell_.
 Sous Linux et macOS, il s'agit de _bash_, de _zsh_ ou plus rarement, de _fish_.
 Il "`suffit`" donc d'interconnecter notre programme exécutable pour qu'il fournisse
 les résultats de complétion au mécanisme de notre _shell_.
+errata:[Les commandes d'autocomplétion demandent des guillemets : `eval "$(\...)"`, et non `eval $(\...)`.]
 
 [subs="+macros"]
 ----
@@ -2199,6 +2210,7 @@ Microsoft met à disposition des images de Windows Server pour Docker à l'adres
 
 Nous pouvons tester une application Node dans un environnement Windows
 à condition d'exécuter Docker sur un ordinateur Windows.
+errata:[Les images Docker de Windows demandent un ordinateur Windows. Elles ne fonctionnent ni sous Linux, ni sous macOS.]
 ====
 
 ////

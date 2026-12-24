@@ -178,10 +178,12 @@ indexterm:[nvm]
 Ce logiciel permet d'*installer plusieurs versions de Node sur un même ordinateur*.
 Si vous êtes sous Windows, <<nvm-windows,`nvm-windows`>> offre presque
 les mêmes fonctionnalités (voir encadré).
+errata:[`nvm-windows` n'a pas toutes les commandes de `nvm`. Sa version{nbsp}1 n'a ni `nvm alias` ni `nvm run`.]
 
 Si vous venez d'un autre univers de programmation,
 `nvm` est l'équivalent de `rvm` ou `rbenv` dans le monde Ruby, de `phpenv` dans
 le monde PHP ou encore de `pyenv` pour Python.
+errata:[L'équivalent de `nvm` pour Python est `pyenv`, et non `virtualenv`.]
 
 Le programme s'obtient à l'adresse suivante : [URL]#https://github.com/nvm-sh/nvm#.
 
@@ -300,6 +302,7 @@ Ou presque, car bien souvent on écopera d'une vieille version de{nbsp}Node.
 Des paquets officiels pour Debian (≥{nbsp}jessie), Ubuntu (≥{nbsp}16.04), Mint,
 RedHat Enterprise Linux (RHEL) et CentOS sont maintenus sur
 [URL]#https://github.com/nodesource/distributions#.
+errata:[Les paquets NodeSource de Node{nbsp}10 demandent au moins Ubuntu{nbsp}16.04, et non 12.04.]
 
 L'installation de Node{nbsp}{v}.x sous Ubuntu et Mint se résume
 aux commandes suivantes :
@@ -320,6 +323,7 @@ $ apt-get install -y nodejs
 ----
 
 Pour RHEL et CentOS, il faudra se mettre en `root` et saisir les commandes suivantes :
+errata:[Sous RHEL et CentOS, le script de NodeSource n'installe pas Node. Il faut ensuite lancer `yum install -y nodejs`.]
 [subs="+attributes"]
 ----
 $ curl -sL https://rpm.nodesource.com/setup_{v}.x | bash -
@@ -335,9 +339,11 @@ sont maintenus et accessibles par le biais des gestionnaires de paquets habituel
 - Gentoo : `emerge nodejs`
 - Fedora (≥ 22) : `sudo dnf install nodejs npm`
 - Arch Linux : `pacman -S nodejs npm`
+errata:[Sous Arch Linux, `pacman -S nodejs` n'installe pas npm. Lire `pacman -S nodejs npm`.]
 
 Des paquets existent aussi pour les systèmes BSD, qui ne sont pas des
 distributions Linux : `pkg install node` sous FreeBSD et `pkg_add node` sous OpenBSD.
+errata:[Sous OpenBSD, Node s'installe avec `pkg_add node`, et non `pkg install node`.]
 
 La liste à jour est maintenue sur le site officiel de Node :
 [URL]#https://nodejs.org/fr/download/package-manager#.
@@ -363,6 +369,7 @@ _Mac{nbsp}App{nbsp}Store_.
 
 . Installer les _Command Line Tools_ pour compiler des logiciels depuis leur code source.
 . Installation Homebrew.
+errata:[Homebrew s'installe avec `/bin/bash`, et non plus avec `ruby`. La commande à recopier est sur le site brew.sh.]
 
 .Installation des Command Line Tools et de Homebrew sous macOS
 ----
@@ -430,6 +437,7 @@ $ choco install nodejs
 ====
 Node n'est pas compatible avec les versions antérieures à Windows{nbsp}7.
 Cela inclut Windows{nbsp}XP.
+errata:[Node{nbsp}10 demande au moins Windows{nbsp}7, et non Vista.]
 
 Mieux vaudra utiliser un <<online,service en ligne>> pour essayer Node sur
 votre ordinateur ou passer à Linux pour lui redonner une seconde
@@ -447,6 +455,7 @@ processeurs ARM{nbsp}v6/7/8, au cœur de ce que l'on appelle
 _Internet des Objets_ (_Internet of Things_, _IoT_).
 Ces petits ordinateurs consomment peu d'énergie, disposent d'une connectique
 pour se relier à Internet et s'interfacent avec toutes sortes de capteurs.
+errata:[Un Raspberry{nbsp}Pi est un nano-ordinateur, et non un microcontrôleur.]
 
 [NOTE]
 .[RemarquePreTitre]#Nouveau nom# Raspbian
@@ -487,6 +496,7 @@ bibliothèques système (statique), le module `http2`,
 langues et fuseaux horaires fonctionnels avec l'API ECMA{nbsp}402{nbsp}Intl,
 options de sécurité liées à OpenSSL, mais aussi l'intégration avec des
 profileurs et débogueurs externes (type Xcode, GNU{nbsp}Debugger, Intel{nbsp}VTune).
+errata:[Le module de Node pour HTTP/2 s'appelle `http2`, et non `http/2`.]
 
 [subs="+attributes"]
 .Étapes de compilation de Node{nbsp}v{nodeV}
@@ -499,6 +509,7 @@ $ ./configure && make && make install
 
 La compilation manuelle requiert la présence de GCC (≥ 4.9), de Python (2.6 ou 2.7)
 et de GNU Make (≥ 3.81).
+errata:[Compiler Node{nbsp}10 demande Python{nbsp}2.6 ou 2.7. Python{nbsp}3 ne convient pas.]
 
 Les instructions de compilation varient d'un système d'exploitation à l'autre.
 Consultez les dépendances et instructions complètes à
@@ -547,8 +558,10 @@ Plusieurs variantes d'images Node se trouvent à notre disposition :
   Base Linux Debian pour tout type d'applications Node.
 [Menu]#Debian# (`node:{v}-stretch`)::
   Comme [Menu]#standard# mais sur des bases Debian différentes, comme Jessie, Stretch, etc.
+  errata:[L'image Docker `node:10-wheezy` s'arrête à Node{nbsp}10.1. Lire `node:10-stretch`.]
 [Menu]#Alpine# (`node:{v}-alpine`)::
   Distribution Linux minimaliste ([URL]#https://alpinelinux.org#), qui pèse à peine quelques{nbsp}Mo.
+  errata:[Alpine n'a pas été créée pour Docker : c'est une distribution Linux minimaliste.]
 [Menu]#Allégée# (`node:{v}-slim`)::
   Base Linux Debian sans outillage parfois nécessaire à des modules Node – utile si vous souhaitez économiser de l'espace disque.
 
@@ -626,6 +639,7 @@ indexterm:[terminal, pour Windows]
 macOS::
 * Terminal.app : fourni par défaut (dans menu:Applications[Utilitaires]) ;
 * iTerm2 : une version améliorée disponible sur [URL]#https://iterm2.com# (ou `brew install --cask iterm2`) ;
+errata:[iTerm2 s'installe avec `brew install --cask iterm2`. La commande `brew cask install` n'existe plus.]
 Linux::
 * GNOME Terminal : fourni par défaut sous Debian, Ubuntu et les distributions utilisant le bureau GNOME ([URL]#https://wiki.gnome.org/Apps/Terminal#) ;
 * Terminator : un autre terminal populaire ([URL]#https://gnometerminator.blogspot.com#) ;
@@ -885,6 +899,7 @@ Les versions de Node qui corrigent des failles de sécurité ou des bogues connu
 n'ont quasiment aucun risque de casser une application existante.
 Ce sont le plus souvent des versions _patch_.
 Elles sont indiquées par le troisième numéro de version : `v{v}.0.*0*`, `v{v}.0.*1*`, …
+errata:[Une faille de sécurité n'est pas toujours corrigée par une version _patch_. Node{nbsp}10.9.0, une version mineure, en corrige plusieurs.]
 
 Plusieurs ressources sont à notre disposition pour se tenir informé·e :
 

@@ -428,6 +428,7 @@ D'autres marqueurs savent afficher d'autres types de données :
   Affiche la valeur en tant que <<../chapter-03/index.adoc#json,structure{nbsp}JSON>>.
 `%O`::
   Affiche l'objet avec une profondeur maximum de 2{nbsp}éléments.
+  errata:[Les profondeurs de `%O` et `%o` étaient inversées. Lire 2 pour `%O` et 4 pour `%o`.]
 `%o`::
   Idem que{nbsp}``%O`` mais sur une profondeur maximum de 4{nbsp}éléments.
 
@@ -675,6 +676,7 @@ classe `URLSearchParams`::
   Représentation des paramètres{nbsp}d'URL.
 `url.format()`::
 Transforme un objet `URL` en chaîne de caractères grâce à des contrôles{nbsp}fins.
+errata:[`url.format()` est une fonction du module `url`, et non une méthode de la classe `URL`.]
 indexterm:[module, url, url.parse()]
 indexterm:[module, url, URL]
 indexterm:[module, url, URLSearchParams]
@@ -788,6 +790,7 @@ include::{sourceDir}/fs/ls.js[]
 ----
 
 En l'exécutant, nous obtenons le résultat suivant :
+errata:[`fs.readdir()` ne liste pas le contenu des sous-répertoires : `fs/ls.js` n'affiche pas `process/env.js`.]
 
 ----
 $ node fs/ls.js
@@ -1302,6 +1305,7 @@ indexterm:[flux de données]
 `http.request()`::
   Crée une connexion HTTP du type de son choix : `GET`, `POST`, `OPTIONS`, `PUT`,
   etc.
+  errata:[Le verbe HTTP s'appelle `OPTIONS`, et non `OPTION`.]
 
 [[http.request]]
 La fonction `http.request()` gère une requête plus finement.
@@ -1330,6 +1334,7 @@ construction manuelle de l'URL.
 Les opérateurs de <<../chapter-03/index.adoc#object,manipulation d'objets>>
 comme le _destructuring_ et l'expansion (_spread_) favorisent
 une écriture concise et élégante.
+errata:[L'expansion d'objets se dit _spread_, et non _rest_.]
 indexterm:[module, url, url.parse()]
 
 .http/request-advanced.js
@@ -1353,6 +1358,7 @@ indexterm:[module, npm]
 `request.on('response')`::
   Se déclenche lorsque la ressource distante a accepté la requête et s'apprête
   à nous transmettre les données.
+  errata:[`http.ClientRequest` n'a pas d'événement `end`. Cet événement s'écoute sur la réponse, avec `message.on('end')`.]
 `request.end()`::
   Termine l'initialisation et entame la connexion vers la ressource distante.
   Dans le cas d'une requête `POST`, `PUT` ou `DELETE`, le premier paramètre
@@ -1367,6 +1373,7 @@ indexterm:[module, npm]
 `request.setTimeout()`::
   Définit un chronomètre pour déclencher l'événement `timeout` si aucune réponse
   n'a été obtenue dans ce délai imparti.
+  errata:[`request.setTimeout()` déclenche l'événement `timeout`, mais ne met pas la requête en erreur.]
 `request.write()`::
   Transmet un morceau de contenu vers la ressource distante.
   Cette méthode s'utilise lorsque l'on effectue un téléversement progressif.
@@ -1452,6 +1459,7 @@ changements.
 ====
 La commande Unix `curl` sait envoyer des requêtes HTTP.
 On peut l'utiliser pour lire les réponses de notre serveur :
+errata:[Pour une requête `HEAD`, lire `curl --head`. Avec `curl -XHEAD`, la commande attend un contenu qui n'arrive pas.]
 
 ----
 $ curl -i http://localhost:4000/test
@@ -1501,6 +1509,7 @@ indexterm:[encodage de caractères]
 
 Si le serveur distant ne précise pas l'encodage des caractères,
 le navigateur l'interprète en <<ascii,ASCII>> étendu.
+errata:[Sans encodage précisé, le navigateur lit la page en ASCII étendu, et non en ASCII, qui n'a pas d'accents.]
 indexterm:[encodage de caractères, ASCII]
 Or, les éditeurs de code enregistrent les fichiers avec un autre encodage : UTF-8.
 Ce standard englobe les alphabets du monde entier, dont les accents et
@@ -1698,6 +1707,7 @@ indexterm:[erreur, ENOENT (fichier introuvable)]
   carte(s) réseau de l'ordinateur.
   Entre autres, on retrouve l'adresse{nbsp}IP (IPv4, IPv6), l'adresse MAC
   et le masque réseau.
+  errata:[`os.networkInterfaces()` retourne un objet, et non un tableau.]
   indexterm:[module, os, os.networkInterfaces()]
 `os.platform()`::
   Retourne la nature du système d'exploitation.
@@ -1858,6 +1868,7 @@ include::{sourceDir}/child_process/spawn.js[]
 <1> ``cat``{nbsp}est un programme qui affiche le contenu d'un fichier – un peu comme `fs.readFile`.
 <2> Les données retournées par la commande externe se lisent depuis les <<process.std,flux de sortie>>.
 <3> Affiche le contenu du fichier `package.json` du _répertoire courant_ – lancez cet exemple avec `node spawn.js` depuis le répertoire `child_process`, qui en contient{nbsp}un.
+errata:papier[L'exemple `child_process/spawn.js` se lance depuis le répertoire `child_process`, car il lit le `package.json` du répertoire courant.]
 
 Les arguments et options à transmettre au programme sont passés dans un tableau.
 Dans le programme externe, on y accède avec <<process.argv,`process.argv`>>.
@@ -2260,6 +2271,7 @@ indexterm:[flux de données, redirection (pipe)]
 
 C'est le moment idéal pour regarder du côté de l'entrée standard de Node.
 Implémentons quelque chose qui transforme un message :
+errata:[Pour essayer `process/stdin-uppercase.js`, lire `printf` et non `echo`, qui ne transforme pas toujours `\n` en retour à la ligne.]
 
 ----
 $ printf "un deuxtrois\nquatre\n" | node process/stdin-uppercase.js
@@ -2443,6 +2455,7 @@ include::{sourceDir}/process/interrupt.js[]
 <4> Sinon, ce chronomètre mettra fin au processus au bout de 5 secondes.
 
 En pratique le résultat ressemble à ceci :
+errata:[Dans la sortie de `process/interrupt.js`, lire `10:58:35` et non `10:58:40` : le script s'arrête seul au bout de 5{nbsp}secondes.]
 
 [subs="+macros"]
 ----
@@ -2578,6 +2591,7 @@ indexterm:[module, stream, stream.Readable]
 indexterm:[flux de données, en lecture]
 L'exemple précédent n'a affiché qu'un seul morceau car la taille maximale
 par défaut est d'environ `64{nbsp}Ko`.
+errata:[Un flux lit un fichier par morceaux de 64{nbsp}Ko par défaut, et non de 16{nbsp}Ko.]
 
 [source%interactive,javascript]
 .stream/read.js
@@ -2590,6 +2604,7 @@ include::{sourceDir}/stream/read.js[]
 L'option `highWaterMark` adapte le débit de lecture.
 Cette valeur est exprimée en octets.
 Plus ce nombre est petit, moins Node utilise de mémoire :
+errata:[L'exemple `stream/read.js` affiche deux fois `100 octets reçus`, puis `44 octets reçus`, et non `78 octets lus`.]
 
 ----
 $ node stream/read.js
@@ -2604,6 +2619,7 @@ indexterm:[module, stream, stream.Writable]
 indexterm:[flux de données, en écriture]
 *Un flux d'écriture écrit des données petit à petit*.
 Il correspond à une instance de l'objet <<stream.Writable,`stream.Writable`>>.
+errata:[La classe des flux d'écriture s'appelle `stream.Writable`, et non `stream.Writeable`.]
 
 L'exemple suivant illustre une succession d'écritures dans un même{nbsp}flux :
 
@@ -2697,6 +2713,7 @@ au format Gzip – un format de compression libre.
 
 Le programme Unix `gzip` sait décoder des données compressées dans ce format.
 Il sait aussi les décoder à la volée avec un{nbsp}__pipe__ :
+errata:[Pour décompresser la sortie de `stream/pipe-transform.js`, la commande est `gzip -d`, et non `gzip`.]
 indexterm:[flux de données, redirection (pipe)]
 indexterm:[module, gzip]
 
@@ -2780,6 +2797,7 @@ plus proches du matériel et des protocoles réseau.
 [[v8]]`v8`::
   Lecture des statistiques et réglage des options de la machine virtuelle{nbsp}V8
   dans le processus actuel.
+  errata:[Le module `v8` donne des statistiques et règle les options de{nbsp}V8. Il ne lit ni n'écrit d'instructions.]
   indexterm:[module, v8]
   indexterm:[V8 (machine virtuelle)]
 [[vm]]`vm`::
@@ -2879,6 +2897,7 @@ include::{sourceDir}/modules/parent-export-multiple.js[]
 <1> Affiche{nbsp}``42``.
 <2> Affiche un nombre aléatoire entre{nbsp}0 et{nbsp}100.
 <3> Réexporte la fonction `enfant.random`.
+errata:[L'exemple `modules/parent-export-multiple.js` réexporte la fonction `enfant.random`, et non `enfant.number`.]
 
 
 [TIP]
@@ -3079,6 +3098,7 @@ include::{sourceDir}/modules/ecmascript-multiple.mjs[]
 On notera au passage qu'on utilise une syntaxe proche de la
 <<../chapter-03/index.adoc#object-destructuring,décomposition d'objet>>
 pour extraire un export nommé depuis un module ECMAScript.
+errata:[L'instruction `import` avec des accolades ressemble à la décomposition d'objet, mais n'en est pas une.]
 
 ----
 $ node --experimental-modules modules/ecmascript-multiple.mjs
@@ -3427,6 +3447,7 @@ Error: ##Oops !##
 ----
 
 Pour obtenir ce résultat, placez l'appel à `process.on()` avant celui à `process.emit()`.
+errata:papier[L'exemple `errors/on-error.js` s'arrête en erreur : placer l'appel à `process.on()` avant celui à `process.emit()`.]
 
 La trace d'erreur est similaire à celle des promesses et des fonctions de rappel.
 Le message d'erreur précise le problème tandis que son origine (fichier, ligne)
@@ -3820,8 +3841,10 @@ et d'ajuster les valeurs offrant le meilleur rapport stabilité/performances.
   Détermine la quantité de mémoire maximale qu'un processus Node pourra utiliser
   pour ses objets JavaScript.
   Idéal pour le confiner sur des environnements à faible mémoire.
+  errata:[L'option qui limite la mémoire s'appelle `--max-old-space-size`, et non `--mem_old_space_limit`. Elle ne compte que les objets JavaScript.]
 `--gc_interval`::
   Détermine le nombre d'allocations entre chaque déclenchement du ramasse-miettes.
+  errata:[L'option du ramasse-miettes s'appelle `--gc_interval`, et non `--gc_inverval`. Elle compte des allocations, et non des cycles.]
 `--expose_gc`::
   Expose les fonctions de manipulation du ramasse-miettes.
   Idéal si vous souhaitez contrôler finement l'optimisation de la mémoire.

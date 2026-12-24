@@ -400,6 +400,7 @@ ou quand le fichier `package.json` a été mis à jour par un·e collègue, par 
 
 L'exemple suivant illustre la remise à zéro des modules
 utilisés en exemple de ce chapitre :
+errata:[Pour aller dans le répertoire du chapitre{nbsp}5, la commande est `cd $(nodebook dir chapter-05 --root)`. Le nom du chapitre manquait.]
 
 [subs="+attributes"]
 ----
@@ -557,6 +558,7 @@ dans le fichier `package.json`.
 indexterm:[npm, view]
 La <<view,commande `npm view`>> va à nouveau nous aider.
 Elle affiche toutes les étiquettes publiées avec l'argument `dist-tags` :
+errata:[`npm view` avec l'argument `dist-tags` affiche les étiquettes d'un module, et non toutes ses versions.]
 
 [subs="+attributes,+quotes"]
 ----
@@ -595,6 +597,7 @@ Une mise à jour majeure demande de lire attentivement la documentation du modul
 pour comprendre le volume de travail à fournir avant de monter en version.
 La mise à jour mineure peut occasionnellement demander du travail selon
 l'interprétation des développeurs de modules `npm`.
+errata:[Le symbole `*` accepte toutes les versions d'un module à partir de `0.0.0`, et non de `0.0.1`.]
 
 [options="header", cols="1,2,3,3"]
 .Différentes manières d'exprimer des versions
@@ -1094,6 +1097,7 @@ Avec le temps, j'ai développé les conventions suivantes :
 indexterm:[module, process, process.argv]
 Une option spéciale nous aide à transmettre des arguments à un script.
 Les arguments doivent être placés à droite de l'option `--` :
+errata:[Pour passer des arguments à un script `npm`, l'option s'écrit `--`, sans dièses autour.]
 
 [subs="+quotes"]
 ----
@@ -1150,6 +1154,7 @@ les scripts{nbsp}``npm`` sous forme de
 Leur nom est préfixé par `npm_package` suivi de leur nom "`mis à plat`".
 Ainsi, le champ `version` est accessible en tant que `$npm_package_version`
 et le champ `config.port` en tant que `$npm_package_config_port` :
+errata:[Trois exemples de `package.json` étaient invalides. Les sections se séparent par une virgule, sans commentaire ni virgule finale.]
 
 [source,json,subs="-specialchars,+quotes"]
 .package.json
@@ -1305,6 +1310,7 @@ les *informations générales* qui aident les utilisateurs et utilisatrices
 à découvrir le module en <<registry,effectuant une recherche>>,
 les *points d'entrée* pour inclure ou exécuter le module
 et la *configuration projet* qui affecte le fonctionnement de l'exécutable npm.
+errata:[Les champs `description` et `homepage` du fichier `package.json` ne sont pas obligatoires.]
 
 [format="csv", options="header", separator=";", cols="1,1,1,2,2"]
 .Informations pour faciliter la découverte et la compréhension
@@ -1478,6 +1484,7 @@ npx: installed 10 in 2.122s
 ----
 
 C'est en quelque sorte l'équivalent des trois commandes suivantes :
+errata:[Un module installé avec `npm install --global` se retire avec `npm uninstall --global`, et non `npm uninstall`.]
 
 ----
 $ npm install --global cowsay
@@ -1513,6 +1520,7 @@ les vulnérabilités déjà répertoriées.
 Un audit sans alerte ne garantit pas qu'un module est inoffensif : un module
 malveillant n'est signalé qu'une fois{nbsp}découvert.
 Les deux dernières lignes sont issues de la fonctionnalité d'audit de sécurité :
+errata:[Un `npm audit` sans alerte ne garantit pas qu'un projet est sain : il ne signale que les vulnérabilités déjà connues.]
 
 [subs="-specialchars"]
 ----
@@ -1568,6 +1576,7 @@ indexterm:[version sémantique, version majeure]
 La commande `npm audit fix` corrigera toutes les dépendances pour lesquelles
 il est possible de changer la version de manière automatique et sans risque.
 Les mises à jour majeures demandent votre intervention.
+errata:[Les mises à jour majeures ne sont pas toujours manuelles : `npm audit fix --force` les applique, au risque de casser le projet.]
 indexterm:[npm, audit, fix]
 
 [[ci]]
@@ -1658,6 +1667,7 @@ npm ERR! npm config edit
 ----
 
 La sous-commande `get` affiche la valeur actuelle d'une clé de configuration :
+errata:[`npm config get` affiche la valeur actuelle d'un réglage, et non sa valeur par défaut.]
 indexterm:[npm, config, get]
 
 ----
@@ -1711,6 +1721,7 @@ de votre environnement de production ou d'intégration continue.
 Pour y voir plus clair, voici une petite sélection des éléments
 de configuration que vous pourriez être amené·e à modifier sur votre
 machine de développement ou sur votre configuration de production :
+errata:[Le réglage `proxy` de `npm` est vide par défaut : il ne vaut pas `true`.]
 
 [format="csv",options="header",separator=";", cols="1,1,3"]
 .Sélection d'éléments de configuration de la commande npm
@@ -1928,6 +1939,7 @@ détecte qu'une version plus récente est disponible.
 N'exécutez pas cette commande telle quelle : elle installe la dernière version
 majeure de{nbsp}``npm``, qui ne démarre plus avec Node{nbsp}{nodeCurrentVersion}.
 Précisez la version majeure à conserver :
+errata:papier[Avec Node{nbsp}10, mettre à jour `npm` avec `npm install --global npm@6`, et non `npm i -g npm` : la dernière version ne démarre pas.]
 
 ----
 $ npm install --global npm@6
@@ -2252,6 +2264,7 @@ indexterm:[erreur, npm error Expected linebreaks to be ...]
 
 Ce message vient d'ESLint, pas de{nbsp}``npm`` : il signale les caractères de fin
 de ligne de Windows (`\r\n`), différents des autres systèmes (`\n`).
+errata:[Le message `Expected linebreaks to be 'LF'` vient d'ESLint, et non de `npm`. Lancer `npx eslint --fix .` au lieu de mettre `npm` à jour.]
 
 ----
 npm error Expected linebreaks to be 'LF' but
