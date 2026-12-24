@@ -46,7 +46,8 @@ Le remplacement de RunKit se fait à part, dans le module `asciidoctor-extension
 
 - **130 exemples sur 174 s'exécutent dans la page.** Les autres ont besoin de Node (fichiers, processus, serveurs) : la page propose de copier leur code ou leur commande.
 - **Installer les modules des chapitres avant de construire** (`npm run install:all`). Sinon, sept exemples perdent leur bouton « Exécuter ».
-- **`package-lock.json` fixe le commit exact.** Après la fusion de cette branche, relancer `npm install` avec la nouvelle adresse. Une fusion en _squash_ suivie de la suppression de la branche empêcherait d'installer le livre.
+- **`package-lock.json` fixe le commit exact**, avec une adresse `git+https`. Installer avec `npm ci` : sous npm 6, `npm install` essaie d'abord une adresse `git://` coupée par GitHub, et attend environ 7 minutes.
+- **C'est provisoire** : passer au numéro de version dès que le module est publié sur npm. D'ici là, ne pas supprimer sa branche, sinon le livre ne s'installe plus.
 
 *Contrôle* : la construction passe sous Node 10, les blocs interactifs s'exécutent dans la page, et plus rien n'est chargé depuis runkit.com.
 
