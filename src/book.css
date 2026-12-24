@@ -1,295 +1,810 @@
+/**
+ * Thème du livre à l'écran, accessible d'après la RGAA 5. L'impression est dans print.css.
+ * Couleurs, cadre et facettes : la couverture du livre, collection Blanche d'Eyrolles.
+ * Police du texte, lavande et blé du code : détour.studio.
+ */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-display: swap;
+  font-style: italic;
+  font-weight: 200 800;
+  src: url("fonts/atkinson-hyperlegible-next-latin-wght-italic.woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2");
+}
+
+@font-face {
+  font-family: "League Gothic";
+  font-display: swap;
+  src: url("fonts/league-gothic-latin-400-normal.woff2");
+}
+
+/* Palette : mode clair, puis mode sombre plus bas */
+:root {
+  color-scheme: light dark;
+  -webkit-text-size-adjust: 100%; /* iPhone en paysage */
+
+  --papier: #f5f5f2; /* blanc cassé : le blanc pur éblouit */
+  --encre: #1a262a;
+  --encre-douce: #31494f;
+  --titre: #b05134;
+  --cadre: #777877;
+  --lien: #416c7b;
+  --lien-visite: #5a4891;
+  --fond-ligne: #e7e8e4; /* code dans une phrase */
+  --fond-cible: #e0e6e0;
+  --astuce: #33696b;
+
+  --code-mot-cle: #5a2ca0;
+  --code-fonction: #00558c;
+  --code-chaine: #9c3412;
+  --code-nombre: #6b4e00;
+  --code-commentaire: #5f6566;
+  --code-ponctuation: #4d5b5e;
+
+  /* sommaire et terminal : sombres dans les deux modes */
+  --sombre: #1a262a;
+  --sombre-encre: #f5f5f2;
+  --sombre-accent: #bfcbc2;
+  --sombre-filet: #31494f;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --papier: #1a262a;
+    --encre: #d9dfdb;
+    --encre-douce: #bfcbc2;
+    --titre: #e0926f;
+    --cadre: #8a9794;
+    --lien: #8fc0c9;
+    --lien-visite: #c5b9ea;
+    --fond-ligne: #2a3a3f;
+    --fond-cible: #31494f;
+    --astuce: #86c2c0;
+
+    --code-mot-cle: #cdb5fa;
+    --code-fonction: #82cbf5;
+    --code-chaine: #f7ab8c;
+    --code-nombre: #f0cf72;
+    --code-commentaire: #a3aeab;
+    --code-ponctuation: #bfcbc2;
+
+    --sombre: #0f171a;
+    --sombre-encre: #d9dfdb;
+  }
+}
+
+/* contraste élevé demandé par la personne : textes à 7:1 */
+@media (prefers-contrast: more) {
+  :root {
+    --papier: #fff;
+    --encre: #000;
+    --encre-douce: #1a262a;
+    --titre: #6f2f14;
+    --cadre: #31494f;
+    --lien: #123f52;
+    --lien-visite: #43316f;
+    --fond-ligne: #eef0ee;
+    --fond-cible: #dfe6e0;
+    --astuce: #174546;
+
+    --code-mot-cle: #43316f;
+    --code-fonction: #0f4266;
+    --code-chaine: #6f2f14;
+    --code-nombre: #523c00;
+    --code-commentaire: #3d4344;
+    --code-ponctuation: #1a262a;
+
+    --sombre: #000;
+    --sombre-encre: #fff;
+  }
+}
+
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --papier: #000;
+    --encre: #fff;
+    --encre-douce: #e3e8e4;
+    --titre: #f2c3a5;
+    --cadre: #bfcbc2;
+    --lien: #b5e3e7;
+    --lien-visite: #ddd4f8;
+    --fond-ligne: #1f2c30;
+    --fond-cible: #2a3a3f;
+    --astuce: #b5e3e1;
+
+    --code-mot-cle: #ddd4f8;
+    --code-fonction: #b0dcf7;
+    --code-chaine: #f2c3a5;
+    --code-nombre: #f0d592;
+    --code-commentaire: #d3dad3;
+    --code-ponctuation: #e3e8e4;
+
+    --sombre-filet: #bfcbc2;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--papier);
+  color: var(--encre);
+  font: 1.125rem/1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
 #header,
 #content,
-#footer {
-  margin: 2rem auto;
-  max-width: 46rem;
+.next {
+  margin: 0 auto;
+  max-width: 44.5rem;
+  padding: 0 1.25rem;
 }
 
 #header {
-  margin-top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 1.25rem;
+  position: relative;
 }
 
-.title,
-#toctitle {
-  color: var(--dark-accent);
+p,
+dl,
+ul,
+ol {
+  margin: 0 0 1.25em;
 }
 
-a {
-  /* white-space: nowrap; */
+li {
+  margin-bottom: .4em;
 }
 
-img, iframe, video, audio {
+li > p,
+:is(td, th, dd) > p:last-child {
+  margin-bottom: 0;
+}
+
+img,
+video {
   max-width: 100%;
 }
 
-p {
-  font-weight: normal;
+/* fond blanc : les schémas transparents ont des traits noirs */
+img {
+  background: #fff;
+  color: #1a262a;
+  forced-color-adjust: none;
 }
 
-/* Taken out from book.css */
-dl dt {
-  margin-bottom: 0.3125em;
-  font-weight: bold;
+a {
+  color: var(--lien);
+  text-decoration-thickness: from-font;
+  text-underline-offset: .15em;
 }
-dl dd {
-  margin-bottom: 1.25em;
+
+a:visited {
+  color: var(--lien-visite);
+}
+
+a:hover {
+  text-decoration-thickness: .15em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 2px;
+}
+
+/* élément visé par l'adresse de la page */
+:target {
+  scroll-margin-top: 1rem;
+}
+
+:target:not(#content) {
+  background: var(--fond-cible);
+}
+
+/* 12.5 : lien d'évitement, visible à la prise de focus */
+a.evitement {
+  background: var(--titre);
+  color: var(--papier);
+  font-size: 1.25rem;
+  font-weight: 700;
+  left: 0;
+  outline-color: currentColor;
+  outline-offset: -5px;
+  padding: .75rem 1.25rem;
+  position: absolute;
+  top: 0;
+  z-index: 2; /* devant le titre et le sommaire */
+}
+
+a.evitement:not(:focus) {
+  clip-path: inset(50%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+#header > h1,
+h2,
+#toctitle {
+  font-family: "League Gothic", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1;
+}
+
+#header > h1,
+h2 {
+  color: var(--titre);
+}
+
+/* le cartouche de la couverture, posé sur ses facettes */
+#header > h1,
+#header > .details {
+  background: var(--papier);
+  border: .3rem solid var(--cadre);
+  margin: 0;
+  max-width: 34rem;
+  padding: 1.5rem;
+  z-index: 1;
+}
+
+#header > h1 {
+  font-size: clamp(2.75rem, 1.25rem + 8.5vw, 6rem);
+}
+
+#header::after {
+  aspect-ratio: 798 / 691;
+  background: url("facettes.svg") 0 0 / contain no-repeat;
+  content: "";
+  justify-self: end;
+  margin: -2.2rem 0 -.5rem;
+  width: 11rem;
+}
+
+#header > .details {
+  border-top: 0;
+  color: var(--encre-douce);
+  padding-block: .5rem;
+}
+
+h2 {
+  font-size: 3rem;
+  margin: 4.5rem 0 1.25rem;
+}
+
+/* la petite facette de la couverture */
+h2::before {
+  background: #569294;
+  content: "";
+  display: block;
+  height: .95rem;
+  margin: 0 0 .7rem .3rem;
+  transform: skewX(-30deg);
+  width: 2.2rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin: 2.5rem 0 .75rem;
+}
+
+h4 {
+  margin: 2rem 0 .5rem;
+}
+
+/* légendes */
+.title {
+  color: var(--encre-douce);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: .4rem;
+}
+
+#toc {
+  background: var(--sombre);
+  border-right: 1px solid var(--sombre-filet);
+  color: var(--sombre-encre);
+  color-scheme: dark; /* barre de défilement */
+  line-height: 1.4;
+  margin-top: 1.5rem;
+  max-height: 20rem;
+  order: 1; /* après les facettes */
+  overflow-y: auto;
+}
+
+#toctitle {
+  font-size: 2rem;
+  padding: 1.5rem 1.25rem .75rem;
+}
+
+/* chaîne vide : avec none, Safari ne les annonce plus comme des listes */
+:is(#toc, .next) ul {
+  list-style-type: "";
+  margin: 0;
+  padding: 0;
+}
+
+#toc li {
+  margin: 0;
+}
+
+.sectlevel1 > li {
+  border-top: 1px solid var(--sombre-filet);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: .35rem 0;
+}
+
+.sectlevel2 > li {
+  color: var(--sombre-accent);
+  font-size: .9375rem;
+  font-weight: 400;
+}
+
+#toc a {
+  color: inherit;
+  display: block;
+  padding: .25rem 1rem .25rem 1.25rem;
+}
+
+#toc .sectlevel2 a {
+  padding-left: 2.25rem;
+}
+
+#toc a:not(:hover) {
+  text-decoration: none;
+}
+
+/* section en cours de lecture : découpée dans le sommaire, avec un trait */
+#toc .active > a {
+  background: var(--papier);
+  border-left: .35rem solid var(--titre);
+  color: var(--encre);
+  font-weight: 700;
+  padding-left: .9rem;
+}
+
+#toc .sectlevel2 .active > a {
+  padding-left: 1.9rem;
+}
+
+#toc a:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -2px; /* sinon rogné par le défilement */
+}
+
+/* en em : le sommaire repasse au-dessus du texte si on agrandit les caractères */
+@media screen and (min-width: 64em) {
+  /* sur grand écran, le sommaire s'élargit pour rester contre le texte */
+  :root {
+    --largeur-sommaire: max(20rem, 50vw - 26rem);
+  }
+
+  body {
+    padding-left: var(--largeur-sommaire);
+  }
+
+  #header,
+  #content,
+  .next {
+    margin-left: 0;
+    max-width: 47.5rem;
+    padding-left: 3.5rem;
+    padding-right: 2rem;
+  }
+
+  #header {
+    padding-bottom: 7rem;
+    padding-top: 2.5rem;
+  }
+
+  #header::after {
+    bottom: 1rem;
+    margin: 0;
+    position: absolute;
+    right: 2rem;
+    width: 18rem;
+  }
+
+  #toc {
+    height: 100%;
+    left: 0;
+    margin: 0;
+    max-height: none;
+    padding-left: calc(var(--largeur-sommaire) - 20rem);
+    position: fixed;
+    top: 0;
+    width: var(--largeur-sommaire);
+  }
+}
+
+pre,
+code,
+kbd {
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  hyphens: none;
+}
+
+:not(pre) > code {
+  background: var(--fond-ligne);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font-size: .925em;
+  padding: .1em .3em;
+}
+
+/* 10.11 : les lignes trop longues passent à la ligne */
+pre {
+  font-size: .9375rem;
+  font-weight: 500;
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  white-space: pre-wrap;
+}
+
+pre:not(.prismjs) {
+  background: var(--sombre);
+  color: var(--sombre-encre);
+}
+
+pre:not(.prismjs) :is(span, b, kbd, mark) {
+  background: none;
+  color: var(--sombre-accent);
+}
+
+[data-bash-subs]::before {
+  content: attr(data-bash-subs) " ";
+}
+
+[data-bash-conum]::before {
+  content: "(" attr(data-bash-conum) ")";
+  font-weight: 700;
+}
+
+mark {
+  background: var(--fond-cible);
+  color: inherit;
+  font-weight: 700;
+}
+
+pre:not(.prismjs) mark {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.token:is(.keyword, .atrule, .selector, .tag, .instruction) {
+  color: var(--code-mot-cle);
+}
+
+.token:is(.keyword, .important) {
+  font-weight: 700;
+}
+
+.token:is(.string, .attr-value, .regex) {
+  color: var(--code-chaine);
+}
+
+.token:is(.number, .boolean, .constant) {
+  color: var(--code-nombre);
+}
+
+.token:is(.function, .class-name, .attr-name) {
+  color: var(--code-fonction);
+}
+
+.token:is(.comment, .doctype) {
+  color: var(--code-commentaire);
+}
+
+.token:is(.punctuation, .operator) {
+  color: var(--code-ponctuation);
+}
+
+/* onglet des blocs titrés, coupé en biais comme les facettes */
+.listingblock > .title,
+.exampleblock .title,
+td.content > .title {
+  background: var(--onglet, var(--encre-douce));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.4rem), calc(100% - 1.4rem) 100%, 0 100%);
+  color: var(--papier);
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding: .4rem 2.4rem .4rem 1rem;
+  width: fit-content;
+}
+
+/* renvois numérotés, du code vers sa liste d'explications */
+.conum,
+.colist li::marker {
+  color: var(--titre);
+  font-weight: 800;
+}
+
+.listingblock + .colist {
+  margin-top: -1rem;
+}
+
+.colist ol {
+  padding-left: 2rem;
+}
+
+/* barre d'actions sous les exemples : copier, exécuter */
+.interactive {
+  --interactive-background: var(--papier);
+  --interactive-bar: var(--papier);
+  --interactive-text: var(--encre);
+  --interactive-border: var(--encre-douce);
+  --interactive-accent: var(--lien);
+  --interactive-accent-text: var(--papier);
+  --interactive-error: var(--titre);
+}
+
+/* le cadre entoure déjà le bloc. #content : pour passer devant les styles du module */
+#content .interactive > * {
+  border: 0;
+  margin: 0;
+}
+
+#content .interactive > :is(.interactive-toolbar, .interactive-console) {
+  border-top: 2px solid var(--encre-douce);
+}
+
+/* une fois modifiable, le code perd la coupure des lignes longues */
+.interactive code {
+  overflow-wrap: anywhere;
+}
+
+.listingblock,
+.admonitionblock,
+.exampleblock,
+.quoteblock,
+.imageblock,
+.videoblock,
+table.tableblock {
+  margin: 1.75rem 0;
+}
+
+.admonitionblock {
+  --onglet: var(--lien);
+}
+
+.admonitionblock.tip {
+  --onglet: var(--astuce);
+}
+
+.admonitionblock:is(.warning, .caution) {
+  --onglet: var(--titre);
+}
+
+.listingblock,
+.admonitionblock > table,
+.exampleblock > .content {
+  border: 2px solid var(--onglet, var(--encre-douce));
+  overflow-wrap: anywhere; /* adresses longues */
+}
+
+/* un tableau de mise en forme : on le remet à plat pour que le filet traverse le cadre */
+.admonitionblock > table {
+  position: relative;
+}
+
+.admonitionblock > table,
+.admonitionblock > table > tbody,
+.admonitionblock > table > tbody > tr,
+.admonitionblock td.content {
+  display: block;
+}
+
+.admonitionblock td.icon {
+  left: 1rem;
+  padding: .5rem 0;
+  position: absolute;
+  z-index: 1; /* devant l'onglet */
+}
+
+.icon > .title {
+  font-size: 1.125rem;
+}
+
+.admonitionblock td.content {
+  padding: .5rem 1rem .6rem 2.85rem;
+}
+
+.admonitionblock td.content:has(> .title) {
+  padding: 0 1rem .85rem;
+}
+
+.exampleblock .title,
+td.content > .title {
+  font-size: 1.125rem;
+  margin: 0 -1rem .85rem;
+}
+
+td.content > .title {
+  padding-left: 2.85rem;
+}
+
+/* le fond clair du code ne va ni sur un onglet, ni dans le sommaire */
+:is(#toc, .listingblock > .title, td.content > .title) code {
+  background: none;
+  padding: 0;
+}
+
+.exampleblock > .content {
+  padding: 0 1rem .85rem;
+}
+
+.admonitionblock :last-child > p:last-child,
+.exampleblock .content > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+.RemarquePreTitre::after {
+  content: "•" / "";
+  padding-left: .35em;
+}
+
+.quoteblock {
+  color: var(--encre-douce);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+blockquote {
+  margin: 0;
+}
+
+.attribution {
+  font-size: 1rem;
+}
+
+:is(.imageblock, .videoblock) > .title {
+  font-weight: 400;
+  margin-top: .5rem;
+}
+
+.videoblock iframe {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  height: auto;
+  width: 100%;
+}
+
+table.tableblock {
+  border-collapse: collapse;
+  font-size: 1rem;
+  overflow-wrap: break-word;
+  width: 100%;
+}
+
+caption {
+  text-align: left;
+}
+
+table.tableblock :is(th, td) {
+  border-bottom: 1px solid var(--cadre);
+  padding: .5rem .5rem .5rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.tableblock thead th {
+  border-bottom: .25rem solid var(--encre-douce);
+}
+
+.hdlist {
+  margin: 1.25rem 0;
+}
+
+.hdlist > table {
+  border-spacing: 0;
+}
+
+.hdlist td {
+  overflow-wrap: anywhere;
+  padding: .25rem 0;
+  vertical-align: top;
+}
+
+.hdlist td.hdlist1 {
+  overflow-wrap: normal;
+  padding-right: 1rem;
 }
 
 dt,
-th.tableblock,
-td.content,
-div.footnote {
-  text-rendering: optimizeLegibility;
+.hdlist1 {
+  font-weight: 700;
 }
 
-.literalblock pre,
-.literalblock pre[class],
-.listingblock pre,
-.listingblock pre[class] {
-  overflow: auto;
-  word-wrap: break-word;
-}
-.literalblock pre.nowrap,
-.literalblock pre[class].nowrap,
-.listingblock pre.nowrap,
-.listingblock pre[class].nowrap {
-  overflow-x: auto;
-  white-space: pre;
-  word-wrap: normal;
+dd {
+  margin: .25em 0 1em 1.25rem;
 }
 
-.listingblock {
-  margin: 0 0 2em;
-}
-.listingblock > .content {
-  position: relative;
-}
-.listingblock > .title {
-  font-weight: bold;
-}
-.listingblock code[data-lang]::before {
-  display: none;
-  content: attr(data-lang);
-  position: absolute;
-  font-size: 0.75em;
-  top: 1em;
-  right: 1em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: #999;
-}
-.listingblock:hover code[data-lang]::before {
-  display: block;
-}
-.listingblock.terminal pre .command::before {
-  content: attr(data-prompt);
-  padding-right: 0.5em;
-  color: #999;
+@media (max-width: 40em) {
+  /* les largeurs écrites dans le HTML sont trop étroites ici */
+  table.tableblock col {
+    width: auto !important;
+  }
+
+  table.tableblock {
+    font-size: .9375rem;
+  }
+
+  table.tableblock :is(td, thead th) {
+    hyphens: auto;
+    min-width: 3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .hdlist :is(table, tbody, tr, td) {
+    display: block;
+  }
+
+  .hdlist td.hdlist2 {
+    padding-bottom: .75rem;
+  }
 }
 
-td.hdlist1,
-td.hdlist2 {
-  vertical-align: top;
-  padding-right: 0.625em;
-}
-td.hdlist1 {
-  font-weight: bold;
-}
-.literalblock + .colist,
-.listingblock + .colist {
-  margin-top: -1.5em;
-}
-.colist td:not([class]):first-child {
-  padding: 0.4em 0.75em 0 0.75em;
-  line-height: 1;
-  vertical-align: top;
-}
-.colist td:not([class]):first-child img {
-  max-width: none;
-}
-.colist td:not([class]):last-child {
-  padding: 0.25em 0;
+@media (max-width: 24em) {
+  /* quatre colonnes et plus : il faut bien couper les noms les plus longs */
+  table.tableblock:has(col:nth-child(4)) tbody th {
+    min-width: 5rem;
+    overflow-wrap: anywhere;
+  }
 }
 
-/* Custom classes */
+kbd {
+  border: 1px solid var(--cadre);
+  border-bottom-width: 3px;
+  font-size: .85em;
+  padding: .1em .4em;
+}
+
+.keyseq {
+  white-space: nowrap;
+}
 
 .line-through {
   text-decoration: line-through;
 }
 
-.RemarquePreTitre,
-#toctitle {
-  font-style: normal;
-  font-weight: bold;
-}
-  .RemarquePreTitre::after {
-    content: "•";
-    padding-left: 5px;
-  }
-.admonitionblock {
-}
-.admonitionblock > table,
-.exampleblock {
-  --commented: rgba(17, 17, 68, .65);
-  --border-radius-base: 8px;
-
-  background-color: #fafafa;
-  border: 1px solid var(--dark-shade);
-  border-left: none;
-  border-right: none;
-  margin: 1.5em 0;
-  padding: 1em;
-}
-.exampleblock .title {
-  font-weight: bold;
-}
-.icon .title {
-  font-size: 2em;
-}
-  .admonitionblock > table td.icon {
-    display: none;
-    vertical-align: middle;
-  }
-
-  @media screen and (min-width: 769px) {
-    .admonitionblock > table td.icon {
-      display: table-cell;
-    }
-  }
-
-  .admonitionblock > table td.icon {
-    padding-right: 1em;
-  }
-  .admonitionblock > table td.icon img {
-    max-width: none;
-  }
-
-.colist ol {
-  margin-left: 1.5em;  /* aligns with the listing edge */
-  padding-left: 0;
-  font-weight: bold;   /* makes it stand out more */
-}
-  .colist ol p {
-    margin: 0 0 .5em;
-  }
-.listingblock:not(.prismjs) pre,
-.language-bash.hljs {
-  background: #323232;
-  color: wheat;
-  margin: 0;
-  padding: 1rem;
-}
-.language-bash.hljs .hljs-built_in,
-.language-bash.hljs .hljs-builtin-name {
-  color: white;
-}
-.language-bash.hljs .hljs-string {
-  color: lightgreen;
-}
-.language-bash.hljs .hljs-variable {
-  color: lightskyblue;
-}
-.keyseq {
-  font-weight: normal;
-  white-space: nowrap;
-}
-.language-bash.hljs .keyseq {
-  color: white;
-}
-.language-bash.hljs kbd {
-  background: transparent;
-  box-shadow: none;
-  color: white;
-  font-size: 0.8em;
-  font-weight: bold;
-  padding: 0.1em 0.4em;
-}
-.listingblock pre.highlightjs,
-.listingblock pre.prismjs {
-  background-color: transparent;
-  margin: 0;
-  padding: 0;
-}
-.listingblock pre.highlightjs > code,
-.listingblock pre.prismjs {
-  border-left: 4px solid var(--dark-accent);
-  padding-left: 1em;
-  font-size: .8em;
-}
-.listingblock pre.highlightjs > code.language-bash {
-  border-left-color: limegreen;
-}
-.token.comment .conum {
-  font-weight: normal;
+.next {
+  margin-top: 4rem;
+  padding-bottom: 3rem;
 }
 
-.hdlist .hdlist1 {
-  text-align: right;
-  white-space: nowrap;
+.next ul {
+  border-top: .25rem solid var(--encre-douce);
+  padding-top: 1.25rem;
 }
 
-td > p:first-child {
-  margin-top: 0;
-}
-
-.hljs-comment {
-  font-style: normal !important;
-}
-
-#toc.toc2 a {
-  text-decoration: none;
-  white-space: normal;
-}
-  #toc.toc2 a:hover,
-  #toc.toc2 a:focus {
-    text-decoration: underline;
-  }
-
-#toc.toc2 ul {
-  list-style: none;
-}
-
-  #toc.toc2 > ul {
-    padding-left: 0;
-  }
-
-  #toc.toc2 ul ul {
-    padding-left: 1em;
-  }
-
-@media screen and (min-width: 769px) {
-  body {
-    padding-left: 25vw !important;
-  }
-
-  #header,
-  #content,
-  #footer {
-    margin-left: 0;
-  }
-
-  #toc.toc2 {
-    height: 100%;
-    left: 0;
-    max-width: 20vw;
-    overflow: auto;
-    padding: 1rem;
-    position: fixed;
-    top: 0;
-    z-index: 1000;
-  }
-
-  #toc.toc2 > ul {
-    font-size: 0.85em;
-  }
-
-  #toc li.active > a[href^="#"],
-  [id]:target {
-    background: #ffc;
-  }
-}
-
-.admonitionblock.context-callout > table {
-  border-width: 5px;
-  border-color: var(--brand-color);
+.next a {
+  display: inline-block;
+  padding-block: .2rem;
 }

@@ -17,20 +17,7 @@ module.exports = function hashScrollExtension () {
     script.onload = () => new MenuSpy(document.querySelector('#toc'), {enableLocationHash: false});
     d.body.appendChild(script);
   });
-})(document);</script>
-<style type="text/css">
-#toc li.active > a[href^="#"] {
-  font-weight: bold;
-}
-#toc li.active > a[href^="#"]::before {
-  content: "▶ ";
-  display: inline-block;
-  position: absolute;
-  margin-left: -1.2em;
-  font-size: .8em;
-  margin-top: 3px;
-}
-</style>`;
+})(document);</script>`;
     });
   });
 };

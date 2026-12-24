@@ -508,7 +508,7 @@ Nous avons évoqué les <<../chapter-03/index.adoc#primitives,primitives ECMAScr
 Les modules font partie des fonctionnalités tant attendues.
 
 .Utilisation des modules ECMAScript dans un navigateur web (ici, Safari pour macOS)
-image::images/module-import.png[width="85%"]
+image::images/module-import.png["La page affiche OK ; le débogueur montre script-import.js, qui importe la fonction log depuis dom-log.js",width="85%"]
 
 L'attribut `type="module"` sert à maintenir une compatibilité entre les scripts
 classiques et les modules ECMAScript.
@@ -693,7 +693,7 @@ Nous illustrerons cette évolution au travers d'un exemple relativement simple :
 une balise HTML affichant l'heure dont nous actualisons le contenu toutes les secondes.
 
 .Résultat de l'exemple développé dans les sections suivantes
-image::images/modules-time.png[width="85%"]
+image::images/modules-time.png["La page affiche 12:41:47, suivi du mot impair en bleu ; l'inspecteur montre la balise time correspondante",width="85%"]
 
 [TIP]
 .[RemarquePreTitre]#Documentation# jQuery
@@ -962,7 +962,7 @@ respectives :
 - [URL]#https://addons.mozilla.org/firefox/addon/react-devtools/#
 
 .React Developer Tools
-image::images/react-devtools.png[width="85%"]
+image::images/react-devtools.png["Onglet React des outils de développement : le composant DateInterval, la balise time qu'il contient et son état",width="85%"]
 ====
 
 [[io]]
@@ -993,7 +993,7 @@ L'implémentation côté serveur est basée sur un serveur
 <<../chapter-07/index.adoc#,chapitre{nbsp}7>>.
 
 .Résultat attendu dans les exemples des sections suivantes
-image::images/io-example.png[width="85%"]
+image::images/io-example.png["Page web titrée Liste de noms générés par le serveur : un nom et son heure s'ajoutent en tête toutes les deux secondes",width="85%"]
 
 [TIP]
 .[RemarquePreTitre]#Remarque# Node, mais pas{nbsp}que
@@ -1048,7 +1048,7 @@ include::{sourceDir}/io/fetch-client.js[]
 <3> Une fois le décodage terminé, le résultat de la requête HTTP est mis à disposition – ici, sous forme de chaîne de caractères.
 
 .Traces réseau d'appels successifs à fetch() ; chacun résultant en une nouvelle requête{nbsp}HTTP
-image::images/fetch-frames.png[width="85%"]
+image::images/fetch-frames.png["Onglet Network : huit requêtes new-users distinctes, lancées l'une après l'autre",width="85%"]
 
 L'implémentation d'une ressource HTTP côté serveur s'effectue simplement
 en retournant une réponse lors d'une requête.
@@ -1115,7 +1115,7 @@ le navigateur courant.
 <2> Fonction appelée à chaque fois que le serveur transmet un message au client.
 
 .Plusieurs messages peuvent être transmis par le biais d'une seule connexion HTTP avec _EventSource_
-image::images/eventsource-frames.png[width="85%"]
+image::images/eventsource-frames.png["Onglet Network : une seule requête new-users reste ouverte et reçoit un nom toutes les deux secondes",width="85%"]
 
 L'implémentation d'_EventSource_ demande un peu d'efforts côté serveur, mais ne
 nécessite pas de framework particulier.
@@ -1167,7 +1167,7 @@ include::{sourceDir}/io/websocket-client.js[]
 <3> Réaction à un message émis par le serveur.
 
 .Trame de messages envoyés par le client (sur fond vert) et par le serveur
-image::images/websocket-frames.png[width="85%"]
+image::images/websocket-frames.png["Onglet Network : dans la connexion users, chaque message getName du client est suivi d'un nom envoyé par le serveur",width="85%"]
 
 L'implémentation côté serveur est légèrement plus compliquée qu'avec
 _EventSource_ pour la simple et bonne raison que _Websocket_ est une surcouche
@@ -1983,7 +1983,7 @@ $ npm run test:node
 ----
 
 .Extrait de la sortie de la commande npm{nbsp}run{nbsp}test:node
-image::images/mocha-react.png[width="80%"]
+image::images/mocha-react.png["Neuf tests cochés en vert, répartis entre ButtonCount, DateInterval, isOdd et countWords",width="80%"]
 
 
 [TIP]
@@ -2314,7 +2314,7 @@ pour de nombreux besoins – dont Node ([URL]#https://docs.travis-ci.com/user/la
 et y{nbsp}compris pour se connecter à des bases de données PostgreSQL ou MariaDB.
 
 .Écran de paramétrage des variables d'environnement secrètes sur Travis{nbsp}CI
-image::images/travis-ci-encrypted-env.png[width="85%"]
+image::images/travis-ci-encrypted-env.png["La valeur de BROWSER_STACK_ACCESS_KEY est masquée ; celle de BROWSER_STACK_USERNAME, en cours d'ajout, sera visible dans les logs",width="85%"]
 ====
 
 == Conclusion
