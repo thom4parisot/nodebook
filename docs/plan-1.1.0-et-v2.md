@@ -145,6 +145,23 @@ assert.deepEqual(notes.toSorted(croissant), [1, 2, 10]); // <2>
 - **Un exercice gratuit** : le même fichier peut s'afficher avec `'?'` à la place de la valeur attendue. Le lecteur prédit, exécute, et l'erreur de Node donne la réponse.
 - **Deux pièges à connaître.** Une assertion placée dans un rappel jamais appelé passe pour réussie. Et `deepEqual` juge égales deux dates `Temporal` différentes : il faut comparer leur texte.
 
+### Des espaces insécables automatiques
+
+**Décidé** : en v2, plus aucun `{nbsp}` écrit à la main. La construction les pose, comme elle le fait déjà devant `?`, `!`, `:` et `;` (`src/asciidoctor-microtypography-french.js`).
+
+Le livre en compte 1 737, faciles à oublier et impossibles à relire à l'œil nu :
+
+| Où | Combien |
+|---|---|
+| Devant le dernier mot d'une phrase, ou un mot court | environ 740 |
+| Devant du code | environ 520 |
+| Autour d'un nombre (`chapitre 4`, `5 %`) | environ 410 |
+| Ailleurs | environ 60 |
+
+- **Poser le caractère lui-même, et non `{nbsp}`.** Asciidoctor met en forme avant de remplacer `{nbsp}` : l'accolade l'empêche de reconnaître le code qui suit, sans erreur. Avec le vrai caractère, un seul accent grave suffit (essayé).
+- **Couvrir aussi les titres et les tableaux**, que la règle actuelle ignore.
+- **Le dernier mot d'une phrase** est une affaire de mise en page : regarder d'abord ce que le CSS sait faire (`text-wrap: pretty`), et garder la règle pour le papier.
+
 ## Ce que toi seul peux faire
 
 | Quoi | Quand |
