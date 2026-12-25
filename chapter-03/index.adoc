@@ -781,7 +781,7 @@ include::{sourceDir}/regexp/syntax.js[]
 <3> Affiche `["75015 Paris"]`.
 <4> Affiche `["75015 Paris"]` – l'option{nbsp}``i`` évite de préciser l'ensemble{nbsp}``A-Z``.
 <5> Affiche `["92410 Ville"]` – capture les caractères jusqu'à ce que la condition ne soit plus remplie en rencontrant le trait d'union{nbsp}(`-`).
-<6> Affiche `["92410 Ville-d'Avray"]`.
+<6> Affiche `+["92410 Ville-d'Avray"]+`.
 
 D'autres opérateurs délimitent notre recherche :
 
@@ -1221,7 +1221,7 @@ include::{sourceDir}/functions/base.js[]
 L'exemple précédent nous indique qu'une fonction se découpe en trois parties :
 
 Les *arguments*::
-  C'est la partie à gauche de la flèche{nbsp}(`=>`).
+  C'est la partie à gauche de la flèche{nbsp}(`+=>+`).
   Les arguments sont séparés par des virgules.
 Le *corps*::
   C'est la partie entre accolades.
@@ -1368,15 +1368,15 @@ Une première manière d'y parvenir est d'utiliser la méthode `concat()` :
 ----
 include::{sourceDir}/array/concat.js[]
 ----
-<1> Affiche `["Athos", "Porthos", "Aramis", "d'Artagnan", "Albert"]`.
+<1> Affiche `+["Athos", "Porthos", "Aramis", "d'Artagnan", "Albert"]+`.
 
 Cette méthode _crée un nouveau tableau_ à partir de deux autres passés en paramètres.
 
 [NOTE]
-.[RemarquePreTitre]#Alternative# Opérateur{nbsp}``...``{nbsp}(_spread_)
+.[RemarquePreTitre]#Alternative# Opérateur{nbsp}``+...+``{nbsp}(_spread_)
 ====
 indexterm:[opérateur, spread]
-Une autre manière de faire est d'utiliser l'opérateur `...`
+Une autre manière de faire est d'utiliser l'opérateur `+...+`
 (aussi appelé <<array-destructuring,spread>>) pour éclater plusieurs tableaux et
 les rassembler dans un autre :
 
@@ -1385,7 +1385,7 @@ les rassembler dans un autre :
 ----
 include::{sourceDir}/array/spread.js[]
 ----
-<1> Affiche `["Athos", "Porthos", "Aramis", "d'Artagnan", "Albert"]`.
+<1> Affiche `+["Athos", "Porthos", "Aramis", "d'Artagnan", "Albert"]+`.
 
 ====
 
@@ -1423,7 +1423,7 @@ On y découvre plusieurs manières d'écrire des boucles sur un tableau :
   On affecte une variable avec chaque élément (opérateur `of`) du tableau.
   Les expressions situées entre accolades sont exécutées pour
   chaque élément du tableau.
-`forEach(element => expression)`::
+`+forEach(element => expression)+`::
   La méthode `forEach` applique une <<anonymous-function,fonction anonyme>>
   pour chaque élément du tableau.
 indexterm:[fonction, anonyme]
@@ -1671,7 +1671,7 @@ include::{sourceDir}/array/destructuring.js[]
 <2> Affiche `"mardi"`.
 <3> Affiche `"mercredi"` – l'utilisation des virgules sans variable a permis de _sauter_ des positions dans la décomposition.
 
-La décomposition se combine agréablement avec l'opérateur `...` (_rest_).
+La décomposition se combine agréablement avec l'opérateur `+...+` (_rest_).
 Il accumule le reste des éléments dans une variable, sous forme de tableau.
 errata:[Dans une décomposition, l'opérateur `\...` s'appelle _rest_, et non _spread_.]
 
@@ -1758,7 +1758,7 @@ include::{sourceDir}/object/destructuring.js[]
 <2> Affiche `"Francine"` – on a décomposé puis renommé la clé `first_name` en une nouvelle variable : `prenom`.
 <3> Affiche `false` – on a décomposé la clé `is_admin` et, comme elle n'existe pas, on a spécifié la valeur par défaut `false`, au lieu de `undefined`.
 
-La décomposition se combine agréablement avec l'opérateur `...` (_rest_).
+La décomposition se combine agréablement avec l'opérateur `+...+` (_rest_).
 Il accumule _le reste_ des éléments dans une variable, sous forme d'objet.
 
 [source%interactive,javascript]
@@ -2350,7 +2350,7 @@ include::{sourceDir}/promise/then-catch.js[]
 <2> Utilisation de la forme compacte de `then()` avec deux _callbacks_ : un de succès (associé à `resolve()`) et un d'échec (associé à `reject()`).
 <3> On crée une nouvelle promesse, avec une date calée une seconde plus tard.
 <4> Affiche `"le nombre de secondes est impair :-)"` puisque la résolution est positive.
-<5> Affiche `"le nombre de secondes n'est pas impair :-("` puisque la résolution est négative.
+<5> Affiche `"le nombre de secondes n\'est pas impair :-("` puisque la résolution est négative.
 
 [NOTE]
 .[RemarquePreTitre]#Histoire# Standard `Promise/A+`

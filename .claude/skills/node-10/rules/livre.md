@@ -75,7 +75,8 @@ Sur le web, c'est une note à côté du passage ; dans le livre papier, une lign
 - `indexterm:[…]` placé juste avant une liste la transforme en paragraphe. Laisser une ligne vide entre les deux.
 - Un renvoi vise un identifiant existant : `<<fs,le module fs>>` dans la page, `<<../chapter-05/index.adoc#modules,modules{nbsp}``npm``>>` vers un autre chapitre. La construction ne signale que ceux de la page (`possible invalid reference`), et sans échouer : lancer aussi [`renvois.js`](../scripts/renvois.js).
 - Une nouvelle ancre `[[nom]]` se pose devant un paragraphe si le titre n'en a pas : l'identifiant du titre, déjà utilisé par des liens, reste en place. Vérifier que le nom n'existe pas dans un autre chapitre, car le livre complet les réunit.
-- Deux accents graves (``` ``code`` ```) et deux tirets bas (`__mot__`) quand le mot touche un `{nbsp}`.
+- Deux accents graves (``` ``code`` ```) et deux tirets bas (`__mot__`) quand le mot touche un `{nbsp}` : Asciidoctor met en forme avant de remplacer `{nbsp}`, et une accolade juste avant le signe l'en empêche.
+- Les accents graves ne protègent pas les caractères : `--` devient « — », `=>` devient « ⇒ », `...` devient « … » et l'apostrophe s'arrondit. Quand ils font partie du code, écrire `` `+.btn--small+` ``.
 - Une adresse s'écrit `[URL]#https://exemple.fr#`.
 
 ## Les adresses
