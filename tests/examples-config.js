@@ -413,6 +413,10 @@ module.exports = {
   'chapter-08/examples/prompt/validate.js': {
     skip: true
   },
+  'chapter-08/examples/options/defaults.js': {
+    args: '--fast',
+    stdout: /country: 'FR'/
+  },
   'chapter-08/examples/options/timezone.js': {
     args: 'Europe/Paris',
     stdout: /\d{2}:\d{2}/
