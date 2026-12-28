@@ -5,7 +5,7 @@ module.exports = function(config) {
     frameworks: ['browserify', 'mocha', 'fixture'],
 
     files: [
-      //'https://cdn.polyfill.io/v2/polyfill.min.js',  // <1>
+      //'examples/polyfills.js',                       // <1>
       'examples/tests-browser/**/*.js',                // <2>
       'examples/tests/**/*.js',
       'examples/tests-browser/**/*.html',              // <3>
