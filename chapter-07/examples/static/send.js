@@ -7,9 +7,10 @@ const router = require('find-my-way')();
 
 const staticFiles = (request, response, params) => {
   const pathname = params['*'];               // <2>
-  const filename = join(__dirname, 'files', pathname);
+  const root = join(__dirname, 'files');
 
-  send(request, filename).pipe(response);     // <3>
+  send(request, pathname, {root})             // <3>
+    .pipe(response);
 };
 
 router.get('/files/*', staticFiles);          // <1>
