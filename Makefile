@@ -1,5 +1,4 @@
 BUILD_DIR=dist
-GIT_REPO=oncletom/nodebook
 
 ADOC_FILES := $(wildcard **/index.adoc foreword/*.adoc)
 HTML_FILES := $(ADOC_FILES:%.adoc=$(BUILD_DIR)/%.html)
