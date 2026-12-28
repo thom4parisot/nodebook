@@ -1,0 +1,95 @@
+# Vérifie que les exemples fonctionnent et que le livre se construit,
+# avec la version de Node pour laquelle il est écrit, sous Linux et Windows.
+name: Tests
+
+on:
+  push:
+    # Sur v1, deploy.yml lance ces tests, puis publie le site construit ici.
+    branches-ignore: [ v1 ]
+  pull_request:
+    branches: [ v1 ]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  node-10:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SHARP_IGNORE_GLOBAL_LIBVIPS: 1
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        # Les vidéos du chapitre 9 : utiles seulement au site publié.
+        lfs: ${{ github.ref == 'refs/heads/v1' }}
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '10'
+        cache: npm
+        cache-dependency-path: '**/package-lock.json'
+
+    - name: Installer le livre et les exemples
+      run: |
+        npm ci
+        npm run install:all
+
+    - name: Tester les exemples et relire le code
+      run: npm test
+
+    - name: Construire le site
+      run: make build-html
+
+    - name: Garder le site pour deploy.yml et publish.yml
+      if: github.ref == 'refs/heads/v1' || github.ref_type == 'tag'
+      uses: actions/upload-artifact@v7
+      with:
+        name: site
+        path: dist
+        if-no-files-found: error
+        retention-days: 7
+
+    - name: Construire les versions DocBook et ODT
+      run: |
+        npm run build:docbook
+        npm run build:odt
+
+    - name: Vérifier que le XML est bien formé
+      run: |
+        sudo apt-get update --quiet
+        sudo apt-get install --no-install-recommends --yes libxml2-utils
+        xmllint --noout dist/book.xml dist/book.fodt
+
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      SHARP_IGNORE_GLOBAL_LIBVIPS: 1
+      # Les commandes de package.json sont écrites pour bash, pas pour cmd.exe.
+      npm_config_script_shell: C:\Program Files\Git\bin\bash.exe
+
+    steps:
+    # Un exemple compte ses propres octets : garder les fins de ligne du dépôt.
+    - run: git config --global core.autocrlf false
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '10'
+        cache: npm
+        cache-dependency-path: '**/package-lock.json'
+
+    - name: Installer le livre et les exemples
+      run: |
+        npm ci
+        npm run install:all
+
+    - name: Tester les exemples et relire le code
+      run: npm test
+
+    - name: Construire le site
+      run: npm run build:html

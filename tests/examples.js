@@ -23,8 +23,10 @@ examples
   .filter(serverSide)
   .filter(nodeModules)
   .forEach(FILE => {
-    test(FILE, {timeout: 1000}, t => {
-      const {[FILE]:config=DEFAULT_CONFIG} = EXTRAS;
+    test(FILE, t => {
+      const extras = Object.assign({}, EXTRAS[FILE]);
+      // `win32: {…}` remplace ce qui change sous Windows
+      const config = Object.assign({}, DEFAULT_CONFIG, extras, extras[platform]);
       let nodeArgs = '';
 
       if (config.skip) {
@@ -54,8 +56,7 @@ examples
       }
 
       if (config.stdout) {
-        // runs win32 specific tests or default platforms
-        p.stdout.match(config[`${platform}stdout`] || config.stdout);
+        p.stdout.match(config.stdout);
       }
 
       config.stderr

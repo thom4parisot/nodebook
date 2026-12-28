@@ -8,9 +8,11 @@ const yargs = require('yargs');
 
 updateNotifier(pkg)
   .then(update => {
-    if (update) {
-      console.log('🙂 Une nouvelle version de \x1B[32;1mnodebook\x1B[0m est disponible.');
-      console.log('👉 Tape \x1B[33;1mnpm install --global nodebook\x1B[0m pour l\'installer.');
+    // la 2e édition est un autre livre : on ne propose que les révisions de celui-ci
+    if (update && update.latest.startsWith('1.')) {
+      // sur stderr, pour ne pas perturber `cd $(nodebook dir …)`
+      console.error('🙂 Une nouvelle version de \x1B[32;1mnodebook\x1B[0m est disponible.');
+      console.error('👉 Tape \x1B[33;1mnpm install --global nodebook@1\x1B[0m pour l\'installer.');
     }
   })
   .catch(err => err)

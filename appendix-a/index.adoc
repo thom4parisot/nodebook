@@ -26,6 +26,15 @@ include::../docs/tip-versions.adoc[]
 include::../docs/tip-examples.adoc[]
 
 
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# Modules obsolètes
+====
+`npm` signale désormais comme obsolètes les modules _csswring_, _elasticsearch_,
+_google-closure-compiler-js_, _istanbul_, _levelup_ et _uglify-es_.
+Le développement de _karma_ est aussi arrêté depuis avril{nbsp}2023.
+Ils s'installent toujours, mais ne reçoivent plus de nouveautés.
+====
+
 == Boîte à outils du quotidien
 
 Ces modules répondent à des besoins quotidiens, pour travailler plus rapidement
@@ -120,7 +129,7 @@ include::{sourceDir}/eventemitter3.js[]
 <4> N'affiche rien, l'événement étant désormais déconnecté.
 
 
-[[dev]]
+[#{chapterId}-dev]
 == Pendant le développement
 
 === debug
@@ -306,7 +315,7 @@ une variable de tout caractère ambigu ou qui ne serait pas attendu.
 include::{sourceDir}/sanitize-filename.js[]
 ----
 <1> Affiche `aucun-problème.txt`.
-<2> Affiche `+.....sshid_rsa+` – les caractères{nbsp}``/`` sont nettoyés car il permettrait de créer des chemins compromettants pour l'application ou le système d'exploitation.
+<2> Affiche `+.....sshid_rsa+` – les caractères{nbsp}``/`` sont nettoyés car ils permettraient de créer des chemins compromettants pour l'application ou le système d'exploitation.
 
 === helmet
 indexterm:[module npm, helmet]
@@ -430,7 +439,7 @@ Le niveau de sévérité de chaque règle est représenté par un identifiant :
 
 Certaines règles demandent ou acceptent des arguments supplémentaires.
 Elles sont toutes documentées sur le site web du projet :
-[URL]#http://eslint.org/docs/rules/#.
+[URL]#https://eslint.org/docs/rules/#.
 
 [NOTE]
 .[RemarquePreTitre]#Documentation# Règles personnalisées
@@ -549,11 +558,11 @@ _UglifyJS_ s'utilise en ligne de commande ou comme un module{nbsp}Node.
 === postcss
 indexterm:[module npm, postcss]
 
-_PostCSS_ ([URL]#https://npmjs.com/postcss#) est une optimiseur CSS modulaire.
+_PostCSS_ ([URL]#https://npmjs.com/postcss#) est un optimiseur CSS modulaire.
 Cet outil est construit autour d'un parseur CSS, d'un arbre syntaxique
 et d'un compilateur de texte.
 C'est la même recette qui a participé au succès et à la richesse fonctionnelle
-d'outils comme <<uglify-js2,UglifyJS>> et <<eslint,ESLint>>.
+d'outils comme <<uglify_es,UglifyJS>> et <<eslint,ESLint>>.
 
 Avec une ou plusieurs extension(s), vous basculez d'un optimiseur de code
 vers la possibilité de créer votre propre préprocesseur, comme{nbsp}Sass !
@@ -682,6 +691,14 @@ $ ../node_modules/.bin/lessc stylesheet.less
 indexterm:[module npm, node-sass]
 indexterm:[Sass]
 
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# node-sass
+====
+Le module _node-sass_ n'est plus maintenu depuis juillet{nbsp}2024.
+Il est remplacé par Dart{nbsp}Sass : c'est lui qu'il est recommandé d'utiliser,
+avec le module{nbsp}npm _sass_ (version{nbsp}1.49.0 pour Node{nbsp}10).
+====
+
 _sass_ ([URL]#https://npmjs.com/node-sass#) est un autre préprocesseur CSS.
 Il est issu du monde Ruby et est désormais tout aussi puissant dans Node
 grâce à _LibSass_, un module rapide et portable écrit en{nbsp}{cpp}.
@@ -705,7 +722,7 @@ au <<../chapter-09/index.adoc#,chapitre{nbsp}9>>.
 indexterm:[ECMAScript, conversion]
 indexterm:[module npm, babel]
 
-_babel_ ([URL]#https://npmjs.com/babel#) est un outil qui permet de passer
+_babel_ ([URL]#https://npmjs.com/package/@babel/core#) est un outil qui permet de passer
 d'une version d'ECMAScript à une autre, fonctionnalité par fonctionnalité.
 C'est un outil indispensable pour écrire un code moderne et le faire
 fonctionner dans des navigateurs anciens.
@@ -726,7 +743,7 @@ Le code est tellement propre que nous pouvons arrêter d'utiliser TypeScript
 du jour au lendemain et travailler sur le code qu'il aura généré sans aucun problème.
 
 
-[[fs]]
+[#{chapterId}-fs]
 == Gérer des fichiers
 indexterm:[module, fs]
 
@@ -895,6 +912,13 @@ clés/valeurs distribuées et performantes.
 include::{sourceDir}/redis.js[]
 ----
 
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# hiredis
+====
+Ce module est abandonné et son dépôt est archivé depuis novembre{nbsp}2019.
+Le module _redis_ ne l'utilise plus par défaut depuis sa version{nbsp}2.6.
+====
+
 _hiredis_ ([URL]#https://npmjs.com/hiredis#) est un pilote {cpp} qui
 augmente les performances de connexion à une base de données{nbsp}__redis__.
 
@@ -906,7 +930,7 @@ simplifier la connexion à une base de données Elasticsearch.
 Une base de ce type est particulièrement adaptée à l'indexation des données,
 pour des recherches performantes et complexes.
 
-[[cli]]
+[#{chapterId}-cli]
 == Ligne de commande
 indexterm:[application en ligne de commande]
 indexterm:[terminal]
@@ -936,6 +960,13 @@ d'erreur de frappe.
 === caporal
 indexterm:[module npm, caporal]
 
+[NOTE]
+.[RemarquePreTitre]#Nouveau nom# caporal
+====
+Depuis sa version{nbsp}2, publiée en juin{nbsp}2020, ce module s'appelle `@caporal/core`.
+`npm install caporal` installe toujours la version{nbsp}1, qui n'évolue plus.
+====
+
 _caporal_ ([URL]#https://npmjs.com/caporal#) est un framework complet
 pour bâtir des applications en ligne de commandes.
 Il gère les classiques arguments et options ainsi que les sous-commandes,
@@ -956,11 +987,11 @@ _supports-color_ ([URL]#https://npmjs.com/supports-color#) vérifie
 si le contexte d'exécution du programme en ligne de commande
 supporte les couleurs.
 
-Cela nous évite d'envoyer des codes ANSI, qui, seraient affichés
+Cela nous évite d'envoyer des codes ANSI, qui seraient affichés
 au lieu d'être interprétés comme des couleurs.
 
 
-[[webapp]]
+[#{chapterId}-webapp]
 == Applications{nbsp}web
 indexterm:[application web]
 
@@ -978,9 +1009,16 @@ Il se focalise sur la simplicité de l'expérience de développement et sur
 de hautes performances.
 Il sait valider les données sortantes à l'aide de schémas.
 
+[NOTE]
+.[RemarquePreTitre]#Nouveau nom# point-of-view
+====
+Depuis juin{nbsp}2022, ce module s'appelle `@fastify/view`.
+L'ancien nom n'évolue plus.
+====
+
 Pour aller au-delà des données, il se combine avec le module _point-of-view_
 ([URL]#https://npmjs.com/point-of-view#).
-Vous avez ainsi accès à l'utilisation de <<templating,modules de templating>>.
+Vous avez ainsi accès à l'utilisation de <<{chapterId}-templating,modules de templating>>.
 
 === passport
 indexterm:[module npm, passport]
@@ -1031,7 +1069,7 @@ include::{sourceDir}/faye.js[]
 Cet exemple de serveur minimaliste expose un point d'entrée auquel on peut accéder
 via le client _Faye_, dans un navigateur ou via un autre script{nbsp}Node.
 
-Tout message émit par un client sera relayé auprès des autres clients
+Tout message émis par un client sera relayé auprès des autres clients
 connectés.
 
 === swagger-client
@@ -1044,7 +1082,7 @@ des requêtes et des réponses HTTP en fonction de schémas qui répondent
 Cette spécification permet entre autres de gérer automatiquement les routes
 de notre application pour nous concentrer sur le code qui génère les données de sortie.
 
-[[templating]]
+[#{chapterId}-templating]
 == Modules front-end et templating
 indexterm:[application web, gabarit de présentation (template)]
 indexterm:[application front-end]
@@ -1149,13 +1187,13 @@ include::{sourceDir}/template.jsx[]
 indexterm:[module npm, storybook]
 indexterm:[module npm, react]
 
-_storybook_ ([URL]#https://github.com/storybooks/storybook#) complète <<react,React>>
+_storybook_ ([URL]#https://github.com/storybookjs/storybook#) complète <<react,React>>
 et d'autres frameworks de _templating_ en créant un catalogue de composants
 auto-documentés.
 Les composants sont affichés en même temps que le code nécessaire pour les utiliser
 dans une autre application.
 
-[[testing]]
+[#{chapterId}-testing]
 == Tester notre code
 indexterm:[test]
 indexterm:[module, assert]
@@ -1187,7 +1225,7 @@ indexterm:[module npm, chai]
 indexterm:[test, assertion]
 
 _chai_ ([URL]#https://npmjs.com/chai#) est une bibliothèque poussée d'assertions.
-Son mécanisme chaîne permet de quasiment écrire des phrases pour exprimer
+Son mécanisme chaîné permet de quasiment écrire des phrases pour exprimer
 l'intention des choses à vérifier.
 
 [source,javascript]
@@ -1290,6 +1328,14 @@ nano-ordinateurs, réfrigérateurs et autres ampoules connectées.
 === nitrogen
 indexterm:[module npm, nitrogen]
 
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# nitrogen
+====
+Depuis septembre{nbsp}2025, le nom `nitrogen` désigne sur{nbsp}``npm`` un tout autre module,
+un générateur de code pour React{nbsp}Native.
+`npm install nitrogen` n'installe donc plus la bibliothèque décrite ici.
+====
+
 _nitrogen_ ([URL]#https://npmjs.com/nitrogen#) gère les interactions entre
 différents périphériques, sur un même réseau local et à travers Internet.
 
@@ -1346,6 +1392,14 @@ Auparavant, les outils étaient difficilement automatisables.
 
 === a11y
 indexterm:[module npm, a11y]
+
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# a11y
+====
+Le dépôt de ce module est archivé depuis juillet{nbsp}2020 et l'outil repose sur
+_PhantomJS_, abandonné en{nbsp}2018.
+Sur un système Linux récent, la commande ci-dessous s'arrête sur une erreur.
+====
 
 _a11y_ ([URL]#https://npmjs.com/a11y#) est un automate d'inspection de pages web.
 Il détecte des problèmes de contrastes, de calques qui masquent du contenu

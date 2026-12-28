@@ -1,70 +1,57 @@
-# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
-
-# This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-name: Build and deploy
+# Publie la v1 du livre sur https://apprendre-nodejs.fr/v1/, chez Deuxfleurs :
+# à chaque changement de la branche v1, ou à la main (onglet « Actions »).
+name: Déploiement
 
 on:
   push:
     branches: [ v1 ]
-    paths:
-    - foreword/**/*
-    - chapter-*/**/*
-    - appendix-*/**/*
-    - '*.adoc'
-    - .github/workflows/deploy.yml
-    - 'src/*'
-    - '**/*/package{-lock}.json'
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: Lister ce qui changerait, sans rien envoyer ni effacer
+        type: boolean
+
+permissions:
+  contents: read
+
+# Un seul déploiement à la fois. Les essais ont leur propre file : GitHub ne
+# garde qu'une exécution en attente, un essai annulerait un vrai déploiement.
+concurrency:
+  group: ${{ inputs.essai && 'essai' || 'deploiement' }}-${{ github.ref }}
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  # Teste les exemples, construit le livre avec Node 10 et garde le site obtenu.
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  deploiement:
+    needs: tests
+    # À la main, on peut lancer ce workflow depuis une autre branche : sans effet.
+    if: github.ref == 'refs/heads/v1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment:
       name: apprendre-nodejs.fr/v1
       url: https://apprendre-nodejs.fr/v1/
+
     steps:
-
-    # Setup
-    - uses: actions/checkout@v2
-    - uses: actions/setup-node@v2
+    - uses: actions/download-artifact@v8
       with:
-        node-version: '10'
-        cache: npm
-    - name: apt install
-      run: sudo apt install libxml2-utils --no-install-recommends --yes
-    - name: npm install
+        name: site
+        path: site/v1
+
+    # dxfl remplace tout le site : la page d'accueil, à la racine, repart avec.
+    # Quand la v2 sera en ligne, il faudra l'envoyer aussi : d'ici là, on s'arrête.
+    - name: Reprendre la page d'accueil du site
       run: |
-        npm ci
-        npm run install:all
+        curl --fail --silent --show-error https://apprendre-nodejs.fr/ --output site/index.html
+        if curl --fail --silent https://apprendre-nodejs.fr/v2/ --output /dev/null; then
+          echo '::error::La v2 est en ligne : ce déploiement l’effacerait.'
+          exit 1
+        fi
+
+    - name: Envoyer le site avec dxfl
+      run: npx --yes dxfl@0.7.2 deploy apprendre-nodejs.fr site ${{ inputs.essai && '--dry-run' || '--yes' }}
       env:
-        SHARP_IGNORE_GLOBAL_LIBVIPS: 1
-
-    # Test
-    - name: test
-      run: |
-        ./bin/cli.js --help
-        npm test
-        make build-html
-        make build-odt
-        xmllint --noout dist/book.fodt 2>&1
-      env:
-        DEBUG: tape-spawn
-
-    # Build
-    - name: build
-      run: |
-        git-lfs pull
-        make build-docbook
-
-    # Deploy
-    - name: ssh-key
-      uses: shimataro/ssh-key-action@v2
-      with:
-        key: "${{ secrets.SSH_DEPLOY_KEY }}"
-        known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
-
-    - name: rsync
-      run: rsync -r --delete-after --quiet ./dist/ oncletom@ssh-oncletom.alwaysdata.net:/home/oncletom/www_nodejs/v1/
-
-    # Publish npm package
-    # TODO
+        AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}

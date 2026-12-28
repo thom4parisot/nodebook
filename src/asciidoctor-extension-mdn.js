@@ -36,7 +36,7 @@ module.exports = function MDNExtension () {
 
       const content = `
 Rendez-vous sur _MDN web docs_ pour en savoir plus sur ${text || titleOrPage}. +
-link:https://developer.mozilla.org/docs/${lang}${path}/${page}[role="URL",window="_blank"]
+link:https://developer.mozilla.org/${lang}/docs${path}/${page}[role="URL",window="_blank"]
       `;
 
       return this.createBlock(parent, 'admonition', content, attrs);

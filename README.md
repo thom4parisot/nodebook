@@ -1,4 +1,4 @@
-# Node.js • Apprendre par la pratique [![Build Linux][ci-linux]](https://travis-ci.org/oncletom/nodebook) [![Build Windows][ci-windows]](https://ci.appveyor.com/project/oncletom/nodebook) [![Backers on Open Collective](https://opencollective.com/nodebook/backers/badge.svg)][backers] <!--[![Sponsors on Open Collective](https://opencollective.com/nodebook/sponsors/badge.svg)][sponsors]-->
+# Node.js • Apprendre par la pratique [![Build Linux][ci-linux]](https://travis-ci.org/oncletom/nodebook) [![Backers on Open Collective](https://opencollective.com/nodebook/backers/badge.svg)][backers] <!--[![Sponsors on Open Collective](https://opencollective.com/nodebook/sponsors/badge.svg)][sponsors]-->
 
 > Familiarisez-vous avec JavaScript, Node.js et l'écosystème de modules `npm`.
 Apprenez à concevoir et à déployer des *applications web* et
@@ -66,7 +66,7 @@ Il s'obtient de plusieurs manières :
 **Fonctionnalités** : apprendre Node.js avec Node.js, tous les exemples sont fonctionnels, lecture hors-ligne.
 
 ```bash
-$ npm install --global nodebook
+$ npm install --global nodebook@1
 $ nodebook install all
 ```
 
@@ -210,7 +210,6 @@ L’épreuve est soumise à la licence [Creative Commons NC-BY-SA 4.0][cc-nc-by-
 Les exemples de code sont placés sous la [licence MIT][].
 
 [ci-linux]: https://travis-ci.org/oncletom/nodebook.svg?branch=master
-[ci-windows]: https://ci.appveyor.com/api/projects/status/crewvvqeybl8f16c?svg=true&amp;branch=master
 [journal-2018]: docs/JOURNAL.md
 [journal-2017]: docs/JOURNAL-2017.md
 [livre-web]: https://apprendre-nodejs.fr/v1/

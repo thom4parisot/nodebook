@@ -40,7 +40,7 @@ Nous compléterons ce programme en améliorant son expérience utilisateur
 mais aussi en le rendant robuste grâce aux tests et à l'écriture d'une
 documentation minimaliste, générée automatiquement.
 
-Enfin, nous verrons aussi comment aller plus loin en organisation son code
+Enfin, nous verrons aussi comment aller plus loin en organisant son code
 comme dans une véritable application, avec une compréhension plus poussée
 des chemins d'accès et des traitements en continu sur des flux de données.
 --
@@ -67,7 +67,7 @@ Leur distribution sur le registre{nbsp}``npm``
 surtout si vous les avez bien <<tests,testés et documentés>>.
 
 
-[[start]]
+[#{chapterId}-start]
 == Créer un script exécutable
 indexterm:[Node.js, script exécutable]
 
@@ -76,10 +76,10 @@ Le système d'exploitation ne le percevra plus comme un simple fichier texte,
 mais bel et bien comme un programme, au même titre que l'exécutable{nbsp}``npm``.
 
 Nous allons apprendre ce cheminement ensemble, jusqu'à rendre notre
-code distribuable sous forme d'un <<../chapter-05/index.adoc#modules,module{nbsp}``npm``>>
+code distribuable sous forme d'un <<../chapter-05/index.adoc#chapter-05-modules,module{nbsp}``npm``>>
 (<<../chapter-05/index.adoc#,chapitre{nbsp}5>>).
 
-[[script]]
+[#{chapterId}-script]
 === Au départ, un simple script{nbsp}Node
 indexterm:[Node.js, script]
 
@@ -206,7 +206,7 @@ cet ouvrage.
 
 Je recommande cependant de conserver le contexte d'exécution sous Windows
 car l'exécutable{nbsp}``npm`` gère l'interopérabilité pour nous.
-Nous verrons comment dans la <<package.json,section suivante>>.
+Nous verrons comment dans la <<{chapterId}-package-json,section suivante>>.
 ====
 
 Le caractère{nbsp}``+#+`` placé en début de ligne d'un script système signale une ligne
@@ -241,7 +241,7 @@ Le dernier effort à faire pour distribuer ce script exécutable de manière
 interopérable est de le lier à un
 <<../chapter-05/index.adoc#package.json,module{nbsp}``npm``>>.
 
-[[package.json]]
+[#{chapterId}-package-json]
 === Faire le lien avec un module{nbsp}npm
 indexterm:[package.json, main]
 indexterm:[package.json, bin]
@@ -355,7 +355,7 @@ Dans le contexte des outils en ligne de commandes,
 les arguments et les options sont des paramètres qui sont interprétés
 par le programme pour contextualiser son action.
 Ils fonctionnent un peu comme des arguments de
-<<../chapter-03/index.adoc#function,fonction>> et des paramètres{nbsp}d'URL.
+<<../chapter-03/index.adoc#functions,fonction>> et des paramètres{nbsp}d'URL.
 
 L'enjeu des arguments et des options est de les
 *transformer en une structure de données* afin de les passer en tant
@@ -588,7 +588,7 @@ C'est minimal, mais le fichier doit être lu
 dans son intégralité et copié entièrement dans la mémoire de Node avant d'en
 faire quelque chose.
 Une approche plus économique est d'utiliser les
-<<../chapter-04/index.adoc#stream,flux de données>> (<<../chapter-04/index.adoc#,chapitre{nbsp}4>>.
+<<../chapter-04/index.adoc#stream,flux de données>> (<<../chapter-04/index.adoc#,chapitre{nbsp}4>>).
 Nous y reviendrons <<streaming,plus loin>>.
 indexterm:[flux de données]
 indexterm:[application en ligne de commande, argument]
@@ -614,7 +614,7 @@ C'est l'équivalent d'une _route_ dans une
 indexterm:[application web, chemin d'accès (routing)]
 
 Les commandes suivantes illustrent la génération de résultats aléatoires.
-Leur nature varie en fonction de la sous-commande employée ;
+Leur nature varie en fonction de la sous-commande employée :
 
 ----
 $ node options/random.js number
@@ -622,6 +622,15 @@ $ node options/random.js number
 $ node options/random.js words 2
 streamline THX
 ----
+
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# faker
+====
+Le module _faker_ utilisé dans ces exemples a été vidé de son code par son auteur
+en janvier{nbsp}2022.
+`npm install faker` installe désormais un module vide ; la version{nbsp}4,
+utilisée ici, reste disponible.
+====
 
 Nous associons une fonction différente à chaque sous-commande pour
 renforcer cette notion d'actions indépendantes mais qui partagent
@@ -749,7 +758,7 @@ indexterm:[RGB]
 include::{sourceDir}/colors/palette.js[]
 ----
 <1> Utilisation de la palette 8{nbsp}bits (256{nbsp}couleurs) - ``213``{nbsp}est un rose clair.
-<2> Utilisation de la palette RGB (millions de couleurs) – `255,69,0` correspond au orange.
+<2> Utilisation de la palette RGB (millions de couleurs) – `255,69,0` correspond à l'orange.
 
 Le module{nbsp}``npm`` _chalk_ ([URL]#https://npmjs.com/chalk#) facilite l'utilisation
 des codes ANSI en leur donnant des libellés mémorisables, en gérant
@@ -781,7 +790,7 @@ indexterm:[application en ligne de commande, proposer un choix]
 
 Les programmes interactifs demandent des informations de manière
 guidée à la personne utilisant l'exécutable,
-en plus des <<arguments,arguments et options>>.
+en plus des <<args,arguments et options>>.
 Poser une série de questions est une manière d'accompagner une personne
 dans une décision, d'exposer des choix dynamiques et de réduire les erreurs
 dans la création de fichiers, par exemple.
@@ -794,7 +803,7 @@ Coucou Thomas !
 
 Le module `readline` proposé par Node est peu connu.
 Il sert à transformer les <<../chapter-04/index.adoc#process.std,flux d'entrée et de sortie>>
-(<<../chapter-04/index.adoc#,chapitre{nbsp}4>>.
+(<<../chapter-04/index.adoc#,chapitre{nbsp}4>>).
 indexterm:[module, readline]
 indexterm:[module, process, stdin]
 Le système de curseur sait mettre en pause, revenir en arrière et effacer tout
@@ -827,7 +836,7 @@ L'exemple précédent peut être réécrit de la sorte :
 include::{sourceDir}/prompt/question.js[]
 ----
 <1> La question est créée avec l'identifiant `name` – cela facilite l'utilisation des réponses.
-<2> Les résultats sont retournés dans une <<../chapter-04/index.adoc#promise,promesse>> – c'est plus élégant et pratique à gérer qu'une fonction de rappel.
+<2> Les résultats sont retournés dans une <<../chapter-03/index.adoc#promise,promesse>> – c'est plus élégant et pratique à gérer qu'une fonction de rappel.
 indexterm:[promesse]
 <3> Les valeurs des réponses s'obtiennent grâce à leurs identifiants.
 
@@ -905,7 +914,7 @@ la création de fichiers de configuration sans avoir à mettre les mains dans le
 cambouis.
 Les choix mis à disposition dans l'interface se créent aussi dynamiquement,
 à partir de données obtenues depuis une ressource distante –
-ils n'est pas nécessaire de les écrire en dur dans le code.
+il n'est pas nécessaire de les écrire en dur dans le code.
 
 [[progress]]
 === Informer de la progression
@@ -950,7 +959,7 @@ réseau moins favorable par exemple.
 La seule chose qu'il manque à mon goût est d'avoir un réel sens de progression,
 c'est-à-dire une actualisation du contenu qui informe de l'avancement.
 
-Nous avons parlé des commandes ANSI pour <<colors,changer les couleurs>>.
+Nous avons parlé des commandes ANSI pour <<colours,changer les couleurs>>.
 indexterm:[ANSI (commande d'échappement)]
 indexterm:[application en ligne de commande, position du curseur]
 Il se trouve que certaines de ces commandes contrôlent aussi la *position du curseur*.
@@ -968,7 +977,7 @@ Il n'y a pas beaucoup de code à changer dans l'exemple précédent pour y parve
 include::{sourceDir}/progress/dots.js[]
 ----
 <1> La séquence d'échappement{nbsp}``\x1B`` suivie de la commande{nbsp}``1F`` déplace le curseur d'une ligne vers le haut.
-<2> Cette séquence est ajoutée en début de ligne remonter d'une ligne avant d'écrire la suite des caractères.
+<2> Cette séquence est ajoutée en début de ligne pour remonter d'une ligne avant d'écrire la suite des caractères.
 
 [format="csv", separator=";", options="header", cols="1,3"]
 .Liste de commandes ANSI pour déplacer le curseur
@@ -1074,7 +1083,7 @@ include::{sourceDir}/table.js[]
 .[RemarquePreTitre]#Pratique# Utilisation des couleurs
 ====
 indexterm:[application en ligne de commande, affichage en couleur]
-La lecture de la section "`<<colors,améliorer la lisibilité grâce aux couleurs>>`"
+La lecture de la section "`<<colours,améliorer la lisibilité grâce aux couleurs>>`"
 vous aidera à améliorer la lisibilité de vos tableaux.
 ====
 
@@ -1083,7 +1092,7 @@ des lignes au fur et à mesure – par exemple en cas de lecture continue
 ou sur un <<streaming,fichier volumineux>>.
 
 
-[[update]]
+[#{chapterId}-update]
 === Inviter à mettre à jour le module
 indexterm:[application en ligne de commande, invite de mise à jour]
 indexterm:[npm, outdated]
@@ -1143,7 +1152,7 @@ include::{sourceDir}/update/cli.js[]
 <2> Nous gérons ensuite le code de notre exécutable – _parsing_ des arguments, gestion des actions, etc.
 
 Les utilisatrices et utilisateurs sont informés de la disponibilité d'une mise
-à jour dès qu'elles se servenrt du module exécutable en question.
+à jour dès qu'elles se servent du module exécutable en question.
 La décision d'actualiser leur appartient toutefois.
 
 
@@ -1339,7 +1348,7 @@ indexterm:[test, TAP (protocole)]
 indexterm:[Node.js, script exécutable]
 
 Tester l'exécutable est un moyen de vérifier que les câblages entre notre
-exécutable et notre mode Node sont bien faits.
+exécutable et notre module Node sont bien faits.
 L'idée n'est pas de tester à nouveau les mêmes aspects du code, mais bel et
 bien de nous assurer que les conditions d'utilisation du programme sont remplies.
 
@@ -1488,7 +1497,7 @@ Démarrer un projet en écrivant cette documentation est un excellent moyen pour
 travailler à la clarification de ses idées et pour commencer à imaginer la
 forme que va prendre l'<<tests,écriture des{nbsp}tests>>.
 
-[[advanced]]
+[#{chapterId}-advanced]
 == Pour aller plus loin
 
 Dans les précédentes sections, nous avons vu des composantes essentielles
@@ -1605,7 +1614,7 @@ $ node application/coerce-file.js --json-file ../package.json
 Le chemin d'accès passé en option est intercepté par une fonction.
 Elle le reçoit en argument et a la responsabilité d'en lire
 le contenu et de le transformer en objet ECMAScript grâce à la fonction
-<<../chapter-03.index.adoc#json,`JSON.parse()`>>
+<<../chapter-03/index.adoc#json,`JSON.parse()`>>
 (<<../chapter-03/index.adoc#,chapitre{nbsp}3>>).
 indexterm:[JSON, JSON.parse()]
 
@@ -1685,8 +1694,8 @@ Les frameworks gèrent plusieurs cas de figure qui ont chacun leur notation.
 | Syntaxe           | Type d'argument | Explication
 | `cmd [arg1]`      | Optionnel       | L'argument `arg1` n'est pas obligatoire.
 | `cmd <arg1>`      | Obligatoire     | L'argument `arg1` est obligatoire.
-| `cmd <arg1|arg2>` | Alias           | L'argument est obligatoire et accepte deux informations différentes – un identifiant ou une adresse courriel par exemple.
-| `cmd [...args]`   | Tableau         | Les arguments sont regroupés dans le tableau{nbsp}``args``.
+| `cmd <arg1\|arg2>` | Alias           | L'argument est obligatoire et accepte deux informations différentes – un identifiant ou une adresse courriel par exemple.
+| `+cmd [...args]+`   | Tableau         | Les arguments sont regroupés dans le tableau{nbsp}``args``.
 |===
 ====
 
@@ -1756,7 +1765,7 @@ indexterm:[application en ligne de commande, chemin absolu]
 Les fichiers passés en argument peuvent être un mélange de chemins absolus
 et de chemins relatifs, qui se normalisent avec la fonction `path.resolve()`.
 indexterm:[module, path, path.resolve()]
-indexterm:[module, path, path.cwd()]
+indexterm:[module, process, process.cwd()]
 La base à considérer est le _répertoire courant_, là où le programme est exécuté,
 c'est-à-dire la valeur de `process.cwd()`
 (<<../chapter-04/index.adoc#path,chapitre{nbsp}4>>).
@@ -1922,7 +1931,7 @@ indexterm:[module npm, through2]
 indexterm:[module, stream]
 
 Ce qui est intéressant avec cette approche est qu'elle nous apprend
-à intervenir nous-même sur un flux sans avoir à en connaître les tenants et aboutissant.
+à intervenir nous-même sur un flux sans avoir à en connaître les tenants et aboutissants.
 
 [TIP]
 .[RemarquePreTitre]#Alternative# Spécifier l'entrée ou la sortie standard en tant qu'option
@@ -1930,6 +1939,7 @@ Ce qui est intéressant avec cette approche est qu'elle nous apprend
 Certains programmes Linux utilisent le caractère{nbsp}``-`` pour symboliser l'entrée
 ou la sortie standard, selon l'intention de l'option.
 
+[subs="+quotes"]
 ----
 $ cat blah.txt | node streaming/input-fallback.js --input ##-##
 ----
@@ -2006,7 +2016,7 @@ Elle accélère et réduit le risque d'erreurs durant la saisie des commandes.
 ====
 Cette section n'a pas été testée avec les systèmes d'exploitation Windows.
 Les commandes référencées ci-après ne fonctionnent peut-être pas
-sous ses systèmes.
+sous ces systèmes.
 ====
 
 .Prérequis pour installer les exécutables de ce chapitre
@@ -2111,8 +2121,15 @@ indexterm:[Node.js, script exécutable]
 
 Nos programmes exécutables souffrent d'un défaut : ils imposent
 l'installation préalable de Node pour fonctionner.
-Ce n'est pas grave pour une machine de devéloppement ou sur une machine
+Ce n'est pas grave pour une machine de développement ou sur une machine
 de production car nous sommes à même de contrôler l'environnement d'exécution.
+
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# pkg
+====
+Le projet _pkg_ est arrêté depuis janvier{nbsp}2024.
+Node sait désormais créer ce fichier exécutable, à partir de Node{nbsp}25.5.
+====
 
 La première solution consiste à empaqueter notre application avec le module
 npm _pkg_ ([URL]#https://npmjs.com/pkg#).
@@ -2132,7 +2149,7 @@ systèmes d'exploitation Windows, Linux et macOS.
 Nous pourrions faire de même pour des ordinateurs légers de type Raspberry{nbsp}Pi.
 
 Une solution alternative consiste à utiliser le logiciel _Docker_
-([URL]#https://docker.com/community-edition#).
+([URL]#https://docs.docker.com/get-docker/#).
 indexterm:[Docker]
 Ce système crée une base d'environnement réutilisable (le conteneur) à partir
 d'une recette d'installation (l'image).
@@ -2178,7 +2195,7 @@ registre privé – dont ceux fournis par certains
 ====
 Microsoft met à disposition des images de Windows Server pour Docker à l'adresse suivante :
 
-- [URL]#https://hub.docker.com/r/microsoft/windowsservercore/#.
+- [URL]#https://hub.docker.com/r/microsoft/windows-servercore#.
 
 Nous pouvons tester une application Node dans un environnement Windows
 sans quitter notre système d'exploitation Linux ou macOS.

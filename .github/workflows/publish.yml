@@ -1,0 +1,43 @@
+# Dépose le module `nodebook` sur npm quand une version 1.x est étiquetée.
+# Elle devient publique une fois approuvée sur npmjs.com.
+name: Publication
+
+on:
+  push:
+    tags:
+    - 'v1.*'
+
+permissions:
+  contents: read
+
+jobs:
+  # Teste les exemples, construit le livre avec Node 10 et garde le site obtenu.
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  # npm fait confiance à ce nom de fichier : https://docs.npmjs.com/trusted-publishers
+  publication:
+    needs: tests
+    environment: npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/download-artifact@v8
+      with:
+        name: site
+        path: dist
+    # `npm stage` n'existe pas dans le npm de Node 10.
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '26'
+        registry-url: https://registry.npmjs.org
+        package-manager-cache: false
+
+    # Le site est déjà construit : `prepublishOnly` n'a pas à recommencer.
+    - name: Déposer la version sur npm
+      run: npm stage publish --ignore-scripts

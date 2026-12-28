@@ -93,10 +93,17 @@ Le moyen le plus rapide d'exécuter un programme Node sans avoir à se préoccup
 du déploiement est d'utiliser un service en ligne et de modifier le code
 avec un navigateur{nbsp}web.
 
+[CAUTION]
+.[RemarquePreTitre]#Service fermé# RunKit
+====
+RunKit ne répond plus depuis{nbsp}2025, sans annonce officielle.
+Les manipulations proposées avec ce service ne fonctionnent plus.
+====
+
 Je recommande _RunKit_ ([URL]#https://runkit.com#) pour créer rapidement
 du code qui tient dans un seul fichier, sans installer Node sur sa machine.
 Le code est exécuté sur les serveurs de RunKit, le résultat s'affiche chez nous.
-Les <<../chapter-05/index.adoc#modules,modules `npm`>>
+Les <<../chapter-05/index.adoc#chapter-05-modules,modules `npm`>>
 (<<../chapter-05/index.adoc#,chapitre{nbsp}5>>) sont installés automatiquement dans
 leur version la plus récente.
 indexterm:[module, npm]
@@ -104,7 +111,7 @@ indexterm:[module, npm]
 .Exemple de notebook RunKit dans le navigateur Firefox
 image::images/runkit-notebook.png["Script qui liste les applications installées selon le système, suivi de son résultat sous Linux",width="85%"]
 
-RunKit propose aussi un modèle de <<lambda,fonction éphémère>> dont le
+RunKit propose aussi un modèle de <<hosting.lambda,fonction éphémère>> dont le
 résultat devient accessible depuis une URL dédiée.
 indexterm:[fonction, éphémère (lambda)]
 Essayez de copier/coller le code suivant dans un nouveau notebook en vous
@@ -123,6 +130,13 @@ un nouvel onglet s'ouvre et affiche un nom aléatoire de Pokémon.
 C'est la valeur de retour passée à la réponse, comme on l'aurait fait
 avec le <<../chapter-04/index.adoc#http,module{nbsp}``http``>> ou dans une
 <<../chapter-07/index.adoc#,application web>> (<<../chapter-07/index.adoc#,chapitre{nbsp}7>>).
+
+[CAUTION]
+.[RemarquePreTitre]#Service fermé# Glitch
+====
+Glitch a cessé d'héberger des applications le 8{nbsp}juillet{nbsp}2025.
+Les manipulations proposées avec ce service dans ce chapitre ne fonctionnent plus.
+====
 
 Le service en ligne _Glitch_ ([URL]#https://glitch.com#) va plus loin
 en développant, hébergeant et partageant des applications complètes.
@@ -231,7 +245,7 @@ Récupérez tout le contenu et les exemples de cet ouvrage
 en recopiant `oncletom/nodebook` dans l'invite de saisie.
 ====
 
-La <<paas,plate-forme de services>> _Heroku_ ([URL]#https://heroku.com#)
+La <<hosting.paas,plate-forme de services>> _Heroku_ ([URL]#https://heroku.com#)
 pousse l'import GitHub un peu plus loin.
 indexterm:[Heroku]
 indexterm:[déploiement, service en ligne, Heroku]
@@ -254,7 +268,14 @@ indexterm:[déploiement, outil en ligne de commande]
 L'outil en ligne de commande d'un hébergeur permet de gérer les déploiements
 et d'autres aspects de l'hébergement en même temps.
 
-La <<paas,plate-forme de services>> _now_ ([URL]#https://zeit.co/now#)
+[NOTE]
+.[RemarquePreTitre]#Nouveau nom# Zeit et now
+====
+L'entreprise Zeit et son service _now_ s'appellent _Vercel_ depuis avril{nbsp}2020 ; la commande `vercel` remplace `now`.
+L'option `--docker`, présentée plus loin dans ce chapitre, n'existe plus.
+====
+
+La <<hosting.paas,plate-forme de services>> _now_ ([URL]#https://zeit.co/now#)
 est un exemple de simplicité à ce niveau.
 indexterm:[déploiement, service en ligne, now]
 
@@ -322,7 +343,7 @@ $ gandi deploy
 ----
 ////
 
-L'outil de la <<paas,plate-forme de services>> _Heroku_ suit une approche
+L'outil de la <<hosting.paas,plate-forme de services>> _Heroku_ suit une approche
 légèrement différente.
 indexterm:[Heroku]
 indexterm:[déploiement, service en ligne, Heroku]
@@ -363,7 +384,7 @@ indexterm:[déploiement, Git]
 Le déploiement d'une branche Git est le moyen le plus facile d'automatiser
 tous les aspects d'un déploiement.
 
-Cette méthode est privilégiée par les <<paas,plates-formes de services>>
+Cette méthode est privilégiée par les <<hosting.paas,plates-formes de services>>
 comme _Heroku_, _now_ et _Clever Cloud_.
 Chaque projet d'application est accessible via un dépôt Git distant
 (_remote_) : un dépôt est utilisé pour versionner notre code (GitHub par exemple)
@@ -430,7 +451,7 @@ similaire à la mise à jour et au démarrage d'une application sur notre ordina
 
 Cette technique s'applique si notre application est placée sur un
 <<hosting.shared,hébergement mutualisé>>,
-<<hosting.vm,dédié ou virtualisé>> ou une <<hosting.cloud,offre cloud>>.
+<<hosting.cloud,dédié ou virtualisé>> ou une <<hosting.cloud,offre cloud>>.
 
 L'exemple suivant illustre l'initialisation d'un projet via la connexion
 SSH à un <<hosting.shared,hébergement mutualisé>> chez alwaysdata.
@@ -488,6 +509,13 @@ eux pour voir celui qui vous semble le plus naturel à utiliser.
 Ma préférence va vers Ansible car le logiciel s'installe facilement
 sur macOS et Linux, se configure avec une syntaxe que je connais déjà (YAML)
 et je trouve ses messages d'erreurs informatifs.
+
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# Slackin
+====
+Slack a retiré en février{nbsp}2021 une partie de l'API dont dépend _Slackin_.
+La recette suivante reste valable, mais l'application déployée ne fonctionne plus.
+====
 
 L'exemple suivant illustre le déploiement de l'application Node _Slackin_
 ([URL]#https://github.com/rauchg/slackin#) sur
@@ -628,6 +656,13 @@ $ now ##--docker## --public
 > Success! Deployment ready
 ----
 
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# Construction automatique de Docker{nbsp}Hub
+====
+Docker a annoncé en mai{nbsp}2026 l'abandon de cette fonctionnalité, qui s'arrêtera le 1^er^{nbsp}avril{nbsp}2027.
+Elle est déjà réservée aux comptes payants depuis juin{nbsp}2021.
+====
+
 Une autre solution consiste à publier notre image sur _Docker{nbsp}Hub_
 ([URL]#https://hub.docker.com#), la plate-forme officielle de partage
 d'images Docker, qui dispose d'une fonctionnalité de construction automatique
@@ -674,6 +709,12 @@ compiler la documentation mais aussi pour déployer des artefacts sur d'autres
 plates-formes : <<../chapter-05/index.adoc#publish,registre{nbsp}``npm``>>,
 GitHub Pages, Heroku ou même <<hosting.lambda,Amazon Lambda>>.
 
+[CAUTION]
+.[RemarquePreTitre]#Service fermé# CodeShip
+====
+CodeShip a fermé le 31{nbsp}janvier{nbsp}2026 et ne peut donc plus être utilisé.
+====
+
 Le logiciel Jenkins ([URL]#https://jenkins.io#) s'installe sur notre propre
 infrastructure tandis que des services en ligne comme
 Circle{nbsp}CI ([URL]#https://circleci.com#), Travis{nbsp}CI ([URL]#https://travis-ci.com#)
@@ -699,7 +740,7 @@ d'assistance technique.
 Le fichier suivant est un exemple de configuration pour Travis{nbsp}CI.
 Il se place à la racine d'un projet à tester et s'écrit avec la syntaxe{nbsp}YAML :
 
-[source,yaml,subs="+attributes"]
+[source,yaml,subs="attributes+"]
 .{empty}.travis.yml
 ----
 include::{sourceDir}/.travis.yml[]
@@ -734,7 +775,7 @@ L'exemple suivant illustre l'utilisation de
 l'<<deploy.cli,outil en ligne de commande>>{nbsp}``now`` dès qu'un nouveau
 _commit_ est poussé sur la branche `master` et que les tests passent au vert :
 
-[source,yaml,subs="+attributes"]
+[source,yaml,subs="attributes+"]
 .{empty}.travis.yml
 ----
 include::{sourceDir}/.travis-now.yml[]
@@ -758,6 +799,7 @@ Côté tarifs, il en existe des gratuites sous certaines conditions,
 d'autres se paient à l'heure et d'autres à l'année.
 Certaines offres sont figées, d'autres permettent d'ajouter des machines,
 voire de changer la puissance en cours de route.
+Les tarifs et les offres gratuites indiqués dans ce chapitre datent de{nbsp}2018.
 
 
 [[hosting.paas]]
@@ -964,7 +1006,7 @@ besoins constants et pour héberger plusieurs applications sur une même machine
 |===
 Service; Déploiement; Add-ons; Tarif horaire; Tarif mensuel
 [URL]#https://ovh.com/fr/vps/#; "SSH"; {tick}; -; 4{nbsp}€/VM
-[URL]#https://online.net/fr/serveur-dedie#; "SSH, CLI, API"; {tick}; -; 14,5{nbsp}€/serveur
+[URL]#https://www.scaleway.com/fr/dedibox/#; "SSH, CLI, API"; {tick}; -; 14,5{nbsp}€/serveur
 [URL]#https://alwaysdata.com/fr/pricing/#vps#; "SSH, API"; {tick}; -; 149{nbsp}€/VM
 |===
 
@@ -972,6 +1014,13 @@ L'offre cloud est plus intéressante si vos besoins sont
 singulièrement fluctuants – par exemple lorsqu'il y a besoin de doubler la CPU
 pendant deux heures, à heure fixe ou en fonction de la charge, mais aussi quand il
 s'agit d'ajouter dix serveurs d'un coup pour traiter un calcul gourmand.
+
+[NOTE]
+.[RemarquePreTitre]#Nouveau nom# Linode
+====
+Linode a été racheté par Akamai en mars{nbsp}2022 et en a pris le nom en février{nbsp}2023.
+Le service s'appelle désormais _Akamai Cloud_.
+====
 
 [format="csv", options="header", separator=";"]
 .Sélection de fournisseurs de serveur cloud
@@ -1034,6 +1083,13 @@ include::{sourceDir}/webtask.js[]
 Ce code est très similaire à ce que nous pourrions écrire lors de l'événement
 `server.on('request')` du <<../chapter-04/index.adoc#http,module{nbsp}``http``>>.
 
+[CAUTION]
+.[RemarquePreTitre]#Service fermé# Webtask
+====
+Le site de Webtask et son éditeur en ligne ont fermé le 15{nbsp}avril{nbsp}2020.
+L'exemple précédent se lit toujours, mais ne peut plus y être exécuté.
+====
+
 Voyons cela en contexte dans l'interface web du service Webtask
 ([URL]#https://webtask.io/make#) :
 
@@ -1049,7 +1105,7 @@ de l'écran.
 Service; Déploiement; Gratuité; Tarif des requêtes
 [URL]#https://aws.amazon.com/lambda#; "Web, CLI, API"; 1{nbsp}M{nbsp}requêtes/mois; 0,2{nbsp}$/million
 [URL]#https://webtask.io#; "Web, GitHub, CLI, API"; 1{nbsp}requête/seconde; sur devis
-[URL]#https://cloud.google.com/functions/#; "Web, GitHub, CLI, API"; 2{nbsp}M{nbsp}equêtes/mois; 0,4{nbsp}$/million
+[URL]#https://cloud.google.com/functions/#; "Web, GitHub, CLI, API"; 2{nbsp}M{nbsp}requêtes/mois; 0,4{nbsp}$/million
 [URL]#https://zeit.co/now# + `micro`; "CLI, API"; 3{nbsp}apps; 15{nbsp}$/mois
 |===
 
@@ -1065,7 +1121,7 @@ indexterm:[hébergement, now]
 Il déploie un <<deploy.cli,outil en ligne de commande minimaliste>>,
 y compris des <<deploy.docker,conteneurs Docker>>.
 Il se transforme en fonction événementielle avec l'aide du
-<<../chapter-05/index.adoc#modules,module{nbsp}``npm``>>
+<<../chapter-05/index.adoc#chapter-05-modules,module{nbsp}``npm``>>
 _micro_ ([URL]#https://npmjs.com/micro#).
 
 Le service Amazon Lambda représente une marche d'apprentissage un peu plus importante.
@@ -1081,7 +1137,7 @@ indexterm:[AWS (Amazon Web Services)]
 ====
 Les Lambda d'Amazon ne sont pas accessibles depuis Internet par défaut.
 
-Pour ce faire, il faut les relier au service  et associer
+Pour ce faire, il faut les relier au service _API Gateway_ et associer
 chaque route à une Lambda.
 Le service se charge de transformer le résultat
 – une chaîne de caractères, un tableau ou un objet ECMAScript –
@@ -1283,8 +1339,8 @@ include::{sourceDir}/sql-connect.js[]
 Le script d'exemple devrait avoir affiché la liste des tables contenues
 dans cette base de données ou un message d'erreur le cas échéant.
 
-La documentation du <<../chapter-05/index.adoc#modules,module{nbsp}``npm``>>
-_mysql2_ ([URL]#http://npmjs.com/mysql2#) détaille les différentes fonctions
+La documentation du <<../chapter-05/index.adoc#chapter-05-modules,module{nbsp}``npm``>>
+_mysql2_ ([URL]#https://npmjs.com/mysql2#) détaille les différentes fonctions
 utilisables pour interagir avec les bases de données compatibles.
 
 [TIP]
@@ -1320,7 +1376,7 @@ en un rapide coup d'œil – et cela nous évite de fouiller dans le code applic
 .[RemarquePreTitre]#Optimisation# NODE_ENV=production
 ====
 indexterm:[Node.js, NODE_ENV]
-Certains <<../chapter-05/index.adoc#modules,modules{nbsp}``npm``>> comme _Express_
+Certains <<../chapter-05/index.adoc#chapter-05-modules,modules{nbsp}``npm``>> comme _Express_
 ([URL]#https://npmjs.com/express#) lisent la valeur de `process.env.NODE_ENV`.
 Ils s'en servent pour procéder à des optimisations et masquer des informations
 sensibles dans un contexte de production
@@ -1407,6 +1463,13 @@ utilisé par la plupart des concurrents afin de pouvoir passer d'un fournisseur
 à un autre sans avoir à changer grand-chose à ses applications.
 ====
 
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# MinIO
+====
+Le projet libre MinIO n'est plus maintenu depuis février{nbsp}2026 et son dépôt est archivé.
+Il ne reçoit donc plus de correctifs de sécurité.
+====
+
 [format="csv", options="header", separator=";"]
 .Services de stockage d'objets compatibles avec l'API Amazon{nbsp}S3
 |===
@@ -1414,7 +1477,7 @@ Service;Emplacement(s) du stockage;Tarif mensuel
 [URL]#https://aws.amazon.com/s3/#;Paris, Europe, Monde;0,024{nbsp}$/Go
 [URL]#https://ovh.com/fr/public-cloud/storage/#;France;0,01{nbsp}€/Go
 [URL]#https://cloud.google.com/storage/#;Europe, Monde;0,026{nbsp}$/Go
-[URL]#https://minio.io#;Flexible;-
+[URL]#https://min.io#;Flexible;-
 |===
 
 [[database-migration]]
@@ -1505,7 +1568,7 @@ Un gestionnaire de processus a deux utilités :
 - *gérer plusieurs processus par application* – un frontal web et l'admin par exemple.
 
 _pm2_ ([URL]#https://pm2.keymetrics.io#) est un gestionnaire de processus
-disponible en tant que <<../chapter-05/index.adoc#modules,module{nbsp}``npm``>>
+disponible en tant que <<../chapter-05/index.adoc#chapter-05-modules,module{nbsp}``npm``>>
 ([URL]#https://npmjs.com/pm2#).
 indexterm:[module npm, pm2]
 Il fonctionne sous Linux, Windows et macOS.
@@ -1548,6 +1611,13 @@ automatique de nos applications :
 ----
 $ pm2 unstartup
 ----
+
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# Module pm2-windows-service
+====
+Le module _pm2-windows-service_ n'est plus maintenu : sa dernière version date de septembre{nbsp}2017.
+Sa page `npm` demande de ne plus l'utiliser.
+====
 
 [NOTE]
 .[RemarquePreTitre]#Windows# Configurer{nbsp}pm2
@@ -1666,7 +1736,7 @@ après avoir installé le module _Phusion Passenger_ pour _nginx_
 ([URL]#https://phusionpassenger.com/library/install/nginx/#) :
 
 [source,nginx]
-.nginx/phusionwebapp.conf
+.nginx/phusion-webapp.conf
 ----
 include::{sourceDir}/nginx/phusion-webapp.conf[lines=2..-1]
 ----
@@ -1680,7 +1750,7 @@ _Phusion Passenger_ démarre l'application Node pour nous.
 Il la maintient en vie en cas de plantage.
 Son comportement se configure finement à l'aide de directives dont la liste
 intégrale se trouve sur
-[URL]#http://phusionpassenger.com/library/config/nginx/reference/#.
+[URL]#https://phusionpassenger.com/library/config/nginx/reference/#.
 
 [[monitoring]]
 == À quoi penser après la mise en ligne ?
@@ -1738,6 +1808,13 @@ de sévérité, pour que nous puissions réagir plus ou moins rapidement.
 
 .Écran d'affichage d'une erreur analysée par{nbsp}Sentry.
 image::images/sentry-error.png["Erreur ReferenceError, test is not defined, et extrait du code où la ligne en cause est surlignée",width="85%"]
+
+[CAUTION]
+.[RemarquePreTitre]#Déconseillé# Module raven
+====
+Sentry a abandonné le module _raven_, dont la dernière version date de septembre{nbsp}2018.
+Son module `@sentry/node` le remplace et se configure autrement.
+====
 
 L'inclusion d'une sonde basique revient à insérer deux lignes dans notre code :
 indexterm:[module npm, raven]
@@ -1798,7 +1875,7 @@ En cas de faille critique, l'attaquant·e risque aussi de gagner un accès
 Solution : *redéployer nos applications* avec une version de Node plus récente.
 
 Je vous encourage à recevoir des alertes par courriel ou en
-vous abonnant au fil{nbsp}RSS pour être prevenu·e au bon moment.
+vous abonnant au fil{nbsp}RSS pour être prévenu·e au bon moment.
 
 [NOTE]
 .Courriel
@@ -1831,7 +1908,7 @@ stockées en base de données ou saisies par les usagers.
 
 _Snyk_ ([URL]#https://snyk.io#) est un service de sécurité gratuit pour les
 projets open source.
-Il scanne les vulnérabilités de nos dépendances et sous-dépendances
+Il scanne les vulnérabilités de nos dépendances et sous-dépendances.
 Il nous alerte sur la sévérité des failles décelées dans nos projets.
 
 Ces failles sont classées en trois niveaux : dangereuses, modérées et superficielles.
@@ -1868,7 +1945,7 @@ avec l'API de Snyk ou son application en ligne de commandes.
 [NOTE]
 .Base de données
 ====
-- [URL]#https://snyk.io/vuln/?type=npm#
+- [URL]#https://security.snyk.io/vuln/npm#
 ====
 
 [NOTE]

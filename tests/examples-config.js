@@ -9,13 +9,7 @@ module.exports = {
   'appendix-a/examples/faye.js': {
     skip: true
   },
-  'appendix-a/examples/inquirer.js': {
-    skip: true
-  },
   'appendix-a/examples/knex.js': {
-    skip: true
-  },
-  'appendix-a/examples/mongoose.js': {
     skip: true
   },
   'appendix-a/examples/redis.js': {
@@ -25,7 +19,7 @@ module.exports = {
     skip: true
   },
   'appendix-a/examples/tcomb.js': {
-    errorCode: 1,
+    exitCode: 1,
     stderr: 'Invalid additional prop',
   },
   'chapter-03/examples/array/node-list.js': {
@@ -55,9 +49,6 @@ module.exports = {
     exitCode: 1,
     stderr: 'Cannot add property 3, object is not extensible'
   },
-  'chapter-03/examples/class-constructor.js': {
-    stderr: 'Error: Extend the View class to render content'
-  },
   'chapter-03/examples/intro/dom.js': {
     exitCode: 1,
     stderr: 'ReferenceError: document is not defined'
@@ -66,31 +57,25 @@ module.exports = {
     exitCode: 1,
     stderr: 'ReferenceError: fetch is not defined'
   },
-  'chapter-03/examples/function.js': {
-    exitCode: 1,
-    stderr: 'ReferenceError: values is not defined'
-  },
-  'chapter-03/examples/object-getters-shorthand.js': {
-    exitCode: 1,
-    stderr: 'TypeError: Cannot set property .+ which has only a getter'
-  },
-  'chapter-03/examples/object-getters.js': {
-    exitCode: 1,
-    stderr: 'Error: Invalid date given'
-  },
   'chapter-03/examples/date/base.js': {
     stdout: `2013\n${YEAR}\n`
   },
   'chapter-03/examples/number/parse-int.js': {
     stdout: '16\n10\n2560\n',
   },
+  'chapter-03/examples/promise/async-await.js': {
+    // trois attentes aléatoires de 2 secondes au plus
+    timeout: 8000
+  },
   'chapter-04/examples/errors/callback.js': {
     stderr: 'ENOENT'
   },
   'chapter-04/examples/errors/on-error-uncaught.js': {
+    exitCode: 1,
     stderr: 'Unhandled \'error\' event'
   },
   'chapter-04/examples/errors/on-error.js': {
+    exitCode: 1,
     stderr: 'Error: Oops !'
   },
   'chapter-04/examples/errors/promise-chain.js': {
@@ -103,9 +88,11 @@ module.exports = {
     stderr: 'UnhandledPromiseRejectionWarning'
   },
   'chapter-04/examples/runtime-error.js': {
+    exitCode: 1,
     stderr: 'TypeError'
   },
   'chapter-04/examples/syntax-error.js': {
+    exitCode: 1,
     stderr: 'SyntaxError'
   },
   'chapter-04/examples/process/stdin-uppercase.js': {
@@ -132,18 +119,18 @@ module.exports = {
   'chapter-04/examples/console/interpolate.js': {
     stdout: 'Soupe lentilles et carottes\n',
   },
-  'chapter-04/examples/console/intro.js': {
+  'chapter-04/examples/path/intro.js': {
     stdout: '/tmp\npackage.json\n.json\n',
   },
-  'chapter-04/examples/console/platform.js': {
+  'chapter-04/examples/path/platform.js': {
     stdout: '/\ntmp/package.json\n',
-    win32stdout: '\\\ntmp\\package.json\n',
+    win32: {stdout: '\\\ntmp\\package.json\n'},
   },
-  'chapter-04/examples/console/relative.js': {
+  'chapter-04/examples/path/relative.js': {
     stdout: '../source\n/tmp/source\n',
-    win32stdout: '//\\source\nC:\\tmp\\source\n',
+    win32: {stdout: /^\.\.\\source\n[A-Z]:\\tmp\\source\n$/},
   },
-  'chapter-04/examples/console/win32.js': {
+  'chapter-04/examples/path/win32.js': {
     stdout: 'tmp\\package.json\nC:\\etc\n',
   },
   'chapter-04/examples/deprecation-warning.js': {
@@ -173,7 +160,8 @@ module.exports = {
   },
   'chapter-04/examples/child_process/ls-root.js': {
     stdout: /var/,
-    win32stdout: /Program Files/,
+    // chez GitHub, le dépôt est sur un second disque, dans le dossier `a`
+    win32: {stdout: /Program Files|^a$/m},
   },
   'chapter-04/examples/child_process/ping.js': {
     skip: Boolean(process.env.CI),
@@ -276,7 +264,7 @@ module.exports = {
     stderr: 'TypeError'
   },
   'chapter-06/examples/sentry.js': {
-    errorCode: 1,
+    exitCode: 1,
     stderr: 'no DSN provided, error reporting disabled\nReferenceError: test is not defined'
   },
   'chapter-07/examples/arguments/format.js': {
@@ -365,7 +353,7 @@ module.exports = {
   },
   'chapter-07/examples/post/send.js': {
     stderr: 'ECONNREFUSED',
-    errorCode: 1
+    exitCode: 1
   },
   'chapter-07/examples/post/server.js': {
     skip: true
@@ -408,9 +396,6 @@ module.exports = {
     skip: true
   },
   'chapter-07/examples/static/stream.js': {
-    skip: true
-  },
-  'chapter-07/examples/cookies/write.js': {
     skip: true
   },
   'chapter-08/examples/prompt/intro.js': {
@@ -467,6 +452,14 @@ module.exports = {
     stderr: /Merci d'indiquer un fuseau horaire/
   },
   'chapter-08/examples/testing/02/cli.test.js': {
-    stderr: /(Merci d'indiquer un fuseau horaire|is not recognized as an internal or external command)/,
+    stdout: /# pass {2}3\n/,
+    // le message n'est relayé qu'avec DEBUG=tape-spawn
+    stderr: /^(Merci d'indiquer un fuseau horaire :-\)\n)?$/,
+    // cmd.exe ne sait pas lancer `./cli.js`
+    win32: {
+      exitCode: 1,
+      stdout: /# fail {2}\d\n/,
+      stderr: /^('\.' is not recognized as an internal or external command[^]+)?$/,
+    },
   },
 };
