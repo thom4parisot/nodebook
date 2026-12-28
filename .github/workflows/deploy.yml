@@ -38,19 +38,20 @@ jobs:
     - uses: actions/download-artifact@v8
       with:
         name: site
-        path: site
+        path: site/v1
 
-    # Le chemin finit par /v1/ : la racine du site et /v2/ sont hors de portée.
-    - name: Envoyer le site dans /v1/
+    # dxfl remplace tout le site : la page d'accueil, à la racine, repart avec.
+    # Quand la v2 sera en ligne, il faudra l'envoyer aussi : d'ici là, on s'arrête.
+    - name: Reprendre la page d'accueil du site
       run: |
-        : "${AWS_ACCESS_KEY_ID:?secret S3_ACCESS_KEY_ID absent}"
-        : "${AWS_SECRET_ACCESS_KEY:?secret S3_SECRET_ACCESS_KEY absent}"
-        aws s3 sync site/ s3://apprendre-nodejs.fr/v1/ \
-          --delete --no-progress ${{ inputs.essai && '--dryrun' || '' }}
+        curl --fail --silent --show-error https://apprendre-nodejs.fr/ --output site/index.html
+        if curl --fail --silent https://apprendre-nodejs.fr/v2/ --output /dev/null; then
+          echo '::error::La v2 est en ligne : ce déploiement l’effacerait.'
+          exit 1
+        fi
+
+    - name: Envoyer le site avec dxfl
+      run: npx --yes dxfl@0.7.2 deploy apprendre-nodejs.fr site ${{ inputs.essai && '--dry-run' || '--yes' }}
       env:
-        AWS_ENDPOINT_URL: https://garage.deuxfleurs.fr
-        AWS_REGION: garage
-        # Sans cette ligne, Garage 1 refuse l'envoi (somme de contrôle inconnue).
-        AWS_REQUEST_CHECKSUM_CALCULATION: when_required
         AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
