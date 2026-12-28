@@ -3,11 +3,9 @@
 name: Tests
 
 on:
-  push:
-    # Sur v1, deploy.yml lance ces tests, puis publie le site construit ici.
-    branches-ignore: [ v1 ]
   pull_request:
     branches: [ v1 ]
+  # Sur v1, deploy.yml lance ces tests, puis publie le site construit ici.
   workflow_call:
 
 permissions:
@@ -61,6 +59,17 @@ jobs:
         sudo apt-get update --quiet
         sudo apt-get install --no-install-recommends --yes libxml2-utils
         xmllint --noout dist/book.xml dist/book.fodt
+
+    - name: Garder ces versions pour publish.yml
+      if: github.ref_type == 'tag'
+      uses: actions/upload-artifact@v7
+      with:
+        name: livre
+        path: |
+          dist/book.xml
+          dist/book.fodt
+        if-no-files-found: error
+        retention-days: 1
 
   windows:
     runs-on: windows-2025

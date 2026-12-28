@@ -1,5 +1,6 @@
-# Dépose le module `nodebook` sur npm quand une version 1.x est étiquetée.
-# Elle devient publique une fois approuvée sur npmjs.com.
+# Quand une version 1.x est étiquetée, dépose le module `nodebook` sur npm
+# et crée la release GitHub.
+# La version npm devient publique une fois approuvée sur npmjs.com.
 name: Publication
 
 on:
@@ -41,3 +42,22 @@ jobs:
     # Le site est déjà construit : `prepublishOnly` n'a pas à recommencer.
     - name: Déposer la version sur npm
       run: npm stage publish --ignore-scripts
+
+  # Joint à la release les versions DocBook et ODT, déjà vérifiées par les tests.
+  release:
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: livre
+        path: dist
+    - name: Créer la release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+      run: gh release create "$GITHUB_REF_NAME" dist/book.xml dist/book.fodt --verify-tag --generate-notes

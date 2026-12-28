@@ -1158,12 +1158,22 @@ et le champ `config.port` en tant que `$npm_package_config_port` :
   ...
   "##config##": {
     "##port##": "4000"
-  };
+  },
   "scripts": {
-    "start": "node server --port $npm_package_##config##_##port##",
+    "start": "node server --port $npm_package_##config##_##port##"
   }
 }
 ----
+
+Cette notation fonctionne sous macOS et Linux.
+Sous Windows, la variable s'écrit `%npm_package_config_port%`.
+
+indexterm:[module npm, cross-var]
+Le module{nbsp}``npm`` _cross-var_ ([URL]#https://npmjs.com/cross-var#)
+évite d'écrire un script par système.
+La notation avec `$` fonctionne alors partout, à condition de placer
+`cross-var` au début de la commande :
+`cross-var node server --port $npm_package_config_port`.
 ====
 
 [[run-pre-post]]
@@ -1239,11 +1249,11 @@ module qui parallélise leur exécution et simplifie l'appel d'un groupe de scri
 ----
 {
   "scripts": {
-    "build": "npm-run-all --parallel 'build:*'", // <1>
+    "build": "npm-run-all --parallel \"build:*\"", // <1>
     "build:front-end": "browserify ...",
     "build:backend": "browserify ...",
     "build:css": "sass ..."
-  }
+  },
   "devDependencies": {
     "npm-run-all": "*"
   }
@@ -1259,10 +1269,10 @@ action séquentielle.
 {
   "scripts": {
     "clean": "rm -rf ./dist",
-    "build": "npm-run-all clean --parallel 'build:*'", // <1>
+    "build": "npm-run-all clean --parallel \"build:*\"", // <1>
     "build:front-end": "browserify ...",
     "build:backend": "browserify ..."
-  }
+  },
   "devDependencies": {
     "npm-run-all": "*"
   }
