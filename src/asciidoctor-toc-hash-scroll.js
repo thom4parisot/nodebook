@@ -23,7 +23,8 @@ const onChange = entries => {
   links.forEach((link, i) => link.parentElement.classList.toggle('active', i === current));
 };
 
-const titles = new IntersectionObserver(onChange, {rootMargin: '999999px 0px -99% 0px'});
+// un titre est passé dans les 3 % du haut : un clic l'arrête à 2 % (scroll-margin-top, book.css)
+const titles = new IntersectionObserver(onChange, {rootMargin: '999999px 0px -97% 0px'});
 links.forEach(({hash}) => titles.observe(document.getElementById(decodeURIComponent(hash.slice(1)))));
 end && new IntersectionObserver(onChange).observe(end);
 </script>`;
