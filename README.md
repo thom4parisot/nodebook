@@ -66,7 +66,7 @@ Il s'obtient de plusieurs manières :
 **Fonctionnalités** : apprendre Node.js avec Node.js, tous les exemples sont fonctionnels, lecture hors-ligne.
 
 ```bash
-$ npm install --global nodebook
+$ npm install --global nodebook@1
 $ nodebook install all
 ```
 

@@ -1,6 +1,5 @@
 'use strict';
 
-const {promisify} = require('util');
 const {spawn} = require('child_process');
 const {list,dir} = require('./chapters.js');
 
@@ -14,9 +13,19 @@ const run = (command, chapter) => new Promise((resolve, reject) => {
   const cwd = dir(chapter);
 
   spawn(command, Object.assign({}, {cwd}, DEFAULTS_OPEN))
-    .on('close', () => resolve())
+    .on('close', (code) => resolve({chapter, code}))
     .on('error', (err) => reject(err));
 });
+
+const report = (results) => {
+  const failures = results.filter(({code}) => code !== 0);
+
+  if (failures.length) {
+    const names = failures.map(({chapter}) => chapter).join(', ');
+    console.error(`🚨 L'installation a échoué : ${names}.`);
+    process.exitCode = 1;
+  }
+};
 
 module.exports = {
   command: 'install <chapter|all>',
@@ -37,9 +46,8 @@ module.exports = {
       .then(command => process.env.CI ? 'npm ci' : command)
       .then(command => run.bind(null, command))
       .then(command => {
-        return chapter === 'all'
-          ? Promise.all(list.map(command))
-          : command(chapter);
-      });
+        return Promise.all((chapter === 'all' ? list : [chapter]).map(command));
+      })
+      .then(report);
   }
 };
