@@ -1,0 +1,46 @@
+# Vérifie que les exemples fonctionnent et que le livre se construit,
+# avec la version de Node pour laquelle il est écrit.
+name: Tests
+
+on:
+  push:
+  pull_request:
+    branches: [ v1 ]
+
+permissions:
+  contents: read
+
+jobs:
+  node-10:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SHARP_IGNORE_GLOBAL_LIBVIPS: 1
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '10'
+        cache: npm
+        cache-dependency-path: '**/package-lock.json'
+
+    - name: Installer le livre et les exemples
+      run: |
+        npm ci
+        npm run install:all
+
+    - name: Tester les exemples et relire le code
+      run: npm test
+
+    - name: Construire le livre
+      run: |
+        npm run build:html
+        npm run build:docbook
+        npm run build:odt
+
+    - name: Vérifier que le XML est bien formé
+      run: |
+        sudo apt-get update --quiet
+        sudo apt-get install --no-install-recommends --yes libxml2-utils
+        xmllint --noout dist/book.xml dist/book.fodt
