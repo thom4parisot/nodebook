@@ -1,4 +1,4 @@
-# Node.js • Apprendre par la pratique [![Backers on Open Collective](https://opencollective.com/nodebook/backers/badge.svg)][backers] <!--[![Sponsors on Open Collective](https://opencollective.com/nodebook/sponsors/badge.svg)][sponsors]-->
+# Node.js • Apprendre par la pratique [![Tests sous Windows][ci-windows]](https://github.com/thom4parisot/nodebook/actions/workflows/deploy.yml) [![Backers on Open Collective](https://opencollective.com/nodebook/backers/badge.svg)][backers] <!--[![Sponsors on Open Collective](https://opencollective.com/nodebook/sponsors/badge.svg)][sponsors]-->
 
 > Familiarisez-vous avec JavaScript, Node.js et l'écosystème de modules `npm`.
 Apprenez à concevoir et à déployer des *applications web* et
@@ -194,6 +194,7 @@ _Node.js • Apprendre par la pratique_ est un ouvrage rédigé par [Thomas Pari
 L’épreuve est soumise à la licence [Creative Commons NC-BY-SA 4.0][cc-nc-by-sa] (_Attribution, Non-Commercial, Share Alike_).<br>
 Les exemples de code sont placés sous la [licence MIT][].
 
+[ci-windows]: https://img.shields.io/github/check-runs/thom4parisot/nodebook/v1?nameFilter=tests%20%2F%20windows&label=Windows
 [journal-2018]: docs/JOURNAL.md
 [journal-2017]: docs/JOURNAL-2017.md
 [livre-web]: https://apprendre-nodejs.fr/v1/
