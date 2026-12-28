@@ -42,8 +42,8 @@ jobs:
     - name: Construire le site
       run: make build-html
 
-    - name: Garder le site pour deploy.yml
-      if: github.ref == 'refs/heads/v1'
+    - name: Garder le site pour deploy.yml et publish.yml
+      if: github.ref == 'refs/heads/v1' || github.ref_type == 'tag'
       uses: actions/upload-artifact@v7
       with:
         name: site
