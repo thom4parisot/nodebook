@@ -748,7 +748,7 @@ $ curl -XPOST -d 'fromage=cabécou' -d 'remember_me=1' \
 C'est vraiment l'équivalent d'un classique formulaire{nbsp}HTML.
 
 .Représentation d'un formulaire HTML qui envoie les mêmes informations que la commande `curl` précédente
-image::images/send-data.png[]
+image::images/send-data.png["Champ fromage rempli avec cabécou, case remember_me cochée et bouton Transmettre"]
 
 [source,html]
 .post/index.html
@@ -929,7 +929,7 @@ $ curl -XPOST -F 'hello=##@upload/hello.txt##' \
 Cette commande est équivalente à l'envoi du formulaire HTML suivant :
 
 .Représentation d'un formulaire HTML qui téléverse un fichier
-image::images/send-file.png[]
+image::images/send-file.png["Champ hello où le fichier Untitled.mov est choisi, et bouton Transmettre"]
 
 [source,html]
 .upload/index.html
@@ -1067,7 +1067,7 @@ Nous pouvons observer la création du cookie en nous rendant sur [URL]#{serverUr
 avec un navigateur, puis en ouvrant les outils de développement.
 
 .Visualisation des cookies avec les outils de développement du navigateur Firefox
-image::images/cookies-browser.png[]
+image::images/cookies-browser.png["Onglet Stockage : le cookie compteur du domaine localhost vaut 1 et expire avec la session"]
 
 Les cookies sont transmis du client au serveur *à chaque requête*.
 
@@ -1190,7 +1190,7 @@ d'une liste de modules{nbsp}``npm`` contenue dans un fichier{nbsp}JSON.
 L'image suivante illustre très bien ce que nous cherchons à atteindre.
 
 .Exemple de présentation qui met en scène des données dynamiques et des composants{nbsp}HTML
-image::images/template.png[width="70%"]
+image::images/template.png["Page web titrée Liste des dépendances : une phrase annonce 18 modules, puis une liste donne leur nom et leur version",width="70%"]
 
 [source,javascript]
 .templating/server.js
@@ -1894,7 +1894,7 @@ indexterm:[module npm, winston]
 indexterm:[Heroku, journalisation]
 
 .Extrait de logs retournés par une application hébergée chez Heroku
-image::images/heroku-logs.png[]
+image::images/heroku-logs.png["La commande heroku logs affiche des mesures horodatées de la base Redis : connexions, charge et mémoire"]
 
 Les journaux de sortie se connectent à des logiciels comme _rsyslog_
 ([URL]#https://rsyslog.com#) ou à des services en ligne comme
@@ -2341,7 +2341,7 @@ Son objectif est de capturer les messages d'erreur des assertions qui échouent
 et de nous les communiquer en contexte.
 
 .Exemple d'une suite de tests mocha qui se termine avec succès
-image::images/tests-ok.png[width="66%"]
+image::images/tests-ok.png["Les tests statut 200 et statut 404 sont cochés en vert, avec le bilan 2 passing",width="66%"]
 
 
 [CAUTION]
@@ -2364,7 +2364,7 @@ les tests, juste pour nous assurer que ce n'est pas un bogue (oui ça arrive)
 quand ils indiquent que tout est correct.
 
 .Exemple d'une suite de tests mocha dont un test échoue
-image::images/tests-ko.png[width="80%"]
+image::images/tests-ko.png["Le test statut 200 passe, le test statut 404 non : l'assertion statusSpy.calledWith(403) vaut false au lieu de true",width="80%"]
 
 Maintenant que nos tests sont écrits, nous sommes en mesure de
 <<deployment,déployer notre application>> automatiquement, seulement
@@ -2480,7 +2480,7 @@ Le navigateur demande les ressources listées dans les différentes balises
 s'arrête quand toutes les ressources ont été demandées et téléchargées.
 
 .Cascade de requêtes HTTP suite à l'interprétation d'un document HTML par un navigateur
-image::images/http-waterfall.png[]
+image::images/http-waterfall.png["Onglet Réseau de Firefox : la page se charge d'abord, puis ses styles, ses scripts et ses images, soit 105 requêtes en 6,89 secondes"]
 
 Le nombre de requêtes et la taille des ressources affectent donc la vitesse de
 chargement d'une page.
@@ -2507,7 +2507,7 @@ pouvons faire des efforts – réduire les temps de transfert ou le temps de ré
 de notre application par exemple.
 
 .En-têtes de réponse et durée des différentes étapes de l'exécution d'une requête{nbsp}HTTP
-image::images/httpstat.png[]
+image::images/httpstat.png["Résolution DNS 26 ms, connexion TCP 58 ms, négociation SSL 140 ms, traitement 91 ms, transfert 633 ms, soit 948 ms au total"]
 
 
 [[database-choice]]

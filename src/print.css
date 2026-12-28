@@ -1,0 +1,109 @@
+/**
+ * Le livre imprimé, ou enregistré en PDF. Complète book.css.
+ */
+
+@page {
+  margin: 2cm 1.8cm;
+
+  @bottom-center {
+    content: counter(page);
+    font: 9pt system-ui, sans-serif;
+  }
+}
+
+/* encre noire sur papier blanc, quels que soient les réglages de l'écran */
+:root {
+  color-scheme: light;
+  font-size: 78%; /* texte courant à 10,5 points */
+
+  --papier: #fff;
+  --encre: #000;
+  --encre-douce: #000;
+  --lien: #000;
+  --lien-visite: #000;
+  --cadre: #777877;
+  --fond-ligne: none;
+  --fond-cible: none;
+
+  --sombre: #fff;
+  --sombre-encre: #000;
+  --sombre-accent: #000;
+}
+
+body {
+  line-height: 1.45;
+  orphans: 3;
+  widows: 3;
+}
+
+#header,
+#content {
+  max-width: none;
+  padding: 0;
+}
+
+#header {
+  margin-bottom: 1.5rem;
+}
+
+/* ce qui ne sert qu'à l'écran */
+#toc,
+.next,
+.evitement,
+.context-callout,
+.interactive > .interactive-toolbar,
+.interactive-console,
+.videoblock > .content {
+  display: none;
+}
+
+/* sans fond de couleur : le titre d'un bloc s'écrit en noir, au-dessus d'un filet */
+#header::after,
+h2::before {
+  content: none;
+}
+
+.listingblock > .title,
+.exampleblock .title,
+td.content > .title {
+  background: none;
+  clip-path: none;
+  border-bottom: 1px solid;
+  color: #000;
+  width: auto;
+}
+
+/* sur papier, un lien ne se touche pas : on écrit son adresse */
+#content a[href^="http"]:not(.bare)::after {
+  content: " (" attr(href) ")";
+  font-size: .85em;
+  overflow-wrap: anywhere;
+}
+
+#content a.image::after {
+  content: none;
+}
+
+/* coupures de page : un titre reste avec son texte, un bloc reste entier */
+h2,
+h3,
+h4,
+div.title {
+  break-after: avoid;
+}
+
+pre,
+tr,
+.imageblock,
+.admonitionblock {
+  break-inside: avoid;
+}
+
+.listingblock + .colist {
+  break-before: avoid;
+}
+
+img {
+  max-height: 18cm;
+  object-fit: contain;
+}
