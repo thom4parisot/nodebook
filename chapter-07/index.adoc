@@ -132,7 +132,7 @@ Content-Length: 204
 Vary: Accept-Encoding
 Content-Type: text/html                               # <3>
 
-&lt;html>&lt;head>&lt;title>Vous Etes Perdu ?&lt;/title> …&lt;/html> # <4>
+<html><head><title>Vous Etes Perdu ?</title> …</html> # <4>
 ----
 <1> Expression du statut de la réponse avec un code numérique et une version intelligible.
 <2> En-tête de réponse.
@@ -148,7 +148,7 @@ qui s'affiche sous nos{nbsp}yeux.
 Dans la prochaine section, nous visualiserons ces mêmes informations
 à partir d'un serveur HTTP que nous allons créer par nous-même.
 Nous retracerons plus en détail l'odyssée d'une requête HTTP dans la section
-"`<<http,Comprendre le modèle HTTP>>`", en fin de chapitre.
+"`<<{chapterId}-http,Comprendre le modèle HTTP>>`", en fin de chapitre.
 
 include::../docs/tip-examples.adoc[]
 
@@ -226,7 +226,7 @@ Une application web peut en recevoir plusieurs centaines à plusieurs milliers
 par seconde, selon la popularité du service.
 ====
 
-[[path]]
+[#{chapterId}-path]
 === Répondre à un chemin (routing)
 indexterm:[application web, chemin d'accès (routing)]
 
@@ -366,7 +366,7 @@ Changez le dernier segment du chemin pour observer le changement.
 
 Ce mécanisme est utile pour relier un identifiant à un enregistrement précis
 en base de données, par exemple.
-Il se complète avec les <<argument,arguments d'URL>> pour véhiculer des
+Il se complète avec les <<arguments,arguments d'URL>> pour véhiculer des
 éléments optionnels – nous y reviendrons plus loin.
 indexterm:[application web, chemin d'accès (routing), argument]
 indexterm:[module, url, argument]
@@ -417,7 +417,7 @@ Ils comprennent le verbe `POST` pour <<upload,téléverser des fichiers>> ou
 indexterm:[HTTP, verbe, POST]
 indexterm:[curl]
 Tournons-nous à nouveau vers le programme `curl` pour observer les différences
-entre les réponses nos deux verbes HTTP `GET` et{nbsp}``HEAD`` :
+entre les réponses de nos deux verbes HTTP `GET` et{nbsp}``HEAD`` :
 
 [subs="+attributes,+quotes"]
 ----
@@ -458,7 +458,7 @@ C'est donc à nous de leur associer une action pour les prendre en charge.
 === Répondre avec des fichiers statiques
 indexterm:[application web, fichier statique]
 
-Les <<path,chemins d'accès>> s'associent aussi à des fichiers statiques.
+Les <<{chapterId}-path,chemins d'accès>> s'associent aussi à des fichiers statiques.
 Ainsi, à une URL correspond un fichier placé sur notre disque dur.
 J'ai placé trois fichiers de différentes natures (texte, image, PDF) pour
 illustrer les exemples de cette section.
@@ -492,13 +492,13 @@ indexterm:[module, fs, fs.createReadStream()]
 
 Ce que cet exemple nous apprend,
 c'est que l'*objet de réponse est aussi un flux d'écriture*.
-indexterm:[module, stream, stream.writeableStream]
+indexterm:[module, stream, stream.Writable]
 Peu importe le volume du fichier, l'envoi se régulera en fonction de la capacité
 de téléchargement du client et en consommant le minimum de mémoire possible.
 La lecture sera interrompue si le client annule le téléchargement.
 
 Nous pouvons à présent étendre ce savoir nouvellement acquis en
-<<path,routant un chemin d'accès>> vers le répertoire qui contient nos fichiers.
+<<{chapterId}-path,routant un chemin d'accès>> vers le répertoire qui contient nos fichiers.
 indexterm:[application web, chemin d'accès (routing)]
 
 ----
@@ -605,7 +605,7 @@ téléchargement du navigateur web) et à distinguer l'ancienneté du fichier.
 | `Accept-Ranges`       | Indique la possibilité ou non de reprendre un téléchargement ou d'en choisir un segment avec l'en-tête de requête `Range`.
 |===
 indexterm:[HTTP, en-tête, Cache-Control]
-indexterm:[HTTP, en-tête, Cache-Disposition]
+indexterm:[HTTP, en-tête, Content-Disposition]
 indexterm:[HTTP, en-tête, Accept-Ranges]
 
 [TIP]
@@ -781,7 +781,7 @@ include::{sourceDir}/post/send.js[]
 
 Nous retrouvons l'en-tête `Content-Type` dans l'affichage du script `post/server.js`.
 Le contenu du message envoyé ressemble beaucoup à des arguments d'URL
-encodés avec <<encode-uri,encodeURIComponent()>>.
+encodés avec encodeURIComponent().
 indexterm:[encodeURIComponent()]
 indexterm:[application web, formulaire, encodage]
 
@@ -940,7 +940,7 @@ include::{sourceDir}/upload/index.html[]
 <2> Un fichier se téléverse avec un champ de type `file`.
 
 La structure du corps de message d'une requête `multipart/form-data` envoyée
-avec la commande `curl` ou un formulaire HTML ressemble ce qui suit :
+avec la commande `curl` ou un formulaire HTML ressemble à ce qui suit :
 
 ----
 multipart/form-data; boundary=-----1acfa07ebbd71d3c # <1>
@@ -1028,7 +1028,7 @@ indexterm:[sécurité, anti-virus]
 Ces opérations risquent de prendre du temps – de quelques secondes à plusieurs
 minutes dans le cas de fichiers volumineux.
 Au lieu de faire attendre l'utilisateur devant son écran, je recommande
-de faire appel à un <<job-queue,mécanisme de file d'attente>> pour traiter
+de faire appel à un mécanisme de file d'attente pour traiter
 l'effort indépendamment, en fonction des capacités de calcul disponibles.
 indexterm:[application web, traitement asynchrone (file d'attente)]
 
@@ -1113,7 +1113,7 @@ indexterm:[application web, cookie]
 
 La méthode `response.setHeader()` accepte un tableau pour créer plusieurs
 cookies en même temps :
-indexterm:[module, http, IncomingResponse]
+indexterm:[module, http, ServerResponse]
 
 ----
 $ node cookies/set-multiple.js
@@ -1203,7 +1203,7 @@ include::{sourceDir}/templating/server.js[]
 
 Dans cet exemple, nous répondons la même chose, peu importe le chemin demandé
 au serveur.
-Nous pourrions tout à fait ajouter un <<path,routeur>> afin de répondre avec
+Nous pourrions tout à fait ajouter un <<{chapterId}-path,routeur>> afin de répondre avec
 un gabarit différent pour chacune des routes.
 Nous verrons aussi dans la section "`<<express,Organiser une application>>`"
 qu'un des buts des _frameworks_ est d'apporter ce genre de cohérence.
@@ -1217,7 +1217,7 @@ un rendu HTML adapté au client à l'origine de la requête.
 ----
 include::{sourceDir}/templating/list.njk[]
 ----
-<1> Nous indiquons à _nunjuck_ d'envelopper ce gabarit avec la structure décrite dans `layout.njk`.
+<1> Nous indiquons à _nunjucks_ d'envelopper ce gabarit avec la structure décrite dans `layout.njk`.
 <2> Début de la déclaration d'un bloc nommé `content`.
 <3> L'objet `dependencies` (qui est passé en paramètre au gabarit) est affiché après avoir été filtré avec la fonction native _nunjucks_ `length`.
 <4> La boucle{nbsp}``for`` répète le bloc de gabarit pour chaque élément de la collection – à la manière des méthodes `map()` et `forEach` des <<../chapter-03/index.adoc#array,tableaux ECMAScript>>.
@@ -1286,7 +1286,7 @@ indexterm:[module npm, nunjucks]
 indexterm:[module npm, pug]
 indexterm:[module npm, react]
 
-Nous détaillons des <<../appendix-a/index.adoc#templating,exemples de rendu de gabarit>>
+Nous détaillons des <<../appendix-a/index.adoc#appendix-a-templating,exemples de rendu de gabarit>>
 en <<../appendix-a/index.adoc#,annexe{nbsp}A>>.
 
 
@@ -1364,7 +1364,7 @@ _Express_ ([URL]#https://npmjs.com/express#).
 C'est un outil flexible et bien documenté, un choix de prédilection pour commencer.
 
 Vous pouvez vous en tenir à ce framework ou bien évoluer ou compléter son utilisation
-avec _fastify_ (plus récent et plus rapide), _restify_ (orienté <<api,API{nbsp}REST>>),
+avec _fastify_ (plus récent et plus rapide), _restify_ (orienté <<../appendix-a/index.adoc#restify,API{nbsp}REST>>),
 _koa_ (asynchrone et plus rapide) ou encore _hapi_ (plus structuré et plus complexe).
 indexterm:[module npm, fastify]
 indexterm:[module npm, restify]
@@ -1383,7 +1383,7 @@ indexterm:[application web, framework express, configuration]
 
 La configuration initiale d'_Express_ définit un serveur{nbsp}HTTP – à la manière
 de ce que nous faisions avec `http.createServer()` – et retourne
-un <<paths,routeur>> pour attacher des comportements à des chemins d'accès.
+un <<{chapterId}-path,routeur>> pour attacher des comportements à des chemins d'accès.
 indexterm:[module, http, http.createServer()]
 
 ----
@@ -1396,13 +1396,13 @@ $ node framework/setup.js
 include::{sourceDir}/framework/setup.js[]
 ----
 <1> Création de l'application Express.
-<2> Déclaration d'une <<paths,route>> pour la page d'accueil.
-<3> La méthode `response.send()` est un raccourci qui combine et configure `response.write()`, `response.statusCode` et de `response.end()`.
+<2> Déclaration d'une <<{chapterId}-path,route>> pour la page d'accueil.
+<3> La méthode `response.send()` est un raccourci qui combine et configure `response.write()`, `response.statusCode` et `response.end()`.
 <4> Branchement du serveur HTTP sur l'interface réseau du système d'exploitation.
 
 C'est vraiment très proche de ce que nous avons déjà appris
 à faire dans les sections "`<<server,Démarrer un serveur HTTP>>`" et
-"`<<paths,Répondre à un chemin>>`".
+"`<<{chapterId}-path,Répondre à un chemin>>`".
 indexterm:[application web, serveur HTTP]
 indexterm:[application web, chemin d'accès (routing)]
 indexterm:[HTTP, démarrer un serveur]
@@ -1421,7 +1421,7 @@ d'où sortent les méthodes utilisées.
 - *Application* : [URL]#https://expressjs.com/fr/4x/api.html#app#
 - *Requête* : [URL]#https://expressjs.com/fr/4x/api.html#req#
 - *Réponse* : [URL]#https://expressjs.com/fr/4x/api.html#res#
-- *Routeur* : [URL]#https://expressjs.com/fr/4x/api.html#routeur#
+- *Routeur* : [URL]#https://expressjs.com/fr/4x/api.html#router#
 ====
 
 [[middleware]]
@@ -1430,13 +1430,13 @@ indexterm:[application web, framework express, middleware]
 indexterm:[application web, framework express, extension]
 indexterm:[application web, modularité]
 
-Un des premiers éléments différenciant est le *branchement d'extensions*.
+Un des premiers éléments différenciants est le *branchement d'extensions*.
 Une fois configurées, ces extensions s'appliquent à chaque requête entrante.
 Elles ajoutent des capacités de compréhension de la requête
 (<<post,parser des données de formulaire>> par exemple), de modifier la réponse
 ou de <<views,connecter des gabarits de présentation>>.
-indexterm:[application, formulaire]
-indexterm:[application, gabarit de présentation (templating)]
+indexterm:[application web, formulaire]
+indexterm:[application web, gabarit de présentation (template)]
 
 Chaque couche de transformation est appelée un middleware – une fonction
 intermédiaire entre la requête et la réponse.
@@ -1479,7 +1479,7 @@ $ node framework/middleware-multi.js
 ----
 include::{sourceDir}/framework/middleware-multi.js[]
 ----
-<1> Nous branchons le middleware utilisé dans la section <<static,répondre avec des fichiers statiques>> sur l'URL `{serveUrl}/files`.
+<1> Nous branchons le middleware utilisé dans la section <<static,répondre avec des fichiers statiques>> sur l'URL `{serverUrl}/files`.
 <2> Nous branchons les middlewares de <<security,sécurité>> à notre application.
 <3> La racine de l'application affiche une image contenue dans un autre répertoire.
 
@@ -1624,7 +1624,7 @@ include::{sourceDir}/framework/assets.js[]
 
 J'ai tendance à exposer les fichiers statiques depuis un répertoire virtuel dédié
 – ici, `/static`.
-Cela rend *plus clairement identifiables* et évite toute ambiguïté avec les
+Cela les rend *plus clairement identifiables* et évite toute ambiguïté avec les
 autres routes de l'application.
 Cela a aussi l'avantage de dissocier les fichiers sources (Sass, Less, etc.)
 des fichiers compilés.
@@ -1661,7 +1661,7 @@ après avoir lancé `npm start`.
 
 La seconde partie lance le serveur de développement et la construction
 des fichiers Sass en continu avec l'option `--watch`.
-L'option `--source-map` s'utilisent dans un contexte de développement pour
+L'option `--source-map` s'utilise dans un contexte de développement pour
 associer les lignes du fichier compilé aux fichiers sources.
 Les doubles tirets{nbsp}(`--`) nous permettent de réutiliser le script
 `build:css` en lui passant deux options supplémentaires.
@@ -1677,7 +1677,7 @@ $ node framework/assets-file.js
 ----
 include::{sourceDir}/framework/assets-file.js[]
 ----
-<1> Nous définissions le fichier statique `/wikipedia.jpg` alors qu'il était initialement nommé `screenshot.jpg`.
+<1> Nous définissons le fichier statique `/wikipedia.jpg` alors qu'il était initialement nommé `screenshot.jpg`.
 <2> Ce chemin d'accès affiche bien l'image attendue.
 
 Cette technique est utilisable pour exposer un seul fichier au lieu d'un répertoire entier.
@@ -1732,7 +1732,7 @@ $ node framework/database.js
 include::{sourceDir}/framework/database.js[]
 ----
 <1> La connexion à la base de données est asynchrone – l'objet{nbsp}``db`` qui permet d'exécuter des requêtes est renvoyé par la promesse.
-<2> Exécution d'une requête avec un paramètre issu du <<path,routage>> – le champ{nbsp}``:id``.
+<2> Exécution d'une requête avec un paramètre issu du <<{chapterId}-path,routage>> – le champ{nbsp}``:id``.
 <3> Le résultat est fourni lors de la résolution de la promesse – il vaut `undefined` si aucun enregistrement n'a été trouvé.
 <4> Affichage de l'enregistrement côté client (sans mise en forme aucune).
 
@@ -1746,7 +1746,7 @@ afin d'en extraire un ou plusieurs résultat(s).
 [CAUTION]
 .[RemarquePreTitre]#Sécurité# Systématiser les emplacements de paramètre
 ====
-indexterm:[base de donnée, paramètre d'accès]
+indexterm:[base de données, paramètre d'accès]
 L'utilisation des _emplacements de paramètre_ dans les requêtes SQL avec
 le caractère{nbsp}``?`` renforce la sécurité de notre application.
 
@@ -1828,7 +1828,7 @@ Fort heureusement pour nous, ces données se stockent avec la
 Nous allons utiliser le moteur de base de données _SQLite_
 à l'aide du module _connect-sqlite3_ ([URL]#https://npmjs.com/connect-sqlite3#)
 pour illustrer la persistance des données de session.
-indexterm:[base de donnée, SQLite]
+indexterm:[base de données, SQLite]
 indexterm:[module npm, connect-sqlite3]
 
 ----
@@ -1951,7 +1951,7 @@ $ node modularity/01/server.js
 ----
 include::{sourceDir}/modularity/01/server.js[]
 ----
-<1> Nous déplaçons la configuration et la connexion à la base de données dans son propre module.
+<1> Nous déplaçons la configuration et la connexion à la base de données dans leur propre module.
 <2> Nous déplaçons aussi le code des routes.
 <3> Au premier coup d'œil, la route est une association de chemin et d'une fonction.
 
@@ -1960,7 +1960,7 @@ Nous connectons ensuite ces fonctions aux chemins d'accès du routeur.
 
 Profitons du mécanisme de promesses pour que tout autre module
 puisse réagir à l'aboutissement de la connexion :
-indexterm:[base de donnée, connexion]
+indexterm:[base de données, connexion]
 
 [source,javascript]
 .modularity/01/src/database.js
@@ -2439,7 +2439,7 @@ et une réponse sortante.
 Cela a un effet significatif sur le temps d'apparition de l'icône de chargement
 côté client.
 
-[[http]]
+[#{chapterId}-http]
 === Comprendre le modèle{nbsp}HTTP
 indexterm:[HTTP, modèle de fonctionnement]
 
@@ -2584,7 +2584,7 @@ Stockage sur un service en ligne::
   Les services d'hébergement gèrent la distribution des données et leur sauvegarde.
 
 J'utilise souvent SQLite pour prototyper quelque chose de rapide sur ma machine.
-Je passe ensuite à MySQL ou PostsgreSQL selon le projet – je me sens autonome sur
+Je passe ensuite à MySQL ou PostgreSQL selon le projet – je me sens autonome sur
 le premier pour l'installation tandis que je préfère un service qui gère tout de
 bout en bout avec le second.
 
@@ -2595,7 +2595,7 @@ Je le fais si un des aspects principaux du projet est de préserver des performa
 élevées, qui ne soient pas ralenties par l'activité d'une base{nbsp}SQL.
 indexterm:[base de données, Elasticsearch]
 
-Je complète en général avec Redis pour gérer les <<job-queues,files d'attente>>,
+Je complète en général avec Redis pour gérer les files d'attente,
 des données intermédiaires que je considère comme "`jetables`".
 indexterm:[base de données, Redis]
 indexterm:[application web, traitement asynchrone (file d'attente)]
@@ -2636,7 +2636,7 @@ volontairement ou via un logiciel vérolé installé sur leur ordinateur.
   indexterm:[module npm, sql-escape-string]
 
 Outre les données arbitraires, il faut toujours s'assurer des *permissions*.
-L'utilisateur a-t-il vraiment le droit d'être là ou il est ?
+L'utilisateur a-t-il vraiment le droit d'être là où il est ?
 Le volume du fichier téléversé est-il vraiment cohérent ?
 
 L'utilisation du <<../chapter-03/index.adoc#strict,mode strict>> a l'avantage
@@ -2690,7 +2690,7 @@ au mieux les attaques.
 
 Il met à disposition un guide spécialisé pour Node à l'adresse suivante :
 
-- [URL]#https://nodegoat.herokuapp.com/tutorial#
+- [URL]#https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html#
 ====
 
 
