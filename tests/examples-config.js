@@ -124,11 +124,11 @@ module.exports = {
   },
   'chapter-04/examples/path/platform.js': {
     stdout: '/\ntmp/package.json\n',
-    win32stdout: '\\\ntmp\\package.json\n',
+    win32: {stdout: '\\\ntmp\\package.json\n'},
   },
   'chapter-04/examples/path/relative.js': {
     stdout: '../source\n/tmp/source\n',
-    win32stdout: '//\\source\nC:\\tmp\\source\n',
+    win32: {stdout: /^\.\.\\source\n[A-Z]:\\tmp\\source\n$/},
   },
   'chapter-04/examples/path/win32.js': {
     stdout: 'tmp\\package.json\nC:\\etc\n',
@@ -160,7 +160,8 @@ module.exports = {
   },
   'chapter-04/examples/child_process/ls-root.js': {
     stdout: /var/,
-    win32stdout: /Program Files/,
+    // chez GitHub, le dépôt est sur un second disque, dans le dossier `a`
+    win32: {stdout: /Program Files|^a$/m},
   },
   'chapter-04/examples/child_process/ping.js': {
     skip: Boolean(process.env.CI),
@@ -454,5 +455,11 @@ module.exports = {
     stdout: /# pass {2}3\n/,
     // le message n'est relayé qu'avec DEBUG=tape-spawn
     stderr: /^(Merci d'indiquer un fuseau horaire :-\)\n)?$/,
+    // cmd.exe ne sait pas lancer `./cli.js`
+    win32: {
+      exitCode: 1,
+      stdout: /# fail {2}\d\n/,
+      stderr: /^('\.' is not recognized as an internal or external command[^]+)?$/,
+    },
   },
 };
