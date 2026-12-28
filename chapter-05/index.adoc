@@ -1158,9 +1158,9 @@ et le champ `config.port` en tant que `$npm_package_config_port` :
   ...
   "##config##": {
     "##port##": "4000"
-  };
+  },
   "scripts": {
-    "start": "node server --port $npm_package_##config##_##port##",
+    "start": "node server --port $npm_package_##config##_##port##"
   }
 }
 ----
@@ -1249,11 +1249,11 @@ module qui parallélise leur exécution et simplifie l'appel d'un groupe de scri
 ----
 {
   "scripts": {
-    "build": "npm-run-all --parallel 'build:*'", // <1>
+    "build": "npm-run-all --parallel \"build:*\"", // <1>
     "build:front-end": "browserify ...",
     "build:backend": "browserify ...",
     "build:css": "sass ..."
-  }
+  },
   "devDependencies": {
     "npm-run-all": "*"
   }
@@ -1269,10 +1269,10 @@ action séquentielle.
 {
   "scripts": {
     "clean": "rm -rf ./dist",
-    "build": "npm-run-all clean --parallel 'build:*'", // <1>
+    "build": "npm-run-all clean --parallel \"build:*\"", // <1>
     "build:front-end": "browserify ...",
     "build:backend": "browserify ..."
-  }
+  },
   "devDependencies": {
     "npm-run-all": "*"
   }
